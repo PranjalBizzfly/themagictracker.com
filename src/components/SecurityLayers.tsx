@@ -83,7 +83,7 @@ export function SecurityLayers() {
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#7ee8e0]">
               Layer {active + 1} of {LAYERS.length}
             </p>
-            <span className="rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-white/75">
+            <span className="rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-white/75">
               {LAYERS[active].tag}
             </span>
           </div>

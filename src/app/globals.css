@@ -70,7 +70,7 @@
 
   --text-primary: #0b1b33;
   --text-secondary: #44546b;
-  --text-muted: #5d6b80;
+  --text-muted: #52607a;
 
   --border-subtle: #e2e8f0;
   --border-strong: #cbd5e1;
@@ -114,7 +114,7 @@ html.dark,
 
   --text-primary: #e8edf6;
   --text-secondary: #a9b5c9;
-  --text-muted: #8a97ae;
+  --text-muted: #98a5bb;
 
   --border-subtle: #1e2a44;
   --border-strong: #2b3a5c;
@@ -137,6 +137,9 @@ html.dark,
     color: var(--text-primary);
     background-color: var(--bg-main);
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
     -moz-osx-font-smoothing: grayscale;
   }
 
@@ -1522,7 +1525,7 @@ html.dark .amb { --amb-blue: 59, 130, 246; --amb-green: 45, 212, 200; }
 
 /* ---- Shared vertical rhythm for page sections ---- */
 @layer components {
-  .section-y { padding-block: 2.5rem; }
+  .section-y { padding-block: 1.75rem; }
   @media (min-width: 768px) { .section-y { padding-block: 3.5rem; } }
   @media (min-width: 1024px) { .section-y { padding-block: 4.5rem; } }
 }

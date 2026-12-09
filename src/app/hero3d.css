@@ -1,0 +1,77 @@
+/* ============================================================
+   Homepage hero, fully 3D: flipping headline, receding floor grid, a deep stage with the
+   product preview and two photos at different depths, floating objects in front and behind.
+   ============================================================ */
+
+/* ---- Headline: each word flips up out of the floor ---- */
+.hero-h1 .word-mask { perspective: 700px; overflow: visible; display: inline-block; }
+.hero-h1 .word-rise {
+  display: inline-block;
+  transform-origin: 50% 100%;
+  animation: hero-word-flip 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 0.09s + 0.15s);
+}
+@keyframes hero-word-flip {
+  from { opacity: 0; transform: rotateX(-85deg) translateY(40%) translateZ(-80px); }
+  to   { opacity: 1; transform: none; }
+}
+.hero-h1 { transform-style: preserve-3d; }
+
+/* ---- Floor grid receding to the horizon ---- */
+.h3d-floor {
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  bottom: -2%;
+  height: 58%;
+  transform-origin: 50% 100%;
+  transform: perspective(700px) rotateX(64deg);
+  background-image:
+    linear-gradient(to right, rgba(17, 173, 165, 0.35) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 173, 165, 0.35) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: linear-gradient(to top, #000 10%, transparent 92%);
+  mask-image: linear-gradient(to top, #000 10%, transparent 92%);
+  opacity: 0.55;
+  animation: hero-floor-run 9s linear infinite;
+}
+@keyframes hero-floor-run { from { background-position: 0 0, 0 0; } to { background-position: 0 64px, 0 64px; } }
+
+/* ---- The deep stage ---- */
+.hs3d { perspective: 1600px; perspective-origin: 50% 30%; }
+.hs3d-inner {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: center;
+  transform-style: preserve-3d;
+}
+@media (min-width: 1280px) {
+  .hs3d-inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+    gap: 0;
+    transform: rotateY(calc(var(--hx, 0) * 7deg)) rotateX(calc(var(--hy, 0) * -4deg));
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+.hs3d-photo { transform-style: preserve-3d; }
+@media (min-width: 1280px) {
+  .hs3d-photo { position: relative; z-index: 1; }
+  .hs3d-l { transform: translateX(8%) translateZ(110px) rotateY(24deg); }
+  .hs3d-r { transform: translateX(-8%) translateZ(110px) rotateY(-24deg); }
+  .hs3d-photo > * {
+    box-shadow: 0 50px 70px -34px rgba(10, 29, 60, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+    border-radius: 1.25rem;
+  }
+  .hs3d-center { transform-style: preserve-3d; transform: translateZ(0); }
+}
+
+/* ---- Floating objects: a second group in front of the stage ---- */
+.h3d-f1 { top: 36%; left: 21%; --d: 60; }
+.h3d-f2 { top: 52%; right: 22%; --d: 52; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-h1 .word-rise { animation: none; }
+  .h3d-floor { animation: none; }
+  .hs3d-inner { transform: none !important; transition: none; }
+}

@@ -1,0 +1,27 @@
+/* Footer closing panel: a glass card with a teal edge and a slow glow. */
+.fe-panel {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(160deg, rgba(14, 26, 48, 0.92), rgba(8, 16, 32, 0.96)) padding-box,
+    linear-gradient(135deg, rgba(45, 212, 200, 0.6), rgba(37, 99, 235, 0.25) 45%, rgba(45, 212, 200, 0.4)) border-box;
+  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.8), 0 1px 0 rgba(255, 255, 255, 0.06) inset;
+}
+.fe-glow {
+  position: absolute;
+  width: 26rem;
+  height: 26rem;
+  left: 50%;
+  top: -14rem;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(45, 212, 200, 0.28), transparent 65%);
+  pointer-events: none;
+  animation: fe-breathe 8s ease-in-out infinite;
+}
+@keyframes fe-breathe {
+  0%, 100% { opacity: 0.7; scale: 1; }
+  50% { opacity: 1; scale: 1.12; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fe-glow { animation: none; }
+}

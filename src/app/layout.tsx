@@ -4,6 +4,8 @@ import "./globals.css";
 import "./depth3d.css";
 import "./luxe.css";
 import "./lifecycle3d.css";
+import "./hero3d.css";
+import "./footer-end.css";
 import { LayoutShell } from "@/components/LayoutShell";
 import { SITE_CONFIG } from "@/data/site";
 

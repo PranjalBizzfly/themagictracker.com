@@ -69,9 +69,12 @@ export function Hero3D() {
 
   return (
     <div ref={ref} aria-hidden="true" className="h3d-scene">
+      <div className="h3d-floor" />
       <Cube size={74} className="h3d-a" />
       <Cube size={46} className="h3d-b" />
       <Cube size={58} className="h3d-c" />
+      <Cube size={34} className="h3d-f1" />
+      <Cube size={40} className="h3d-f2" />
       <Slab className="h3d-d" />
       <Slab className="h3d-e" />
     </div>

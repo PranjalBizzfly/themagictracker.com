@@ -188,7 +188,7 @@ function StoryMockPanel({ activeStep }: { activeStep: StepIndex }) {
 const focusRing = "outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]";
 
 function ExampleTag() {
-  return <p className="mt-3 text-right text-[11px] font-semibold text-[var(--text-muted)]">Example data</p>;
+  return <p className="mt-3 text-right text-xs font-semibold text-[var(--text-muted)]">Example data</p>;
 }
 
 /**

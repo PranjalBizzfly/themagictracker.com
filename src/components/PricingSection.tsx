@@ -87,7 +87,7 @@ export function PricingSection() {
             }`}
           >
             Yearly
-            <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[var(--accent-soft)] text-[var(--accent-deep)]">
+            <span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-[var(--accent-soft)] text-[var(--accent-deep)]">
               Save 17%
             </span>
           </button>

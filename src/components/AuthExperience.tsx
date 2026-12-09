@@ -388,7 +388,7 @@ function AuthExperienceInner({ mode }: { mode: AuthMode }) {
         <form onSubmit={handleSubmit} className="space-y-5" noValidate>
           {mode === "signup-create" && (
             <div className="space-y-4">
-              <div className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)] border-b border-[var(--border-subtle)] pb-1.5">
+              <div className="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)] border-b border-[var(--border-subtle)] pb-1.5">
                 Organization
               </div>
 
@@ -636,7 +636,7 @@ function AuthExperienceInner({ mode }: { mode: AuthMode }) {
               {suggestedPwd && (
                 <div className="p-2.5 rounded-xl bg-[var(--bg-section)] border border-[var(--border-subtle)] flex items-center justify-between gap-2">
                   <div>
-                    <div className="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                    <div className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                       Suggested strong password
                     </div>
                     <div className="font-mono text-xs text-[var(--text-primary)]">{suggestedPwd}</div>
@@ -784,7 +784,7 @@ function AuthExperienceInner({ mode }: { mode: AuthMode }) {
           <div className="mt-6 pt-5 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-3 text-xs text-[var(--text-secondary)]">
             <div className="flex flex-wrap items-center justify-between gap-3 w-full">
               {mode === "signup-create" ? (
-                <p className="text-[11px] text-[var(--text-muted)] w-full mb-1">
+                <p className="text-xs text-[var(--text-muted)] w-full mb-1">
                   By creating an organization you agree to our{" "}
                   <Link href="/terms-of-service" className="text-[var(--accent-deep)] link-underline font-medium">
                     Terms of Service
@@ -829,7 +829,7 @@ function AuthExperienceInner({ mode }: { mode: AuthMode }) {
             }}
           >
             <div
-              className="w-full h-[22px] flex items-center gap-2 text-[11px] font-semibold tracking-[0.02em] uppercase"
+              className="w-full h-[22px] flex items-center gap-2 text-xs font-semibold tracking-[0.02em] uppercase"
               style={{ color: "#5f5f5a" }}
             >
               <span
@@ -871,7 +871,7 @@ function AuthExperienceInner({ mode }: { mode: AuthMode }) {
               Dell U2723QE
             </div>
             <div
-              className="w-full pt-[9px] text-[11px] font-normal leading-[17.05px] text-center"
+              className="w-full pt-[9px] text-xs font-normal leading-[17.05px] text-center"
               style={{
                 borderTop: "1px dashed rgba(17, 17, 16, 0.18)",
                 color: "#83837d",
@@ -892,7 +892,7 @@ function AuthExperienceInner({ mode }: { mode: AuthMode }) {
             }}
           >
             <div
-              className="w-full h-[22px] flex items-center gap-2 text-[11px] font-semibold tracking-[0.02em] uppercase"
+              className="w-full h-[22px] flex items-center gap-2 text-xs font-semibold tracking-[0.02em] uppercase"
               style={{ color: "#5f5f5a" }}
             >
               <span
@@ -935,7 +935,7 @@ function AuthExperienceInner({ mode }: { mode: AuthMode }) {
               ThinkPad T14 · IT
             </div>
             <div
-              className="w-full pt-[9px] text-[11px] font-normal leading-[17.05px] text-center"
+              className="w-full pt-[9px] text-xs font-normal leading-[17.05px] text-center"
               style={{
                 borderTop: "1px dashed rgba(17, 17, 16, 0.18)",
                 color: "#83837d",

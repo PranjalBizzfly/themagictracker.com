@@ -78,7 +78,7 @@ export function ContactView({ breadcrumbs }: { breadcrumbs: React.ComponentProps
       />
 
       {/* Hero */}
-      <section className="relative isolate overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-section)]/60 pb-10 pt-6 lg:pb-16 lg:pt-10">
+      <section className="relative isolate overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-section)]/60 pb-7 pt-5 lg:pb-16 lg:pt-10">
         <div className="aurora" aria-hidden="true" />
         <div className="relative z-10 container-x">
           <Breadcrumbs items={breadcrumbs} />
@@ -130,11 +130,11 @@ export function ContactView({ breadcrumbs }: { breadcrumbs: React.ComponentProps
                       </span>
                     </div>
                     <div className="rounded-xl border border-[var(--border-subtle)] px-3.5 py-2.5">
-                      <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">Subject</p>
+                      <p className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">Subject</p>
                       <p className="mt-0.5 text-sm font-semibold text-[var(--text-primary)]">QR label won&apos;t scan</p>
                     </div>
                     <div className="rounded-xl border border-[var(--border-subtle)] px-3.5 py-2.5">
-                      <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">Message</p>
+                      <p className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">Message</p>
                       <p className="mt-0.5 text-sm leading-relaxed text-[var(--text-secondary)]">
                         The camera opens in the browser, but the label on one of our laptops isn&apos;t recognised.
                       </p>
@@ -241,7 +241,7 @@ export function ContactView({ breadcrumbs }: { breadcrumbs: React.ComponentProps
       </section>
 
       {/* Closing call to action */}
-      <section className="pb-10 lg:pb-16">
+      <section className="pb-7 lg:pb-16">
         <div className="container-x">
           <div className="relative isolate overflow-hidden page-hero rounded-3xl border border-[var(--border-subtle)] px-6 py-12 text-center sm:px-12 lg:py-16">
             <h2 className="font-display text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl">Rather Try It First?</h2>

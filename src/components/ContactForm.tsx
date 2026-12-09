@@ -309,7 +309,7 @@ export function ContactForm({ category: controlled, onCategoryChange }: ContactF
             <label htmlFor="contact-message" className="block text-[13px] font-semibold text-[var(--text-primary)]">
               Message *
             </label>
-            <span className="text-[11px] tabular-nums text-[var(--text-muted)]" aria-hidden="true">
+            <span className="text-xs tabular-nums text-[var(--text-muted)]" aria-hidden="true">
               {values.message.length}/{MESSAGE_MAX}
             </span>
           </div>

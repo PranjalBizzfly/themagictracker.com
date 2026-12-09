@@ -62,7 +62,7 @@ function Card({ d, q }: { d: DirectoryItem; q: string }) {
       <span className="min-w-0 flex-1">
         <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
           <span className="font-display text-[16px] font-bold leading-snug text-[var(--text-primary)] group-hover:text-[var(--accent-deep)]"><Mark text={d.name} q={q} /></span>
-          <span className="rounded-full border border-[var(--border-subtle)] px-2 py-0.5 text-[11px] font-semibold text-[var(--text-secondary)]">{d.kind}</span>
+          <span className="rounded-full border border-[var(--border-subtle)] px-2 py-0.5 text-xs font-semibold text-[var(--text-secondary)]">{d.kind}</span>
         </span>
         <span className="mt-1.5 block text-[14px] leading-relaxed text-[var(--text-secondary)]"><Mark text={d.summary} q={q} /></span>
         <span className="mt-2 block text-xs text-[var(--text-muted)]">{cat.name}</span>

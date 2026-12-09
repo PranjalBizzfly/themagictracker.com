@@ -125,7 +125,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
         </div>
 
         <div className="max-h-[60vh] overflow-y-auto px-2 pb-3 pt-4">
-          <p className="px-4 pb-2 text-[11px] font-extrabold uppercase tracking-[0.14em] text-[var(--accent-deep)]">
+          <p className="px-4 pb-2 text-xs font-extrabold uppercase tracking-[0.14em] text-[var(--accent-deep)]">
             {searching ? "Results" : "Start here"}
           </p>
           {results.length === 0 ? (
@@ -151,7 +151,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
                     >
                       <span className="min-w-0 truncate text-base font-bold">{page.title}</span>
                       {searching && (
-                        <span className="ml-auto hidden shrink-0 rounded-full bg-[var(--bg-muted)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-secondary)] sm:inline">
+                        <span className="ml-auto hidden shrink-0 rounded-full bg-[var(--bg-muted)] px-2 py-0.5 text-xs font-medium text-[var(--text-secondary)] sm:inline">
                           {categoryLabel(page.category)}
                         </span>
                       )}

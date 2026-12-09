@@ -189,7 +189,7 @@ export default async function DynamicMagicTrackerPage({
       <JsonLd data={breadcrumbSchema} />
       <JsonLd data={faqSchema} />
       {/* Header / Hero Band */}
-      <section className="page-hero tex-grid isolate overflow-hidden pt-6 pb-10 lg:pt-10 lg:pb-16">
+      <section className="page-hero tex-grid isolate overflow-hidden pt-5 pb-7 lg:pt-10 lg:pb-16">
         <div className="aurora" aria-hidden="true" />
         <div className="relative z-10 container-x">
           <Breadcrumbs items={breadcrumbItems} />
@@ -559,7 +559,7 @@ export default async function DynamicMagicTrackerPage({
                   className="card-enterprise h-full p-5 flex flex-col justify-between group"
                 >
                   <div>
-                    <div className="text-[11px] font-semibold text-[var(--accent-deep)] mb-1">
+                    <div className="text-xs font-semibold text-[var(--accent-deep)] mb-1">
                       {categoryLabel(rel.category)}
                     </div>
                     <h3 className="font-display text-sm font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-deep)]">

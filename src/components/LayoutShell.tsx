@@ -14,6 +14,7 @@ import { Depth3D } from "./Depth3D";
 import { CursorSpotlight } from "./CursorSpotlight";
 import { RouteScrollReset } from "./RouteScrollReset";
 import { SITE_CONFIG } from "@/data/site";
+import { SiteIntro } from "./SiteIntro";
 
 const AUTH_ROUTES = new Set([
   "/signup",
@@ -40,6 +41,7 @@ export function LayoutShell({ children }: { children: React.ReactNode }) {
 function ShellContent({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isAuthPage = pathname ? AUTH_ROUTES.has(pathname) : false;
+  const intro = pathname === "/" ? <SiteIntro /> : null;
 
   if (pathname && FULLSCREEN_ROUTES.has(pathname)) {
     return <>{children}</>;
@@ -104,6 +106,7 @@ function ShellContent({ children }: { children: React.ReactNode }) {
 
   return (
     <>
+      {intro}
       <Header />
       <main className="flex-1">{children}</main>
       {/* The landing page carries its own footer. */}

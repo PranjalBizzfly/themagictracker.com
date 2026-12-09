@@ -38,7 +38,7 @@ export function BrandLogo({ className = "" }: { className?: string }) {
 /** Small accent pill above a card heading (matches the site's eyebrow pills). */
 export function CardBadge({ icon, children }: { icon: React.ReactNode; children: React.ReactNode }) {
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent)]/25 bg-[var(--accent-soft)] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--accent-deep)]">
+    <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent)]/25 bg-[var(--accent-soft)] px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-[var(--accent-deep)]">
       <span aria-hidden="true" className="inline-flex [&>svg]:size-3.5">
         {icon}
       </span>
@@ -132,7 +132,7 @@ export function AuthInput({
         </label>
         {counter && maxLength ? (
           <span
-            className={`font-mono text-[11px] tabular-nums ${
+            className={`font-mono text-xs tabular-nums ${
               length >= maxLength ? "text-amber-700 dark:text-amber-300" : "text-[var(--text-muted)]"
             }`}
             aria-hidden="true"
@@ -253,7 +253,7 @@ export function GoogleButton({ href = GOOGLE_AUTH_URL }: { href?: string }) {
     <>
       <div className="my-5 flex items-center gap-3" role="separator" aria-label="or">
         <span className="h-px flex-1 bg-[var(--border-subtle)]" />
-        <span className="text-[11px] font-medium tracking-wider text-[var(--text-muted)]">OR</span>
+        <span className="text-xs font-medium tracking-wider text-[var(--text-muted)]">OR</span>
         <span className="h-px flex-1 bg-[var(--border-subtle)]" />
       </div>
       <a href={href} className={`btn-secondary w-full motion-reduce:hover:translate-y-0 ${focusRing}`}>

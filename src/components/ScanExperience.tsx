@@ -118,7 +118,7 @@ export function ScanExperience() {
                       <dl className="space-y-1.5">
                         {DETAILS.map(([k, v]) => (
                           <div key={k} className="rounded-lg border border-[var(--border-subtle)] px-2.5 py-1.5">
-                            <dt className="text-[11px] text-[var(--text-muted)]">{k}</dt>
+                            <dt className="text-xs text-[var(--text-muted)]">{k}</dt>
                             <dd className="text-[13px] font-semibold text-[var(--text-primary)]">{v}</dd>
                           </div>
                         ))}

@@ -44,6 +44,8 @@ export function Header() {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+  /* One group open at a time in the drawer, so the menu stays short. */
+  const [openGroup, setOpenGroup] = useState<string | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [compact, setCompact] = useState(false);
@@ -259,7 +261,7 @@ export function Header() {
                       <div className="mega-surface bg-[var(--bg-card-elevated)] border border-[var(--border-subtle)] rounded-2xl shadow-[var(--shadow-elevated)] p-5 grid grid-cols-2 gap-6">
                         {item.columns.map((col) => (
                           <div key={col.heading} className="flex flex-col">
-                            <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-2.5 px-2">
+                            <p className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-2.5 px-2">
                               {col.heading}
                             </p>
                             <ul className="space-y-1 flex-1">
@@ -385,26 +387,38 @@ export function Header() {
                   <X className="w-5 h-5" />
                 </button>
               </div>
-              <nav aria-label="Mobile navigation" className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-3">
+              <nav aria-label="Mobile navigation" className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-2">
                 <Link
                   href="/"
                   onClick={() => setMobileOpen(false)}
                   aria-current={activeId === "home" ? "page" : undefined}
-                  className={`flex min-h-11 items-center rounded-xl px-3 font-display text-base font-bold ${activeId === "home" ? navActive : "text-[var(--text-primary)] hover:bg-[var(--bg-muted)]"} ${focusRing}`}
+                  className={`flex min-h-9 items-center rounded-lg px-3 font-display text-[15px] font-bold ${activeId === "home" ? navActive : "text-[var(--text-primary)] hover:bg-[var(--bg-muted)]"} ${focusRing}`}
                 >
                   {pageName("/")}
                 </Link>
                 {NAV_ITEMS.map((item) => (
-                  <div key={item.id} className="mt-2 border-t border-[var(--border-subtle)] pt-2">
-                    <Link
-                      href={item.href}
-                      onClick={() => setMobileOpen(false)}
-                      aria-current={activeId === item.id ? "page" : undefined}
-                      className={`flex min-h-11 items-center justify-between rounded-xl px-3 font-display text-base font-bold ${activeId === item.id ? navActive : "text-[var(--text-primary)] hover:bg-[var(--bg-muted)]"} ${focusRing}`}
-                    >
-                      {item.label}
-                      <ArrowRight className="w-4 h-4 text-[var(--accent-deep)]" />
-                    </Link>
+                  <div key={item.id} className="mt-1 border-t border-[var(--border-subtle)] pt-1">
+                    <div className="flex items-center gap-1">
+                      <Link
+                        href={item.href}
+                        onClick={() => setMobileOpen(false)}
+                        aria-current={activeId === item.id ? "page" : undefined}
+                        className={`flex min-h-9 flex-1 items-center rounded-lg px-3 font-display text-[15px] font-bold ${activeId === item.id ? navActive : "text-[var(--text-primary)] hover:bg-[var(--bg-muted)]"} ${focusRing}`}
+                      >
+                        {item.label}
+                      </Link>
+                      <button
+                        type="button"
+                        aria-expanded={openGroup === item.id}
+                        aria-controls={`mobile-group-${item.id}`}
+                        aria-label={`${openGroup === item.id ? "Hide" : "Show"} ${item.label} pages`}
+                        onClick={() => setOpenGroup(openGroup === item.id ? null : item.id)}
+                        className={`grid size-9 shrink-0 place-items-center rounded-lg text-[var(--accent-deep)] hover:bg-[var(--bg-muted)] ${focusRing}`}
+                      >
+                        <ChevronDown aria-hidden="true" className={`size-5 transition-transform motion-reduce:transition-none ${openGroup === item.id ? "rotate-180" : ""}`} />
+                      </button>
+                    </div>
+                    <div id={`mobile-group-${item.id}`} hidden={openGroup !== item.id}>
                     {item.columns
                       .flatMap((c) => c.links)
                       .map((link) => (
@@ -412,7 +426,7 @@ export function Header() {
                           key={link.href}
                           href={link.href}
                           onClick={() => setMobileOpen(false)}
-                          className={`flex min-h-10 items-center rounded-lg px-3 text-[15px] text-[var(--text-secondary)] hover:bg-[var(--bg-muted)] hover:text-[var(--accent-deep)] ${focusRing}`}
+                          className={`flex min-h-8 items-center rounded-lg px-3 text-[15px] text-[var(--text-secondary)] hover:bg-[var(--bg-muted)] hover:text-[var(--accent-deep)] ${focusRing}`}
                         >
                           {link.label}
                         </Link>
@@ -424,12 +438,13 @@ export function Header() {
                           key={col.hubHref}
                           href={col.hubHref}
                           onClick={() => setMobileOpen(false)}
-                          className={`flex min-h-10 items-center gap-1 rounded-lg px-3 text-[15px] font-semibold text-[var(--accent-deep)] hover:bg-[var(--bg-muted)] ${focusRing}`}
+                          className={`flex min-h-8 items-center gap-1 rounded-lg px-3 text-[15px] font-semibold text-[var(--accent-deep)] hover:bg-[var(--bg-muted)] ${focusRing}`}
                         >
                           {col.hubLabel}
                           <ArrowRight className="w-4 h-4 shrink-0" />
                         </Link>
                       ))}
+                    </div>
                   </div>
                 ))}
                 {(["/pricing", "/contact"] as const).map((href) => (
@@ -438,22 +453,22 @@ export function Header() {
                     href={href}
                     onClick={() => setMobileOpen(false)}
                     aria-current={activeId === href.slice(1) ? "page" : undefined}
-                    className={`mt-2 flex min-h-11 items-center rounded-xl px-3 font-display text-base font-bold ${activeId === href.slice(1) ? navActive : "text-[var(--text-primary)] hover:bg-[var(--bg-muted)]"} ${focusRing}`}
+                    className={`mt-2 flex min-h-9 items-center rounded-lg px-3 font-display text-[15px] font-bold ${activeId === href.slice(1) ? navActive : "text-[var(--text-primary)] hover:bg-[var(--bg-muted)]"} ${focusRing}`}
                   >
                     {pageName(href)}
                   </Link>
                 ))}
               </nav>
-              <div className="shrink-0 space-y-2 border-t border-[var(--border-subtle)] p-3">
-                <div className="flex min-h-11 items-center justify-between rounded-xl bg-[var(--bg-muted)] px-3 sm:hidden">
+              <div className="shrink-0 space-y-1.5 border-t border-[var(--border-subtle)] p-2.5">
+                <div className="flex min-h-10 items-center justify-between rounded-xl bg-[var(--bg-muted)] px-3 sm:hidden">
                   <span className="text-[15px] font-medium text-[var(--text-primary)]">Appearance</span>
-                  <ThemeToggle className="inline-flex size-10" />
+                  <ThemeToggle className="inline-flex size-9" />
                 </div>
                 <div className="grid grid-cols-2 gap-2">
-                  <Link href="/login" onClick={() => setMobileOpen(false)} className={`${pillSecondary} flex min-h-11 px-3 text-[15px]`}>
+                  <Link href="/login" onClick={() => setMobileOpen(false)} className={`${pillSecondary} flex min-h-10 px-3 text-[15px]`}>
                     {pageName("/login")}
                   </Link>
-                  <Link href="/signup" onClick={() => setMobileOpen(false)} className={`${pillPrimary} flex min-h-11 px-3 text-[15px]`}>
+                  <Link href="/signup" onClick={() => setMobileOpen(false)} className={`${pillPrimary} flex min-h-10 px-3 text-[15px]`}>
                     {pageName("/signup")}
                   </Link>
                 </div>

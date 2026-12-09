@@ -31,6 +31,7 @@ import { CountUp, Reveal } from "@/components/MotionPrimitives";
 import { HeroScene } from "@/components/HeroScene";
 import { HeroAmbient } from "@/components/HeroAmbient";
 import { Hero3D } from "@/components/Hero3D";
+import { HeroStage3D } from "@/components/HeroStage3D";
 import { Photo } from "@/components/Photo";
 import { HomeProgress } from "@/components/HomeProgress";
 import { ModuleTicker } from "@/components/ModuleTicker";
@@ -137,7 +138,7 @@ export default function HomePage() {
       <JsonLd data={faqSchema} />
       <HomeProgress />
       {/* 1. HERO SECTION */}
-      <section className="relative isolate overflow-hidden pt-8 pb-14 lg:pt-10 lg:pb-20 hero-surface">
+      <section className="relative isolate overflow-hidden pt-6 pb-9 lg:pt-10 lg:pb-20 hero-surface">
         <div className="aurora" aria-hidden="true" />
         <HeroAmbient />
         <Hero3D />
@@ -206,21 +207,25 @@ export default function HomePage() {
           </div>
 
           {/* Layered stage: the product demo between two scenes from the work it supports. */}
-          <div className="mt-8 grid grid-cols-2 items-center gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_minmax(0,1fr)] xl:gap-0">
-            <div className="col-span-2 min-w-0 xl:relative xl:z-10 xl:order-2 xl:col-span-1">
+          <HeroStage3D className="mt-8">
+            <div className="hs3d-center col-span-2 min-w-0 xl:relative xl:z-10 xl:order-2 xl:col-span-1">
               <div className="mx-auto max-w-[46rem]">
                 <HeroScene>
                   <OverviewMockup />
                 </HeroScene>
               </div>
             </div>
-            <div className="drift-up xl:order-1 xl:-mr-6">
-              <Photo name="audit" priority caption="Check it on site" sizes="(min-width: 1280px) 25vw, 50vw" className="aspect-[4/5] sm:aspect-[4/3] xl:aspect-[3/4]" />
+            <div className="hs3d-photo hs3d-l xl:order-1 xl:-mr-6">
+              <div className="drift-up">
+                <Photo name="audit" priority caption="Check it on site" sizes="(min-width: 1280px) 25vw, 50vw" className="aspect-[4/5] sm:aspect-[4/3] xl:aspect-[3/4]" />
+              </div>
             </div>
-            <div className="drift-down xl:order-3 xl:-ml-6">
-              <Photo name="scan" priority caption="Scan the label" sizes="(min-width: 1280px) 25vw, 50vw" className="aspect-[4/5] sm:aspect-[4/3] xl:aspect-[3/4]" />
+            <div className="hs3d-photo hs3d-r xl:order-3 xl:-ml-6">
+              <div className="drift-down">
+                <Photo name="scan" priority caption="Scan the label" sizes="(min-width: 1280px) 25vw, 50vw" className="aspect-[4/5] sm:aspect-[4/3] xl:aspect-[3/4]" />
+              </div>
             </div>
-          </div>
+          </HeroStage3D>
         </div>
       </section>
 

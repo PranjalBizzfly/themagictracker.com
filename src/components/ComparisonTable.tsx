@@ -15,13 +15,13 @@ const mark = (yes: boolean) => (
 
 /* Fits a 360px screen without sideways scrolling: row details are hidden on phones. */
 export function ComparisonTable() {
-  const head = "px-1 py-4 text-center text-[11px] sm:px-5 sm:text-sm";
+  const head = "px-1 py-4 text-center text-xs sm:px-5 sm:text-sm";
   return (
     <div className="mx-auto max-w-[1100px] overflow-x-auto rounded-2xl border border-[var(--border-subtle)] bg-white">
       <table className="w-full border-collapse text-left">
         <thead>
           <tr className="border-b border-[var(--border-subtle)] bg-[var(--bg-section)]">
-            <th className="px-3 py-4 text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)] sm:px-6 sm:text-xs">
+            <th className="px-3 py-4 text-xs font-bold uppercase tracking-wider text-[var(--text-muted)] sm:px-6 sm:text-xs">
               Capability
             </th>
             <th className={`${head} bg-[var(--accent-soft)]/50 font-extrabold text-[var(--accent-deep)]`}>

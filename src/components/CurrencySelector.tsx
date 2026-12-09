@@ -190,7 +190,7 @@ export function CurrencySelector({ align = "right", size = "compact", className 
             })}
           </ul>
 
-          <p className="border-t border-[var(--border-subtle)] bg-[var(--bg-muted)] px-3.5 py-2.5 text-[11px] leading-relaxed text-[var(--text-muted)]">
+          <p className="border-t border-[var(--border-subtle)] bg-[var(--bg-muted)] px-3.5 py-2.5 text-xs leading-relaxed text-[var(--text-muted)]">
             Other currencies are estimates for reference. Plans are billed in {BILLING_CURRENCY}.
           </p>
         </div>

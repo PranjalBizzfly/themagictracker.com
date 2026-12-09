@@ -170,7 +170,7 @@ function Panel({ module, compact = false }: { module: Module; compact?: boolean 
     >
       <div className={`flex items-center justify-between gap-3 px-1 pb-2.5 ${short("[@media(max-height:720px)]:pb-1.5")}`}>
         <span className="text-[15px] font-bold text-white">{module.panelTitle}</span>
-        <span className="shrink-0 rounded-full border border-dashed border-white/30 px-2 py-0.5 text-[11px] font-semibold text-white/70">
+        <span className="shrink-0 rounded-full border border-dashed border-white/30 px-2 py-0.5 text-xs font-semibold text-white/70">
           Example data
         </span>
       </div>
@@ -206,7 +206,7 @@ function StageCard({ stage, index }: { stage: (typeof STAGES)[number]; index: nu
         <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#7ee8e0]">
           Stage {step(index)} / {step(STAGES.length - 1)}
         </p>
-        <span className="rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-white/75">
+        <span className="rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-white/75">
           {stage.short}
         </span>
       </div>
@@ -315,7 +315,7 @@ export function LifecycleStackSection() {
               onClick={() => go(i)}
               className={`cf-tab ${active === i ? "cf-tab-on" : ""} ${focusRing}`}
             >
-              <span className="font-mono text-[11px] opacity-70">{step(i)}</span>
+              <span className="font-mono text-xs opacity-70">{step(i)}</span>
               <span className="text-[13px] font-bold">{stage.short}</span>
             </button>
           ))}

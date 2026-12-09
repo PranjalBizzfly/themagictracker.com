@@ -13,7 +13,11 @@ import {
   Instagram,
   Linkedin,
   Mail,
+  LifeBuoy,
+  MessageSquare,
+  Phone,
   QrCode,
+  X,
   Smartphone,
   Wrench,
   Youtube,
@@ -454,6 +458,102 @@ function hubLabel(href: string): string {
 }
 
 /* An accordion below the sm breakpoint, an open column above it. */
+const endButton =
+  "flex min-h-12 items-center justify-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] px-4 text-sm font-bold text-[var(--text-primary)] transition-[transform,border-color,background-color] duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)] hover:bg-[var(--accent-soft)] active:translate-y-0 motion-reduce:transition-none";
+
+/* The closing block: who we are, how to reach us, one clear next step. */
+function FooterEnd() {
+  return (
+    <div className="fe-panel relative mx-auto w-full max-w-2xl overflow-hidden rounded-3xl p-6 text-center sm:p-9">
+      <div aria-hidden="true" className="fe-glow" />
+      <div className="relative">
+        <Link href="/" className={`${focusRing} inline-flex items-center gap-2.5 rounded-lg`}>
+          <ThemedLogo alwaysDark alt="The Magic Tracker logo" className="h-10 w-auto" />
+          <span className="font-display text-2xl font-extrabold tracking-tight text-[var(--brand-ink)]">{SITE_CONFIG.name}</span>
+        </Link>
+        <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-[var(--text-secondary)]">
+          Asset tracking, preventive maintenance and reporting for organizations that look after equipment, with QR
+          labels anyone can scan.
+        </p>
+
+        <ul className="mt-6 flex justify-center gap-3">
+          {SOCIALS.map(({ label, href, icon: Icon, brand }) => (
+            <li key={label}>
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={label}
+                style={{ "--brand": brand } as React.CSSProperties}
+                className={`${focusRing} grid size-11 place-items-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-card)] text-[var(--text-primary)] transition-[transform,background-color,border-color,color,box-shadow] duration-200 hover:-translate-y-1 hover:border-[var(--brand)] hover:bg-[var(--brand)] hover:text-white hover:shadow-[0_12px_24px_-8px_var(--brand)] motion-reduce:transition-none motion-reduce:hover:translate-y-0`}
+              >
+                <Icon aria-hidden="true" className="size-[18px]" />
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <ul className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[13px] font-semibold text-[var(--text-primary)]">
+          {["Free Beginner plan", "No credit card required", "Scan with any phone camera"].map((point) => (
+            <li key={point} className="inline-flex items-center gap-1.5">
+              <CheckCircle2 aria-hidden="true" className="size-4 text-[var(--accent)]" />
+              {point}
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <Link href="/contact/contact-sales" className={`${focusRing} ${endButton}`}>
+            <MessageSquare aria-hidden="true" className="size-4 text-[var(--accent)]" />
+            {pageName("/contact/contact-sales")}
+          </Link>
+          <Link href="/support/help-centre" className={`${focusRing} ${endButton}`}>
+            <LifeBuoy aria-hidden="true" className="size-4 text-[var(--accent)]" />
+            {pageName("/support/help-centre")}
+          </Link>
+        </div>
+
+        <Link
+          href="/signup"
+          className={`${focusRing} group mt-3 flex min-h-14 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#075957] to-[#0b7a76] text-sm font-extrabold uppercase tracking-wider text-white shadow-[0_18px_34px_-14px_rgba(11,122,118,0.8)] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_22px_40px_-14px_rgba(11,122,118,0.95)] active:translate-y-0 motion-reduce:transition-none`}
+        >
+          Get Started Free
+          <ArrowRight aria-hidden="true" className="size-4 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none" />
+        </Link>
+      </div>
+    </div>
+  );
+}
+
+/* Phones only: Call, Enquire and a close button pinned to the bottom edge. */
+function MobileActionBar() {
+  const [open, setOpen] = useState(true);
+  if (!open) return null;
+  return (
+    <div className="fixed inset-x-0 bottom-0 z-40 flex items-center gap-2.5 border-t border-[var(--border-subtle)] bg-[var(--bg-card)]/95 px-3 py-2.5 backdrop-blur md:hidden">
+      <Link href="/support/help-centre" className={`${focusRing} inline-flex min-h-11 items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-main)] px-4 text-sm font-bold text-[var(--text-primary)]`}>
+        <Phone aria-hidden="true" className="size-4 text-[var(--accent)]" />
+        Help
+      </Link>
+      <Link
+        href="/contact/contact-sales"
+        className={`${focusRing} inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#075957] to-[#0b7a76] px-4 text-sm font-extrabold text-white shadow-[0_10px_22px_-10px_rgba(11,122,118,0.9)]`}
+      >
+        <MessageSquare aria-hidden="true" className="size-4" />
+        Enquire Now
+      </Link>
+      <button
+        type="button"
+        onClick={() => setOpen(false)}
+        aria-label="Close this bar"
+        className={`${focusRing} grid size-11 shrink-0 place-items-center rounded-xl text-[var(--text-muted)] hover:text-[var(--text-primary)]`}
+      >
+        <X aria-hidden="true" className="size-4" />
+      </button>
+    </div>
+  );
+}
+
 function LinkGroup({ group }: { group: FooterGroup }) {
   const [open, setOpen] = useState(false);
   const id = `footer-${group.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
@@ -635,7 +735,7 @@ export function Footer() {
                       <Icon aria-hidden="true" className="size-[18px] transition-transform duration-200 group-hover:rotate-[-8deg] group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:rotate-0" />
                       <span
                         aria-hidden="true"
-                        className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 translate-y-1 whitespace-nowrap rounded-md bg-[var(--brand)] px-2 py-1 text-[11px] font-bold text-white opacity-0 shadow-lg transition-[opacity,transform] duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 motion-reduce:transition-none"
+                        className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 translate-y-1 whitespace-nowrap rounded-md bg-[var(--brand)] px-2 py-1 text-xs font-bold text-white opacity-0 shadow-lg transition-[opacity,transform] duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 motion-reduce:transition-none"
                       >
                         {label}
                       </span>
@@ -663,7 +763,7 @@ export function Footer() {
                       </Link>
                       <span className="block text-xs leading-snug text-[var(--text-muted)]">{item.sub}</span>
                     </span>
-                    <span className="shrink-0 rounded-full bg-[var(--accent-soft)] px-2.5 py-1 text-[11px] font-bold text-[var(--accent-deep)]">
+                    <span className="shrink-0 rounded-full bg-[var(--accent-soft)] px-2.5 py-1 text-xs font-bold text-[var(--accent-deep)]">
                       {item.tag}
                     </span>
                   </div>
@@ -759,6 +859,10 @@ export function Footer() {
         </nav>
       </div>
 
+      <div className="w-full border-t border-[var(--border-subtle)] px-5 pt-10 sm:px-8 lg:px-12 2xl:px-20">
+        <FooterEnd />
+      </div>
+
       {/* Bottom bars */}
       <div className="border-t border-[var(--border-subtle)] bg-[var(--bg-main)] text-sm text-[var(--text-muted)]">
         <div className="flex w-full flex-col items-center gap-5 px-5 py-6 sm:px-8 lg:flex-row lg:justify-between lg:px-12 2xl:px-20">
@@ -799,6 +903,7 @@ export function Footer() {
           </p>
         </div>
       </div>
+      <MobileActionBar />
     </footer>
   );
 }

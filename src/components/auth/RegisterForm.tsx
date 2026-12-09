@@ -358,7 +358,7 @@ function RegisterFormInner({ onRegister = handOffRegistration }: { onRegister?: 
                 />
               ))}
             </div>
-            <p className="mt-1 text-[11px] text-[var(--text-muted)]">
+            <p className="mt-1 text-xs text-[var(--text-muted)]">
               Password strength: <span className="font-semibold text-[var(--text-secondary)]">{strength.label}</span>
             </p>
           </div>
@@ -369,7 +369,7 @@ function RegisterFormInner({ onRegister = handOffRegistration }: { onRegister?: 
             return (
               <li
                 key={rule.id}
-                className={`flex items-center gap-1.5 text-[11px] transition-colors motion-reduce:transition-none ${
+                className={`flex items-center gap-1.5 text-xs transition-colors motion-reduce:transition-none ${
                   met ? "text-[var(--accent-deep)]" : "text-[var(--text-muted)]"
                 }`}
               >

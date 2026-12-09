@@ -1,0 +1,53 @@
+/* Opening animation. Always dark, whatever the site theme. */
+html[data-intro="done"] .si { display: none; }
+html[data-intro="playing"] { overflow: hidden; }
+
+.si { position: fixed; inset: 0; z-index: 100000; display: grid; place-items: center; color: #e6ecf5; font-family: var(--font-display); overflow: hidden;
+  /* failsafe: if scripts never run, the overlay still disappears on its own */
+  animation: si-failsafe .01s linear 5s forwards; }
+.si-panel { position: absolute; left: 0; right: 0; height: 50.2%; background: linear-gradient(180deg, #070b14, #0a1220); transition: transform .75s cubic-bezier(.76, 0, .24, 1); }
+.si-top { top: 0; } .si-bot { bottom: 0; background: linear-gradient(0deg, #04070d, #0a1220); }
+.si[data-phase="exit"] .si-top { transform: translateY(-101%); }
+.si[data-phase="exit"] .si-bot { transform: translateY(101%); }
+.si[data-phase="exit"] .si-stage, .si[data-phase="exit"] .si-skip { opacity: 0; transform: scale(1.04); transition: opacity .3s, transform .5s; }
+
+.si-stage { position: relative; display: grid; justify-items: center; gap: 1.1rem; padding: 1.5rem; text-align: center; }
+.si-glow { position: absolute; left: 50%; top: 36%; width: min(46rem, 120vw); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(17 173 165 / .28), transparent); filter: blur(30px); opacity: 0; animation: si-fade 1.2s ease .1s forwards; }
+.si-grid { position: absolute; inset: -40vmax; opacity: 0; background-image: linear-gradient(rgb(45 212 200 / .07) 1px, transparent 1px), linear-gradient(90deg, rgb(45 212 200 / .07) 1px, transparent 1px);
+  background-size: 44px 44px; mask-image: radial-gradient(closest-side, #000 20%, transparent 70%); animation: si-fade 1.4s ease .2s forwards; pointer-events: none; }
+
+/* scan frame */
+.si-frame { position: relative; display: grid; place-items: center; width: 8.5rem; height: 8.5rem; }
+.si-frame i { position: absolute; width: 1.7rem; height: 1.7rem; border: 0 solid #2dd4c8; opacity: 0; animation: si-lock .7s cubic-bezier(.2, .8, .2, 1) .25s forwards; }
+.si-frame .tl { top: 0; left: 0; border-width: 3px 0 0 3px; border-top-left-radius: .5rem; --x: -1.6rem; --y: -1.6rem; }
+.si-frame .tr { top: 0; right: 0; border-width: 3px 3px 0 0; border-top-right-radius: .5rem; --x: 1.6rem; --y: -1.6rem; }
+.si-frame .bl { bottom: 0; left: 0; border-width: 0 0 3px 3px; border-bottom-left-radius: .5rem; --x: -1.6rem; --y: 1.6rem; }
+.si-frame .br { bottom: 0; right: 0; border-width: 0 3px 3px 0; border-bottom-right-radius: .5rem; --x: 1.6rem; --y: 1.6rem; }
+.si-logo { height: 3.6rem; width: auto; opacity: 0; transform: scale(.82); animation: si-pop .8s cubic-bezier(.2, .8, .2, 1) .55s forwards; filter: drop-shadow(0 0 18px rgb(45 212 200 / .35)); }
+.si-scan { position: absolute; left: .4rem; right: .4rem; top: 0; height: 2px; border-radius: 2px; opacity: 0;
+  background: linear-gradient(90deg, transparent, #2dd4c8, transparent); box-shadow: 0 0 16px 3px rgb(45 212 200 / .55); animation: si-sweep 1s ease-in-out 1s forwards; }
+.si-frame::after { content: ""; position: absolute; inset: 0; border-radius: .6rem; opacity: 0; box-shadow: 0 0 0 1px #2dd4c8, 0 0 28px rgb(45 212 200 / .5); animation: si-flash .6s ease 2s forwards; }
+
+/* wordmark */
+.si-name { display: flex; flex-wrap: wrap; justify-content: center; margin: .6rem 0 0; font-size: clamp(1.9rem, 6vw, 3.2rem); font-weight: 800; letter-spacing: -.03em; color: #fff; line-height: 1.1; }
+.si-name span { display: inline-block; opacity: 0; transform: translateY(.7em); animation: si-rise .6s cubic-bezier(.2, .8, .2, 1) calc(1.45s + var(--i) * 38ms) forwards; }
+.si-tag { margin: 0; max-width: 28rem; font-size: clamp(.85rem, 2.4vw, 1rem); color: #94a3b8; opacity: 0; animation: si-fade .8s ease 2.1s forwards; }
+.si-bar { width: min(14rem, 60vw); height: 2px; margin-top: 1rem; border-radius: 2px; background: #1c2638; overflow: hidden; opacity: 0; animation: si-fade .4s ease .3s forwards; }
+.si-bar i { display: block; height: 100%; width: 100%; transform: scaleX(0); transform-origin: left; background: linear-gradient(90deg, #11ada5, #2dd4c8); animation: si-fill 2.7s cubic-bezier(.4, 0, .2, 1) .3s forwards; }
+
+.si-skip { position: absolute; right: 1.25rem; bottom: 1.25rem; min-height: 2.5rem; padding: 0 1rem; border-radius: 999px; border: 1px solid #2a3650; background: rgb(255 255 255 / .04); color: #cbd5e1; font-size: .82rem; font-weight: 700; cursor: pointer; opacity: 0; animation: si-fade .4s ease .6s forwards; }
+.si-skip:hover { color: #fff; border-color: #2dd4c8; }
+.si-skip:focus-visible { outline: 2px solid #2dd4c8; outline-offset: 3px; }
+
+@keyframes si-fade { to { opacity: 1; } }
+@keyframes si-lock { from { opacity: 0; transform: translate(var(--x), var(--y)); } to { opacity: 1; transform: none; } }
+@keyframes si-pop { to { opacity: 1; transform: none; } }
+@keyframes si-sweep { 0% { opacity: 0; top: 0; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { opacity: 0; top: calc(100% - 2px); } }
+@keyframes si-flash { 0% { opacity: 0; } 35% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes si-rise { to { opacity: 1; transform: none; } }
+@keyframes si-fill { to { transform: scaleX(1); } }
+@keyframes si-failsafe { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+
+@media (prefers-reduced-motion: reduce) { .si { display: none !important; } html[data-intro="playing"] { overflow: auto; } }
+@media (max-width: 480px) { .si-frame { width: 7rem; height: 7rem; } .si-logo { height: 3rem; } .si-skip { right: .75rem; bottom: .75rem; } }
