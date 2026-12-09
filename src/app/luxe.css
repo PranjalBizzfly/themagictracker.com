@@ -1,0 +1,182 @@
+/* ============================================================
+   Luxe layer: restraint, depth and light.
+   Loaded last. It softens the earlier 3D pass (no hard button edges, no blurry heading shadows)
+   and adds hairline borders, a grain and a cursor spotlight.
+   ============================================================ */
+:root {
+  --teal-1: #bfeee9;
+  --teal-2: #11ada5;
+  --teal-3: #0a726e;
+  --teal-line: linear-gradient(90deg, transparent, rgba(17, 173, 165, 0.75), transparent);
+  --lux-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --lux-card-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 0 0 1px rgba(10, 29, 60, 0.05), 0 12px 28px -18px rgba(10, 29, 60, 0.22), 0 40px 70px -48px rgba(10, 29, 60, 0.28);
+  --lux-card-shadow-hover: 0 1px 0 rgba(255, 255, 255, 0.95) inset, 0 0 0 1px rgba(17, 173, 165, 0.35), 0 18px 36px -18px rgba(10, 29, 60, 0.3), 0 50px 90px -50px rgba(17, 173, 165, 0.4);
+}
+html.dark {
+  --lux-card-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 0 0 1px rgba(255, 255, 255, 0.06), 0 14px 30px -18px rgba(0, 0, 0, 0.7), 0 40px 80px -50px rgba(0, 0, 0, 0.8);
+  --lux-card-shadow-hover: 0 1px 0 rgba(255, 255, 255, 0.09) inset, 0 0 0 1px rgba(45, 212, 200, 0.4), 0 20px 40px -18px rgba(0, 0, 0, 0.8), 0 50px 90px -50px rgba(45, 212, 200, 0.3);
+}
+
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+::selection { background: rgba(17, 173, 165, 0.28); color: inherit; }
+
+/* ---- Typography: tighter, calmer, no blurry shadows ---- */
+h1, h2, h3, h4, h5, h6,
+main h1, main h2, main h3,
+html.dark h1, html.dark h2, html.dark h3, html.dark h4, html.dark h5, html.dark h6,
+html.dark main h1, html.dark main h2, html.dark main h3,
+.site-footer h1, .site-footer h2, .site-footer h3, .site-footer h4 {
+  text-shadow: none;
+}
+h1, h2 { letter-spacing: -0.028em; }
+h3, h4 { letter-spacing: -0.015em; }
+main .text-gradient, h1 .text-gradient, h2 .text-gradient, h3 .text-gradient,
+html.dark main .text-gradient, html.dark h1 .text-gradient, html.dark h2 .text-gradient {
+  filter: none;
+}
+/* Gradient text gains a slow teal sheen. */
+.text-gradient {
+  background-size: 220% 100%;
+  animation: lux-sheen 9s ease-in-out infinite alternate;
+}
+@keyframes lux-sheen { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+
+/* ---- Surfaces: hairline borders, inner light, deep soft shadows ---- */
+.card-enterprise,
+.depth-card,
+main [class*="rounded-2xl"][class*="border"],
+main [class*="rounded-3xl"][class*="border"],
+main [class*="rounded-xl"][class*="border"][class*="bg-"] {
+  border-color: transparent;
+  box-shadow: var(--lux-card-shadow);
+}
+@media (hover: hover) and (pointer: fine) {
+  .card-enterprise[data-tilt],
+  .depth-card[data-tilt],
+  main [class*="rounded-2xl"][class*="border"][data-tilt],
+  main [class*="rounded-3xl"][class*="border"][data-tilt],
+  main [class*="rounded-xl"][class*="border"][class*="bg-"][data-tilt] {
+    border-color: transparent;
+    box-shadow: var(--lux-card-shadow-hover);
+    transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px);
+    background-image: radial-gradient(320px circle at var(--gx, 50%) var(--gy, 0%), rgba(17, 173, 165, 0.09), transparent 62%);
+  }
+}
+main [data-flat][class*="rounded-"] { box-shadow: var(--lux-card-shadow); }
+
+/* ---- Buttons: refined gradient, inner highlight, soft glow. No hard edges. ---- */
+.btn-primary {
+  background: linear-gradient(135deg, #0a1d3c 0%, #0b4a55 55%, #0e7f79 115%);
+  color: #fff;
+  border: 1px solid rgba(17, 173, 165, 0.45);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18) inset, 0 10px 24px -10px rgba(10, 29, 60, 0.6), 0 0 0 0 rgba(17, 173, 165, 0);
+  letter-spacing: 0.01em;
+  transition: transform 0.3s var(--lux-ease), box-shadow 0.3s ease, border-color 0.3s ease, filter 0.3s ease;
+}
+.btn-primary:hover {
+  border-color: rgba(126, 232, 224, 0.85);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.25) inset, 0 16px 34px -12px rgba(10, 29, 60, 0.7), 0 0 28px -6px rgba(17, 173, 165, 0.45);
+  filter: brightness(1.06);
+}
+.btn-primary:active {
+  transform: translateY(1px) scale(0.99);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.12) inset, 0 4px 10px -6px rgba(10, 29, 60, 0.6);
+}
+.btn-secondary,
+main a[class*="rounded-"][class*="bg-"],
+main button[class*="rounded-"][class*="bg-"],
+.pill-3d {
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 0 0 1px rgba(10, 29, 60, 0.06), 0 6px 14px -8px rgba(10, 29, 60, 0.2);
+}
+html.dark .btn-secondary,
+html.dark main a[class*="rounded-"][class*="bg-"],
+html.dark main button[class*="rounded-"][class*="bg-"] {
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 0 0 1px rgba(255, 255, 255, 0.08), 0 8px 18px -10px rgba(0, 0, 0, 0.7);
+}
+@media (hover: hover) {
+  .btn-secondary:hover,
+  main a[class*="rounded-"][class*="bg-"]:hover,
+  main button[class*="rounded-"][class*="bg-"]:hover,
+  .pill-3d:hover {
+    translate: 0 -1px;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 0 0 1px rgba(17, 173, 165, 0.4), 0 12px 24px -10px rgba(10, 29, 60, 0.28);
+  }
+}
+
+/* ---- Teal accents: hairlines and eyebrows ---- */
+.eyebrow-pill {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--bg-card), var(--bg-card)) padding-box,
+    linear-gradient(120deg, rgba(17, 173, 165, 0.8), rgba(37, 99, 235, 0.35), rgba(17, 173, 165, 0.8)) border-box;
+  letter-spacing: 0.06em;
+  box-shadow: 0 8px 20px -14px rgba(10, 114, 110, 0.5);
+}
+.section-y { position: relative; }
+.section-y + .section-y::before,
+.sec-band::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: min(34rem, 70%);
+  height: 1px;
+  transform: translateX(-50%);
+  background: var(--teal-line);
+  pointer-events: none;
+}
+.sec-band { position: relative; }
+
+/* ---- Atmosphere: film grain and a soft cursor spotlight ---- */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.045;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+html.dark body::after { opacity: 0.06; mix-blend-mode: screen; }
+.lux-spot {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  background: radial-gradient(520px circle at var(--sx, 50%) var(--sy, 50%), rgba(17, 173, 165, 0.10), rgba(17, 173, 165, 0.06) 40%, transparent 70%);
+}
+.lux-spot[data-on] { opacity: 1; }
+
+/* ---- Header: frosted glass with a teal hairline ---- */
+header[data-site-header] {
+  backdrop-filter: saturate(1.6) blur(18px);
+  -webkit-backdrop-filter: saturate(1.6) blur(18px);
+  box-shadow: 0 1px 0 rgba(17, 173, 165, 0.28), 0 18px 40px -30px rgba(10, 29, 60, 0.35);
+}
+
+/* ---- Footer: teal hairline at the top ---- */
+.site-footer { position: relative; }
+.site-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: var(--teal-line);
+}
+
+/* ---- Scrollbar ---- */
+html { scrollbar-width: thin; scrollbar-color: rgba(17, 173, 165, 0.5) transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: linear-gradient(#11ada5, #0a726e); border-radius: 999px; border: 2px solid transparent; background-clip: padding-box; }
+
+/* ---- Stat panel: numbers in a calm teal-edged plate ---- */
+.stat-dock > .container-x > div { box-shadow: var(--lux-card-shadow); }
+
+@media (prefers-reduced-motion: reduce) {
+  .text-gradient { animation: none; }
+  .lux-spot { display: none; }
+}
+@media print { body::after, .lux-spot { display: none; } }

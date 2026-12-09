@@ -11,15 +11,15 @@ import { SITE_CONFIG } from "@/data/site";
    capabilities the product already describes elsewhere on the site. */
 
 const LOGIN_FEATURES = [
-  { Icon: ClipboardList, title: "Asset register", subs: ["Status tracking", "Allocations", "Check-in"] },
-  { Icon: QrCode, title: "QR labels", subs: ["Print in batches", "Scan with any phone", "Field audits"] },
-  { Icon: Wrench, title: "Maintenance & reports", subs: ["Schedules", "Depreciation", "Scheduled reports"] },
+  { Icon: ClipboardList, title: "Asset Register", subs: ["Status tracking", "Allocations", "Check-in"] },
+  { Icon: QrCode, title: "QR Labels", subs: ["Print in batches", "Scan with any phone", "Field audits"] },
+  { Icon: Wrench, title: "Maintenance & Reports", subs: ["Schedules", "Depreciation", "Scheduled reports"] },
 ];
 
 export function LoginView() {
   return (
     <AuthShell
-      badge="Asset tracking platform"
+      badge="Asset Tracking Platform"
       headline="Every asset your organization owns,"
       highlight="in one place."
       subtitle="Your workspace keeps the register, QR labels, maintenance and audits together. Sign in to pick up where your team left off."
@@ -54,7 +54,7 @@ const REGISTER_BENEFITS = [
 export function RegisterView() {
   return (
     <AuthShell
-      badge="Start your workspace"
+      badge="Start Your Workspace"
       headline="Set up your workspace"
       highlight="the same day."
       subtitle="Create your organization, import your existing spreadsheet and print QR labels in one sitting. Upgrade only when you need more."
@@ -79,14 +79,14 @@ export function RegisterView() {
 export function SignedOutView() {
   return (
     <AuthShell
-      badge="Session ended"
+      badge="Session Ended"
       headline="See you"
       highlight="next time."
       subtitle="Your assets, schedules and audit history stay safe in your workspace until you're back."
     >
       <AuthCard
         badge={<CardBadge icon={<LogOut />}>Session ended</CardBadge>}
-        title="You've been signed out"
+        title="You've Been Signed Out"
         subtitle={`Your session has been securely closed. Thanks for using ${SITE_CONFIG.name}.`}
       >
         <div className="space-y-3">

@@ -64,10 +64,10 @@ function SignupPlanSelectorInner() {
       <div className="text-center max-w-2xl mx-auto space-y-3">
         <span className="eyebrow-pill">
           <span className="eyebrow-dot" />
-          Choose your plan
+          Choose Your Plan
         </span>
         <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[var(--text-primary)] leading-tight">
-          Pick the plan that fits your organization
+          Pick The Plan That Fits Your Organization
         </h1>
         <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
           You can upgrade, downgrade, or cancel anytime. Every plan includes a full workspace for
@@ -140,7 +140,7 @@ function SignupPlanSelectorInner() {
               onClick={() => setSelectedId(plan.id)}
               className={`rounded-2xl p-6 sm:p-7 flex flex-col justify-between cursor-pointer transition-all border ${
                 isSelected
-                  ? "bg-[var(--bg-card)] border-[var(--accent)] ring-2 ring-[var(--accent)]/25 shadow-[0_18px_40px_-16px_rgba(16,168,116,0.2)] dark:shadow-[0_18px_40px_-16px_rgba(61,213,152,0.16)]"
+                  ? "bg-[var(--bg-card)] border-[var(--accent)] ring-2 ring-[var(--accent)]/25 shadow-[0_18px_40px_-16px_rgba(17,173,165,0.2)] dark:shadow-[0_18px_40px_-16px_rgba(45,212,200,0.16)]"
                   : "bg-[var(--bg-section)]/70 border-[var(--border-subtle)] hover:bg-[var(--bg-card)] hover:border-[var(--border-strong)]"
               }`}
             >
@@ -215,7 +215,7 @@ function SignupPlanSelectorInner() {
                       Selected
                     </>
                   ) : (
-                    "Select plan"
+                    "Select Plan"
                   )}
                 </button>
               </div>
@@ -232,7 +232,7 @@ function SignupPlanSelectorInner() {
           onClick={handleContinue}
           className="btn-primary btn-shine"
         >
-          Continue with {selectedPlan.name}
+          Continue With {selectedPlan.name}
           <ArrowRight className="w-4 h-4" />
         </button>
         <p className="text-xs text-[var(--text-muted)]">

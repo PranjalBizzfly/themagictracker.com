@@ -33,11 +33,11 @@ export function DemoVideoPlayer({ demo }: { demo: ProductDemo }) {
         <source src={url(demo.files.webm)} type="video/webm" />
         <source src={url(demo.files.mp4)} type="video/mp4" />
         <track kind="captions" src={url(demo.files.captions)} srcLang="en" label="English" default />
-        Your browser cannot play this video. <a href={url(demo.files.mp4)}>Download the MP4</a>.
+        Your browser cannot play this video. <a href={url(demo.files.mp4)}>Download The MP4</a>.
       </video>
       <details className="mt-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-5 py-3">
         <summary className="cursor-pointer text-sm font-semibold text-[var(--text-primary)]">
-          Read the video transcript
+          Read The Video Transcript
         </summary>
         <ol className="mt-3 list-decimal space-y-2 pl-5 text-[15px] leading-relaxed text-[var(--text-secondary)]">
           {demo.transcript.map((line) => (

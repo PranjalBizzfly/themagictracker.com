@@ -1,3 +1,5 @@
+import { EXTENDED_PAGES } from "./extended-pages";
+
 export interface PageEntry {
   num: number;
   slug: string;
@@ -15,11 +17,11 @@ export interface PageEntry {
   relatedSlugs: string[];
 }
 
-export const ALL_PAGES: PageEntry[] = [
+const BASE_PAGES: PageEntry[] = [
   {
     "num": 1,
     "slug": "/",
-    "title": "The Magic Tracker \u2014 Asset Tracking, Maintenance & Reporting",
+    "title": "The Magic Tracker | Asset Tracking, Maintenance & Reporting",
     "category": "Company & Main Website",
     "parent": "/",
     "purpose": "Main marketing homepage introducing The Magic Tracker platform",
@@ -27,20 +29,20 @@ export const ALL_PAGES: PageEntry[] = [
     "intent": "Commercial / Navigational",
     "source": "https://themagictracker.com/",
     "visual": "Interactive Overview Dashboard Mockup",
-    "seoTitle": "The Magic Tracker \u2014 Asset Tracking, Maintenance & Reporting",
+    "seoTitle": "The Magic Tracker | Asset Tracking, Maintenance & Reporting",
     "metaDescription": "Main marketing homepage introducing The Magic Tracker platform. Explore verified capabilities in The Magic Tracker for IT, Facilities, Operations, Finance Leaders.",
-    "h1": "The Magic Tracker \u2014 Asset Tracking, Maintenance & Reporting",
+    "h1": "The Magic Tracker | Asset Tracking, Maintenance & Reporting",
     "relatedSlugs": [
-      "/about/philosophy",
-      "/about/organization-model",
+      "/about/better-than-spreadsheets-lighter-than-a-cmms",
+      "/about/separate-organization-data",
       "/security",
-      "/security/data-ownership"
+      "/security/your-data-and-exportability"
     ]
   },
   {
     "num": 2,
     "slug": "/about",
-    "title": "About The Magic Tracker",
+    "title": "About",
     "category": "Company & Main Website",
     "parent": "/",
     "purpose": "Overview of The Magic Tracker mission and asset management platform",
@@ -48,20 +50,20 @@ export const ALL_PAGES: PageEntry[] = [
     "intent": "Informational",
     "source": "https://themagictracker.com/",
     "visual": "Platform Architecture Diagram",
-    "seoTitle": "About The Magic Tracker",
+    "seoTitle": "About | The Magic Tracker",
     "metaDescription": "Overview of The Magic Tracker mission and asset management platform. Explore verified capabilities in The Magic Tracker for Prospective Buyers & Partners.",
-    "h1": "About The Magic Tracker",
+    "h1": "About",
     "relatedSlugs": [
-      "/about/organization-model",
+      "/about/separate-organization-data",
       "/security",
-      "/security/data-ownership",
-      "/security/role-based-access"
+      "/security/your-data-and-exportability",
+      "/security/role-based-access-control-overview"
     ]
   },
   {
     "num": 3,
-    "slug": "/about/philosophy",
-    "title": "Better Than Spreadsheets, Lighter Than a CMMS",
+    "slug": "/about/better-than-spreadsheets-lighter-than-a-cmms",
+    "title": "Better Than Spreadsheets, Lighter Than A CMMS",
     "category": "Company & Main Website",
     "parent": "/",
     "purpose": "Explain The Magic Tracker positioning between spreadsheets and heavy CMMS",
@@ -69,20 +71,20 @@ export const ALL_PAGES: PageEntry[] = [
     "intent": "Commercial / Comparison",
     "source": "https://themagictracker.com/#comparison",
     "visual": "Comparison Matrix Graphic",
-    "seoTitle": "Better Than Spreadsheets, Lighter Than a CMMS | The Magic Tracker",
+    "seoTitle": "Better Than Spreadsheets, Lighter Than A CMMS | The Magic Tracker",
     "metaDescription": "Explain The Magic Tracker positioning between spreadsheets and heavy CMMS. Explore verified capabilities in The Magic Tracker for Operations & IT Managers.",
-    "h1": "Better Than Spreadsheets, Lighter Than a CMMS",
+    "h1": "Better Than Spreadsheets, Lighter Than A CMMS",
     "relatedSlugs": [
       "/security",
-      "/security/data-ownership",
-      "/security/role-based-access",
-      "/security/audit-trail"
+      "/security/your-data-and-exportability",
+      "/security/role-based-access-control-overview",
+      "/security/full-audit-trail-and-accountability"
     ]
   },
   {
     "num": 4,
-    "slug": "/about/organization-model",
-    "title": "Multi-Tenant Organization Model",
+    "slug": "/about/separate-organization-data",
+    "title": "Separate Organization Data",
     "category": "Company & Main Website",
     "parent": "/",
     "purpose": "Explain how organizations, companies, locations, and users are structured",
@@ -90,61 +92,61 @@ export const ALL_PAGES: PageEntry[] = [
     "intent": "Informational",
     "source": "https://themagictracker.com/",
     "visual": "Org Hierarchy Diagram",
-    "seoTitle": "Multi-Tenant Organization Model | The Magic Tracker",
+    "seoTitle": "Separate Organization Data | The Magic Tracker",
     "metaDescription": "Explain how organizations, companies, locations, and users are structured. Explore verified capabilities in The Magic Tracker for Enterprise Admins.",
-    "h1": "Multi-Tenant Organization Model",
+    "h1": "Separate Organization Data",
     "relatedSlugs": [
-      "/security/data-ownership",
-      "/security/role-based-access",
-      "/security/audit-trail",
-      "/get-the-app"
+      "/security/your-data-and-exportability",
+      "/security/role-based-access-control-overview",
+      "/security/full-audit-trail-and-accountability",
+      "/get-the-android-field-app"
     ]
   },
   {
     "num": 5,
     "slug": "/security",
-    "title": "Security & Data Protection",
+    "title": "Security",
     "category": "Company & Main Website",
     "parent": "/",
-    "purpose": "Summarize organization isolation, bcrypt hashing, RBAC, HTTPS, and audit trails",
+    "purpose": "Summarize organization isolation, one-way hashing, Role-based access, HTTPS, and audit trails",
     "audience": "Security & IT Reviewers",
     "intent": "Trust / Informational",
-    "source": "https://themagictracker.com/privacy",
+    "source": "https://themagictracker.com/privacy-policy",
     "visual": "Security Pillars Grid",
-    "seoTitle": "Security & Data Protection | The Magic Tracker",
-    "metaDescription": "Summarize organization isolation, bcrypt hashing, RBAC, HTTPS, and audit trails. Explore verified capabilities in The Magic Tracker for Security & IT Reviewers.",
-    "h1": "Security & Data Protection",
+    "seoTitle": "Security | The Magic Tracker",
+    "metaDescription": "Summarize organization isolation, one-way hashing, Role-based access, HTTPS, and audit trails. Explore verified capabilities in The Magic Tracker for Security & IT Reviewers.",
+    "h1": "Security",
     "relatedSlugs": [
-      "/security/role-based-access",
-      "/security/audit-trail",
-      "/get-the-app",
-      "/our-products"
+      "/security/role-based-access-control-overview",
+      "/security/full-audit-trail-and-accountability",
+      "/get-the-android-field-app",
+      "/our-product-family"
     ]
   },
   {
     "num": 6,
-    "slug": "/security/data-ownership",
+    "slug": "/security/your-data-and-exportability",
     "title": "Your Data & Exportability",
     "category": "Company & Main Website",
     "parent": "/",
     "purpose": "Detail customer data ownership and CSV/Excel export capabilities",
     "audience": "Procurement & Legal Teams",
     "intent": "Trust / Informational",
-    "source": "https://themagictracker.com/terms",
+    "source": "https://themagictracker.com/terms-of-service",
     "visual": "Export Workflow Card",
     "seoTitle": "Your Data & Exportability | The Magic Tracker",
     "metaDescription": "Detail customer data ownership and CSV/Excel export capabilities. Explore verified capabilities in The Magic Tracker for Procurement & Legal Teams.",
     "h1": "Your Data & Exportability",
     "relatedSlugs": [
-      "/security/audit-trail",
-      "/get-the-app",
-      "/our-products",
+      "/security/full-audit-trail-and-accountability",
+      "/get-the-android-field-app",
+      "/our-product-family",
       "/"
     ]
   },
   {
     "num": 7,
-    "slug": "/security/role-based-access",
+    "slug": "/security/role-based-access-control-overview",
     "title": "Role-Based Access Control Overview",
     "category": "Company & Main Website",
     "parent": "/",
@@ -157,57 +159,57 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Explain server-enforced permissions across Admins, Managers, Staff, Technicians, and Auditors. Explore verified capabilities in The Magic Tracker for IT & Compliance Leads.",
     "h1": "Role-Based Access Control Overview",
     "relatedSlugs": [
-      "/get-the-app",
-      "/our-products",
+      "/get-the-android-field-app",
+      "/our-product-family",
       "/",
       "/about"
     ]
   },
   {
     "num": 8,
-    "slug": "/security/audit-trail",
+    "slug": "/security/full-audit-trail-and-accountability",
     "title": "Full Audit Trail & Accountability",
     "category": "Company & Main Website",
     "parent": "/",
-    "purpose": "Explain immutable logging of every record change and QR scan",
+    "purpose": "Explain unchangeable logging of every record change and QR scan",
     "audience": "Auditors & Finance Teams",
     "intent": "Informational",
     "source": "https://themagictracker.com/",
     "visual": "Activity Log Preview",
     "seoTitle": "Full Audit Trail & Accountability | The Magic Tracker",
-    "metaDescription": "Explain immutable logging of every record change and QR scan. Explore verified capabilities in The Magic Tracker for Auditors & Finance Teams.",
+    "metaDescription": "Explain unchangeable logging of every record change and QR scan. Explore verified capabilities in The Magic Tracker for Auditors & Finance Teams.",
     "h1": "Full Audit Trail & Accountability",
     "relatedSlugs": [
-      "/our-products",
+      "/our-product-family",
       "/",
       "/about",
-      "/about/philosophy"
+      "/about/better-than-spreadsheets-lighter-than-a-cmms"
     ]
   },
   {
     "num": 9,
-    "slug": "/get-the-app",
-    "title": "Get the Android Field App",
+    "slug": "/get-the-android-field-app",
+    "title": "Get The Android Field App",
     "category": "Company & Main Website",
     "parent": "/",
     "purpose": "Provide Android app overview, field scanning benefits, and QR install guide",
     "audience": "Field Technicians & Auditors",
     "intent": "Transactional / Download",
-    "source": "https://themagictracker.com/get-the-app",
+    "source": "https://themagictracker.com/get-the-android-field-app",
     "visual": "Android App & QR Card",
-    "seoTitle": "Get the Android Field App | The Magic Tracker",
+    "seoTitle": "Get The Android Field App | The Magic Tracker",
     "metaDescription": "Provide Android app overview, field scanning benefits, and QR install guide. Explore verified capabilities in The Magic Tracker for Field Technicians & Auditors.",
-    "h1": "Get the Android Field App",
+    "h1": "Get The Android Field App",
     "relatedSlugs": [
       "/",
       "/about",
-      "/about/philosophy",
-      "/about/organization-model"
+      "/about/better-than-spreadsheets-lighter-than-a-cmms",
+      "/about/separate-organization-data"
     ]
   },
   {
     "num": 10,
-    "slug": "/our-products",
+    "slug": "/our-product-family",
     "title": "Our Product Family",
     "category": "Company & Main Website",
     "parent": "/",
@@ -221,15 +223,15 @@ export const ALL_PAGES: PageEntry[] = [
     "h1": "Our Product Family",
     "relatedSlugs": [
       "/about",
-      "/about/philosophy",
-      "/about/organization-model",
+      "/about/better-than-spreadsheets-lighter-than-a-cmms",
+      "/about/separate-organization-data",
       "/security"
     ]
   },
   {
     "num": 11,
     "slug": "/platform",
-    "title": "Platform Overview \u2014 All Modules",
+    "title": "Platform",
     "category": "Platform & Product Overview",
     "parent": "/platform",
     "purpose": "Central hub showcasing every verified module in The Magic Tracker",
@@ -237,19 +239,19 @@ export const ALL_PAGES: PageEntry[] = [
     "intent": "Commercial",
     "source": "https://themagictracker.com/",
     "visual": "Platform Bento Grid",
-    "seoTitle": "Platform Overview \u2014 All Modules | The Magic Tracker",
+    "seoTitle": "Platform | The Magic Tracker",
     "metaDescription": "Central hub showcasing every verified module in The Magic Tracker. Explore verified capabilities in The Magic Tracker for Evaluators & Admins.",
-    "h1": "Platform Overview \u2014 All Modules",
+    "h1": "Platform",
     "relatedSlugs": [
-      "/platform/hiring-pipeline",
+      "/platform/hiring-pipeline-readiness",
       "/platform/preventive-maintenance",
-      "/platform/repairs",
-      "/platform/checklists"
+      "/platform/repairs-management",
+      "/platform/condition-checklists"
     ]
   },
   {
     "num": 12,
-    "slug": "/platform/dashboard",
+    "slug": "/platform/operations-dashboard",
     "title": "Operations Dashboard",
     "category": "Platform & Product Overview",
     "parent": "/platform",
@@ -263,9 +265,9 @@ export const ALL_PAGES: PageEntry[] = [
     "h1": "Operations Dashboard",
     "relatedSlugs": [
       "/platform/preventive-maintenance",
-      "/platform/repairs",
-      "/platform/checklists",
-      "/platform/consumables"
+      "/platform/repairs-management",
+      "/platform/condition-checklists",
+      "/platform/consumables-tracking"
     ]
   },
   {
@@ -283,10 +285,10 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Executive visibility across group companies, locations, and lifecycle metrics. Explore verified capabilities in The Magic Tracker for Leadership & Finance.",
     "h1": "Management Dashboard",
     "relatedSlugs": [
-      "/platform/repairs",
-      "/platform/checklists",
-      "/platform/consumables",
-      "/platform/stock-thresholds"
+      "/platform/repairs-management",
+      "/platform/condition-checklists",
+      "/platform/consumables-tracking",
+      "/platform/stock-thresholds-and-alerts"
     ]
   },
   {
@@ -304,15 +306,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Centralized register with tags, categories, brands, locations, and live status. Explore verified capabilities in The Magic Tracker for Asset Managers.",
     "h1": "Asset Register",
     "relatedSlugs": [
-      "/platform/checklists",
-      "/platform/consumables",
-      "/platform/stock-thresholds",
-      "/platform/recovery"
+      "/platform/condition-checklists",
+      "/platform/consumables-tracking",
+      "/platform/stock-thresholds-and-alerts",
+      "/platform/loss-and-damage-recovery"
     ]
   },
   {
     "num": 15,
-    "slug": "/platform/inventory",
+    "slug": "/platform/inventory-and-stock-overview",
     "title": "Inventory & Stock Overview",
     "category": "Platform & Product Overview",
     "parent": "/platform",
@@ -325,15 +327,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Unified view of available, allocated, and in-service equipment. Explore verified capabilities in The Magic Tracker for Inventory Coordinators.",
     "h1": "Inventory & Stock Overview",
     "relatedSlugs": [
-      "/platform/consumables",
-      "/platform/stock-thresholds",
-      "/platform/recovery",
-      "/platform/procurement"
+      "/platform/consumables-tracking",
+      "/platform/stock-thresholds-and-alerts",
+      "/platform/loss-and-damage-recovery",
+      "/platform/procurement-requests"
     ]
   },
   {
     "num": 16,
-    "slug": "/platform/dead-assets",
+    "slug": "/platform/dead-assets-and-write-offs",
     "title": "Dead Assets & Write-Offs",
     "category": "Platform & Product Overview",
     "parent": "/platform",
@@ -346,15 +348,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Track written-off, retired, and disposed assets with depreciated value. Explore verified capabilities in The Magic Tracker for Finance & Asset Admins.",
     "h1": "Dead Assets & Write-Offs",
     "relatedSlugs": [
-      "/platform/stock-thresholds",
-      "/platform/recovery",
-      "/platform/procurement",
-      "/platform/vendors"
+      "/platform/stock-thresholds-and-alerts",
+      "/platform/loss-and-damage-recovery",
+      "/platform/procurement-requests",
+      "/platform/vendor-management"
     ]
   },
   {
     "num": 17,
-    "slug": "/platform/asset-categories",
+    "slug": "/platform/asset-categories-and-useful-life",
     "title": "Asset Categories & Useful Life",
     "category": "Platform & Product Overview",
     "parent": "/platform",
@@ -367,15 +369,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Organize assets by category and subcategory with default useful life. Explore verified capabilities in The Magic Tracker for Asset Admins.",
     "h1": "Asset Categories & Useful Life",
     "relatedSlugs": [
-      "/platform/recovery",
-      "/platform/procurement",
-      "/platform/vendors",
-      "/platform/renting"
+      "/platform/loss-and-damage-recovery",
+      "/platform/procurement-requests",
+      "/platform/vendor-management",
+      "/platform/cross-org-renting"
     ]
   },
   {
     "num": 18,
-    "slug": "/platform/allocations",
+    "slug": "/platform/asset-allocations",
     "title": "Asset Allocations",
     "category": "Platform & Product Overview",
     "parent": "/platform",
@@ -388,15 +390,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Assign assets to people and departments with full handover and return history. Explore verified capabilities in The Magic Tracker for IT & Operations.",
     "h1": "Asset Allocations",
     "relatedSlugs": [
-      "/platform/procurement",
-      "/platform/vendors",
-      "/platform/renting",
-      "/platform/field-audits"
+      "/platform/procurement-requests",
+      "/platform/vendor-management",
+      "/platform/cross-org-renting",
+      "/platform/field-audits-and-audit-cycles"
     ]
   },
   {
     "num": 19,
-    "slug": "/platform/transfers",
+    "slug": "/platform/asset-transfers",
     "title": "Asset Transfers",
     "category": "Platform & Product Overview",
     "parent": "/platform",
@@ -409,10 +411,10 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Move equipment cleanly between locations, departments, and group companies. Explore verified capabilities in The Magic Tracker for Operations Teams.",
     "h1": "Asset Transfers",
     "relatedSlugs": [
-      "/platform/vendors",
-      "/platform/renting",
-      "/platform/field-audits",
-      "/platform/depreciation"
+      "/platform/vendor-management",
+      "/platform/cross-org-renting",
+      "/platform/field-audits-and-audit-cycles",
+      "/platform/depreciation-and-gst-credit"
     ]
   },
   {
@@ -430,15 +432,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Allow staff to request equipment with urgency levels and business reasons. Explore verified capabilities in The Magic Tracker for Employees & Managers.",
     "h1": "Asset Requests",
     "relatedSlugs": [
-      "/platform/renting",
-      "/platform/field-audits",
-      "/platform/depreciation",
-      "/platform/documents"
+      "/platform/cross-org-renting",
+      "/platform/field-audits-and-audit-cycles",
+      "/platform/depreciation-and-gst-credit",
+      "/platform/document-and-photo-storage"
     ]
   },
   {
     "num": 21,
-    "slug": "/platform/approvals",
+    "slug": "/platform/approvals-center",
     "title": "Approvals Center",
     "category": "Platform & Product Overview",
     "parent": "/platform",
@@ -451,9 +453,9 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Review pending, approved, fulfilled, and rejected requests in one queue. Explore verified capabilities in The Magic Tracker for Managers & Approvers.",
     "h1": "Approvals Center",
     "relatedSlugs": [
-      "/platform/field-audits",
-      "/platform/depreciation",
-      "/platform/documents",
+      "/platform/field-audits-and-audit-cycles",
+      "/platform/depreciation-and-gst-credit",
+      "/platform/document-and-photo-storage",
       "/platform"
     ]
   },
@@ -472,15 +474,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Verify all assigned assets are returned before employee offboarding completes. Explore verified capabilities in The Magic Tracker for HR & IT Teams.",
     "h1": "Exit Clearances",
     "relatedSlugs": [
-      "/platform/depreciation",
-      "/platform/documents",
+      "/platform/depreciation-and-gst-credit",
+      "/platform/document-and-photo-storage",
       "/platform",
-      "/platform/dashboard"
+      "/platform/operations-dashboard"
     ]
   },
   {
     "num": 23,
-    "slug": "/platform/hiring-pipeline",
+    "slug": "/platform/hiring-pipeline-readiness",
     "title": "Hiring Pipeline Readiness",
     "category": "Platform & Product Overview",
     "parent": "/platform",
@@ -493,9 +495,9 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Coordinate equipment readiness for new joiners and leavers via HR sync. Explore verified capabilities in The Magic Tracker for HR & IT Onboarding.",
     "h1": "Hiring Pipeline Readiness",
     "relatedSlugs": [
-      "/platform/documents",
+      "/platform/document-and-photo-storage",
       "/platform",
-      "/platform/dashboard",
+      "/platform/operations-dashboard",
       "/platform/management-dashboard"
     ]
   },
@@ -515,14 +517,14 @@ export const ALL_PAGES: PageEntry[] = [
     "h1": "Preventive Maintenance",
     "relatedSlugs": [
       "/platform",
-      "/platform/dashboard",
+      "/platform/operations-dashboard",
       "/platform/management-dashboard",
       "/platform/asset-register"
     ]
   },
   {
     "num": 25,
-    "slug": "/platform/repairs",
+    "slug": "/platform/repairs-management",
     "title": "Repairs Management",
     "category": "Platform & Product Overview",
     "parent": "/platform",
@@ -535,15 +537,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Log repair requests by priority, approve estimates, and track vendor costs. Explore verified capabilities in The Magic Tracker for Maintenance & IT.",
     "h1": "Repairs Management",
     "relatedSlugs": [
-      "/platform/dashboard",
+      "/platform/operations-dashboard",
       "/platform/management-dashboard",
       "/platform/asset-register",
-      "/platform/inventory"
+      "/platform/inventory-and-stock-overview"
     ]
   },
   {
     "num": 26,
-    "slug": "/platform/checklists",
+    "slug": "/platform/condition-checklists",
     "title": "Condition Checklists",
     "category": "Platform & Product Overview",
     "parent": "/platform",
@@ -558,13 +560,13 @@ export const ALL_PAGES: PageEntry[] = [
     "relatedSlugs": [
       "/platform/management-dashboard",
       "/platform/asset-register",
-      "/platform/inventory",
-      "/platform/dead-assets"
+      "/platform/inventory-and-stock-overview",
+      "/platform/dead-assets-and-write-offs"
     ]
   },
   {
     "num": 27,
-    "slug": "/platform/consumables",
+    "slug": "/platform/consumables-tracking",
     "title": "Consumables Tracking",
     "category": "Platform & Product Overview",
     "parent": "/platform",
@@ -578,14 +580,14 @@ export const ALL_PAGES: PageEntry[] = [
     "h1": "Consumables Tracking",
     "relatedSlugs": [
       "/platform/asset-register",
-      "/platform/inventory",
-      "/platform/dead-assets",
-      "/platform/asset-categories"
+      "/platform/inventory-and-stock-overview",
+      "/platform/dead-assets-and-write-offs",
+      "/platform/asset-categories-and-useful-life"
     ]
   },
   {
     "num": 28,
-    "slug": "/platform/stock-thresholds",
+    "slug": "/platform/stock-thresholds-and-alerts",
     "title": "Stock Thresholds & Alerts",
     "category": "Platform & Product Overview",
     "parent": "/platform",
@@ -598,15 +600,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Set minimum usable asset and consumable counts per company or group. Explore verified capabilities in The Magic Tracker for Inventory Managers.",
     "h1": "Stock Thresholds & Alerts",
     "relatedSlugs": [
-      "/platform/inventory",
-      "/platform/dead-assets",
-      "/platform/asset-categories",
-      "/platform/allocations"
+      "/platform/inventory-and-stock-overview",
+      "/platform/dead-assets-and-write-offs",
+      "/platform/asset-categories-and-useful-life",
+      "/platform/asset-allocations"
     ]
   },
   {
     "num": 29,
-    "slug": "/platform/recovery",
+    "slug": "/platform/loss-and-damage-recovery",
     "title": "Loss & Damage Recovery",
     "category": "Platform & Product Overview",
     "parent": "/platform",
@@ -619,15 +621,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Record incidents, track investigations, insurance claims, and recovered amounts. Explore verified capabilities in The Magic Tracker for Risk & Operations.",
     "h1": "Loss & Damage Recovery",
     "relatedSlugs": [
-      "/platform/dead-assets",
-      "/platform/asset-categories",
-      "/platform/allocations",
-      "/platform/transfers"
+      "/platform/dead-assets-and-write-offs",
+      "/platform/asset-categories-and-useful-life",
+      "/platform/asset-allocations",
+      "/platform/asset-transfers"
     ]
   },
   {
     "num": 30,
-    "slug": "/platform/procurement",
+    "slug": "/platform/procurement-requests",
     "title": "Procurement Requests",
     "category": "Platform & Product Overview",
     "parent": "/platform",
@@ -640,15 +642,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Manage equipment purchase requests and approvals before assets enter the register. Explore verified capabilities in The Magic Tracker for Procurement & Finance.",
     "h1": "Procurement Requests",
     "relatedSlugs": [
-      "/platform/asset-categories",
-      "/platform/allocations",
-      "/platform/transfers",
+      "/platform/asset-categories-and-useful-life",
+      "/platform/asset-allocations",
+      "/platform/asset-transfers",
       "/platform/asset-requests"
     ]
   },
   {
     "num": 31,
-    "slug": "/platform/vendors",
+    "slug": "/platform/vendor-management",
     "title": "Vendor Management",
     "category": "Platform & Product Overview",
     "parent": "/platform",
@@ -661,15 +663,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Maintain service and repair vendor records alongside cost histories. Explore verified capabilities in The Magic Tracker for Facilities & Procurement.",
     "h1": "Vendor Management",
     "relatedSlugs": [
-      "/platform/allocations",
-      "/platform/transfers",
+      "/platform/asset-allocations",
+      "/platform/asset-transfers",
       "/platform/asset-requests",
-      "/platform/approvals"
+      "/platform/approvals-center"
     ]
   },
   {
     "num": 32,
-    "slug": "/platform/renting",
+    "slug": "/platform/cross-org-renting",
     "title": "Cross-Org Renting",
     "category": "Platform & Product Overview",
     "parent": "/platform",
@@ -682,15 +684,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "List and manage equipment rentals across partner companies and organizations. Explore verified capabilities in The Magic Tracker for Group Operations.",
     "h1": "Cross-Org Renting",
     "relatedSlugs": [
-      "/platform/transfers",
+      "/platform/asset-transfers",
       "/platform/asset-requests",
-      "/platform/approvals",
+      "/platform/approvals-center",
       "/platform/exit-clearances"
     ]
   },
   {
     "num": 33,
-    "slug": "/platform/field-audits",
+    "slug": "/platform/field-audits-and-audit-cycles",
     "title": "Field Audits & Audit Cycles",
     "category": "Platform & Product Overview",
     "parent": "/platform",
@@ -704,14 +706,14 @@ export const ALL_PAGES: PageEntry[] = [
     "h1": "Field Audits & Audit Cycles",
     "relatedSlugs": [
       "/platform/asset-requests",
-      "/platform/approvals",
+      "/platform/approvals-center",
       "/platform/exit-clearances",
-      "/platform/hiring-pipeline"
+      "/platform/hiring-pipeline-readiness"
     ]
   },
   {
     "num": 34,
-    "slug": "/platform/depreciation",
+    "slug": "/platform/depreciation-and-gst-credit",
     "title": "Depreciation & GST Credit",
     "category": "Platform & Product Overview",
     "parent": "/platform",
@@ -724,15 +726,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Track asset book values over time and GST input credits on purchases. Explore verified capabilities in The Magic Tracker for Finance & Accounting.",
     "h1": "Depreciation & GST Credit",
     "relatedSlugs": [
-      "/platform/approvals",
+      "/platform/approvals-center",
       "/platform/exit-clearances",
-      "/platform/hiring-pipeline",
+      "/platform/hiring-pipeline-readiness",
       "/platform/preventive-maintenance"
     ]
   },
   {
     "num": 35,
-    "slug": "/platform/documents",
+    "slug": "/platform/document-and-photo-storage",
     "title": "Document & Photo Storage",
     "category": "Platform & Product Overview",
     "parent": "/platform",
@@ -746,35 +748,35 @@ export const ALL_PAGES: PageEntry[] = [
     "h1": "Document & Photo Storage",
     "relatedSlugs": [
       "/platform/exit-clearances",
-      "/platform/hiring-pipeline",
+      "/platform/hiring-pipeline-readiness",
       "/platform/preventive-maintenance",
-      "/platform/repairs"
+      "/platform/repairs-management"
     ]
   },
   {
     "num": 36,
     "slug": "/features",
-    "title": "Core Features & Capabilities",
+    "title": "Features",
     "category": "Core Features & Capabilities",
     "parent": "/features",
-    "purpose": "Comprehensive directory of verified features in The Magic Tracker",
+    "purpose": "Complete directory of verified features in The Magic Tracker",
     "audience": "Product Evaluators",
     "intent": "Commercial",
     "source": "https://themagictracker.com/",
     "visual": "Feature Directory Grid",
-    "seoTitle": "Core Features & Capabilities | The Magic Tracker",
-    "metaDescription": "Comprehensive directory of verified features in The Magic Tracker. Explore verified capabilities in The Magic Tracker for Product Evaluators.",
-    "h1": "Core Features & Capabilities",
+    "seoTitle": "Features | The Magic Tracker",
+    "metaDescription": "Complete directory of verified features in The Magic Tracker. Explore verified capabilities in The Magic Tracker for Product Evaluators.",
+    "h1": "Features",
     "relatedSlugs": [
-      "/features/disposal-records",
+      "/features/asset-disposal-records",
       "/features/asset-reinstatement",
-      "/features/gst-input-credit",
-      "/features/asset-tagging"
+      "/features/gst-input-credit-tracking",
+      "/features/asset-tagging-and-serials"
     ]
   },
   {
     "num": 37,
-    "slug": "/features/asset-tagging",
+    "slug": "/features/asset-tagging-and-serials",
     "title": "Asset Tagging & Serials",
     "category": "Core Features & Capabilities",
     "parent": "/features",
@@ -788,7 +790,7 @@ export const ALL_PAGES: PageEntry[] = [
     "h1": "Asset Tagging & Serials",
     "relatedSlugs": [
       "/features/asset-reinstatement",
-      "/features/gst-input-credit",
+      "/features/gst-input-credit-tracking",
       "/features",
       "/features/qr-label-generation"
     ]
@@ -808,15 +810,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Generate scannable QR labels for individual assets with embedded short codes. Explore verified capabilities in The Magic Tracker for Operations & IT.",
     "h1": "QR Label Generation",
     "relatedSlugs": [
-      "/features/gst-input-credit",
+      "/features/gst-input-credit-tracking",
       "/features",
-      "/features/asset-tagging",
-      "/features/bulk-qr-printing"
+      "/features/asset-tagging-and-serials",
+      "/features/batch-qr-label-printing"
     ]
   },
   {
     "num": 39,
-    "slug": "/features/bulk-qr-printing",
+    "slug": "/features/batch-qr-label-printing",
     "title": "Batch QR Label Printing",
     "category": "Core Features & Capabilities",
     "parent": "/features",
@@ -830,14 +832,14 @@ export const ALL_PAGES: PageEntry[] = [
     "h1": "Batch QR Label Printing",
     "relatedSlugs": [
       "/features",
-      "/features/asset-tagging",
+      "/features/asset-tagging-and-serials",
       "/features/qr-label-generation",
-      "/features/browser-qr-scanning"
+      "/features/browser-qr-camera-scanning"
     ]
   },
   {
     "num": 40,
-    "slug": "/features/browser-qr-scanning",
+    "slug": "/features/browser-qr-camera-scanning",
     "title": "Browser QR Camera Scanning",
     "category": "Core Features & Capabilities",
     "parent": "/features",
@@ -850,36 +852,36 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Scan any asset label with a phone camera without installing an app. Explore verified capabilities in The Magic Tracker for All Staff.",
     "h1": "Browser QR Camera Scanning",
     "relatedSlugs": [
-      "/features/asset-tagging",
+      "/features/asset-tagging-and-serials",
       "/features/qr-label-generation",
-      "/features/bulk-qr-printing",
-      "/features/android-qr-scanning"
+      "/features/batch-qr-label-printing",
+      "/features/android-field-app-scanning"
     ]
   },
   {
     "num": 41,
-    "slug": "/features/android-qr-scanning",
+    "slug": "/features/android-field-app-scanning",
     "title": "Android Field App Scanning",
     "category": "Core Features & Capabilities",
     "parent": "/features",
     "purpose": "High-speed QR scanning and photo capture for field technicians and auditors",
     "audience": "Field Teams",
     "intent": "Feature",
-    "source": "https://themagictracker.com/get-the-app",
+    "source": "https://themagictracker.com/get-the-android-field-app",
     "visual": "Android Scanner Card",
     "seoTitle": "Android Field App Scanning | The Magic Tracker",
     "metaDescription": "High-speed QR scanning and photo capture for field technicians and auditors. Explore verified capabilities in The Magic Tracker for Field Teams.",
     "h1": "Android Field App Scanning",
     "relatedSlugs": [
       "/features/qr-label-generation",
-      "/features/bulk-qr-printing",
-      "/features/browser-qr-scanning",
-      "/features/custom-fields"
+      "/features/batch-qr-label-printing",
+      "/features/browser-qr-camera-scanning",
+      "/features/custom-asset-fields"
     ]
   },
   {
     "num": 42,
-    "slug": "/features/custom-fields",
+    "slug": "/features/custom-asset-fields",
     "title": "Custom Asset Fields",
     "category": "Core Features & Capabilities",
     "parent": "/features",
@@ -892,15 +894,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Extend asset records with organization-specific fields beyond standard attributes. Explore verified capabilities in The Magic Tracker for Asset Admins.",
     "h1": "Custom Asset Fields",
     "relatedSlugs": [
-      "/features/bulk-qr-printing",
-      "/features/browser-qr-scanning",
-      "/features/android-qr-scanning",
-      "/features/mandatory-fields"
+      "/features/batch-qr-label-printing",
+      "/features/browser-qr-camera-scanning",
+      "/features/android-field-app-scanning",
+      "/features/mandatory-fields-enforcement"
     ]
   },
   {
     "num": 43,
-    "slug": "/features/mandatory-fields",
+    "slug": "/features/mandatory-fields-enforcement",
     "title": "Mandatory Fields Enforcement",
     "category": "Core Features & Capabilities",
     "parent": "/features",
@@ -913,15 +915,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Require critical fields before assets can be saved or updated. Explore verified capabilities in The Magic Tracker for Data Governance Leads.",
     "h1": "Mandatory Fields Enforcement",
     "relatedSlugs": [
-      "/features/browser-qr-scanning",
-      "/features/android-qr-scanning",
-      "/features/custom-fields",
-      "/features/csv-excel-import"
+      "/features/browser-qr-camera-scanning",
+      "/features/android-field-app-scanning",
+      "/features/custom-asset-fields",
+      "/features/csv-and-excel-bulk-import"
     ]
   },
   {
     "num": 44,
-    "slug": "/features/csv-excel-import",
+    "slug": "/features/csv-and-excel-bulk-import",
     "title": "CSV & Excel Bulk Import",
     "category": "Core Features & Capabilities",
     "parent": "/features",
@@ -934,15 +936,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Upload existing asset spreadsheets to populate your register in minutes. Explore verified capabilities in The Magic Tracker for Onboarding Teams.",
     "h1": "CSV & Excel Bulk Import",
     "relatedSlugs": [
-      "/features/android-qr-scanning",
-      "/features/custom-fields",
-      "/features/mandatory-fields",
-      "/features/import-column-mapping"
+      "/features/android-field-app-scanning",
+      "/features/custom-asset-fields",
+      "/features/mandatory-fields-enforcement",
+      "/features/interactive-column-mapping"
     ]
   },
   {
     "num": 45,
-    "slug": "/features/import-column-mapping",
+    "slug": "/features/interactive-column-mapping",
     "title": "Interactive Column Mapping",
     "category": "Core Features & Capabilities",
     "parent": "/features",
@@ -955,15 +957,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Map spreadsheet columns to asset tag, name, category, brand, location, and custom fields. Explore verified capabilities in The Magic Tracker for Data Admins.",
     "h1": "Interactive Column Mapping",
     "relatedSlugs": [
-      "/features/custom-fields",
-      "/features/mandatory-fields",
-      "/features/csv-excel-import",
-      "/features/csv-excel-export"
+      "/features/custom-asset-fields",
+      "/features/mandatory-fields-enforcement",
+      "/features/csv-and-excel-bulk-import",
+      "/features/csv-and-excel-data-export"
     ]
   },
   {
     "num": 46,
-    "slug": "/features/csv-excel-export",
+    "slug": "/features/csv-and-excel-data-export",
     "title": "CSV & Excel Data Export",
     "category": "Core Features & Capabilities",
     "parent": "/features",
@@ -976,9 +978,9 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Export asset, maintenance, and financial records anytime without lock-in. Explore verified capabilities in The Magic Tracker for Finance & Admins.",
     "h1": "CSV & Excel Data Export",
     "relatedSlugs": [
-      "/features/mandatory-fields",
-      "/features/csv-excel-import",
-      "/features/import-column-mapping",
+      "/features/mandatory-fields-enforcement",
+      "/features/csv-and-excel-bulk-import",
+      "/features/interactive-column-mapping",
       "/features/bulk-asset-editing"
     ]
   },
@@ -997,15 +999,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Update locations, statuses, or categories across multiple assets at once. Explore verified capabilities in The Magic Tracker for Asset Admins.",
     "h1": "Bulk Asset Editing",
     "relatedSlugs": [
-      "/features/csv-excel-import",
-      "/features/import-column-mapping",
-      "/features/csv-excel-export",
-      "/features/smart-search"
+      "/features/csv-and-excel-bulk-import",
+      "/features/interactive-column-mapping",
+      "/features/csv-and-excel-data-export",
+      "/features/smart-asset-search"
     ]
   },
   {
     "num": 48,
-    "slug": "/features/smart-search",
+    "slug": "/features/smart-asset-search",
     "title": "Smart Asset Search",
     "category": "Core Features & Capabilities",
     "parent": "/features",
@@ -1018,15 +1020,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Search across tags, names, serial numbers, brands, and locations with recent history. Explore verified capabilities in The Magic Tracker for All Users.",
     "h1": "Smart Asset Search",
     "relatedSlugs": [
-      "/features/import-column-mapping",
-      "/features/csv-excel-export",
+      "/features/interactive-column-mapping",
+      "/features/csv-and-excel-data-export",
       "/features/bulk-asset-editing",
-      "/features/status-lifecycle"
+      "/features/asset-status-lifecycle"
     ]
   },
   {
     "num": 49,
-    "slug": "/features/status-lifecycle",
+    "slug": "/features/asset-status-lifecycle",
     "title": "Asset Status Lifecycle",
     "category": "Core Features & Capabilities",
     "parent": "/features",
@@ -1039,15 +1041,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Track Available, Allocated, Under Maintenance, Retired, and Disposed states. Explore verified capabilities in The Magic Tracker for Operations.",
     "h1": "Asset Status Lifecycle",
     "relatedSlugs": [
-      "/features/csv-excel-export",
+      "/features/csv-and-excel-data-export",
       "/features/bulk-asset-editing",
-      "/features/smart-search",
-      "/features/asset-photos"
+      "/features/smart-asset-search",
+      "/features/asset-photo-capture-and-gallery"
     ]
   },
   {
     "num": 50,
-    "slug": "/features/asset-photos",
+    "slug": "/features/asset-photo-capture-and-gallery",
     "title": "Asset Photo Capture & Gallery",
     "category": "Core Features & Capabilities",
     "parent": "/features",
@@ -1061,14 +1063,14 @@ export const ALL_PAGES: PageEntry[] = [
     "h1": "Asset Photo Capture & Gallery",
     "relatedSlugs": [
       "/features/bulk-asset-editing",
-      "/features/smart-search",
-      "/features/status-lifecycle",
-      "/features/warranty-letters"
+      "/features/smart-asset-search",
+      "/features/asset-status-lifecycle",
+      "/features/warranty-letter-generation"
     ]
   },
   {
     "num": 51,
-    "slug": "/features/warranty-letters",
+    "slug": "/features/warranty-letter-generation",
     "title": "Warranty Letter Generation",
     "category": "Core Features & Capabilities",
     "parent": "/features",
@@ -1081,9 +1083,9 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Generate and store warranty letters linked directly to asset records. Explore verified capabilities in The Magic Tracker for IT & Procurement.",
     "h1": "Warranty Letter Generation",
     "relatedSlugs": [
-      "/features/smart-search",
-      "/features/status-lifecycle",
-      "/features/asset-photos",
+      "/features/smart-asset-search",
+      "/features/asset-status-lifecycle",
+      "/features/asset-photo-capture-and-gallery",
       "/features/asset-activity-timeline"
     ]
   },
@@ -1102,15 +1104,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Inspect a chronological history of every edit, assignment, service, and scan per asset. Explore verified capabilities in The Magic Tracker for Auditors & IT.",
     "h1": "Asset Activity Timeline",
     "relatedSlugs": [
-      "/features/status-lifecycle",
-      "/features/asset-photos",
-      "/features/warranty-letters",
-      "/features/handover-records"
+      "/features/asset-status-lifecycle",
+      "/features/asset-photo-capture-and-gallery",
+      "/features/warranty-letter-generation",
+      "/features/handover-and-assignment-records"
     ]
   },
   {
     "num": 53,
-    "slug": "/features/handover-records",
+    "slug": "/features/handover-and-assignment-records",
     "title": "Handover & Assignment Records",
     "category": "Core Features & Capabilities",
     "parent": "/features",
@@ -1123,15 +1125,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Log exact dates, assignees, and notes whenever equipment changes hands. Explore verified capabilities in The Magic Tracker for IT & HR.",
     "h1": "Handover & Assignment Records",
     "relatedSlugs": [
-      "/features/asset-photos",
-      "/features/warranty-letters",
+      "/features/asset-photo-capture-and-gallery",
+      "/features/warranty-letter-generation",
       "/features/asset-activity-timeline",
-      "/features/handover-acknowledgement"
+      "/features/employee-handover-acknowledgement"
     ]
   },
   {
     "num": 54,
-    "slug": "/features/handover-acknowledgement",
+    "slug": "/features/employee-handover-acknowledgement",
     "title": "Employee Handover Acknowledgement",
     "category": "Core Features & Capabilities",
     "parent": "/features",
@@ -1144,15 +1146,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Capture formal employee acknowledgement when assets are assigned. Explore verified capabilities in The Magic Tracker for HR & Compliance.",
     "h1": "Employee Handover Acknowledgement",
     "relatedSlugs": [
-      "/features/warranty-letters",
+      "/features/warranty-letter-generation",
       "/features/asset-activity-timeline",
-      "/features/handover-records",
-      "/features/return-check-in"
+      "/features/handover-and-assignment-records",
+      "/features/return-check-in-and-condition"
     ]
   },
   {
     "num": 55,
-    "slug": "/features/return-check-in",
+    "slug": "/features/return-check-in-and-condition",
     "title": "Return Check-In & Condition",
     "category": "Core Features & Capabilities",
     "parent": "/features",
@@ -1166,14 +1168,14 @@ export const ALL_PAGES: PageEntry[] = [
     "h1": "Return Check-In & Condition",
     "relatedSlugs": [
       "/features/asset-activity-timeline",
-      "/features/handover-records",
-      "/features/handover-acknowledgement",
-      "/features/department-asset-view"
+      "/features/handover-and-assignment-records",
+      "/features/employee-handover-acknowledgement",
+      "/features/department-asset-visibility"
     ]
   },
   {
     "num": 56,
-    "slug": "/features/department-asset-view",
+    "slug": "/features/department-asset-visibility",
     "title": "Department Asset Visibility",
     "category": "Core Features & Capabilities",
     "parent": "/features",
@@ -1186,9 +1188,9 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "See which departments hold which assets and consumables at a glance. Explore verified capabilities in The Magic Tracker for Department Heads.",
     "h1": "Department Asset Visibility",
     "relatedSlugs": [
-      "/features/handover-records",
-      "/features/handover-acknowledgement",
-      "/features/return-check-in",
+      "/features/handover-and-assignment-records",
+      "/features/employee-handover-acknowledgement",
+      "/features/return-check-in-and-condition",
       "/features/inter-location-transfers"
     ]
   },
@@ -1207,9 +1209,9 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Track equipment moving between sites, buildings, floors, and rooms. Explore verified capabilities in The Magic Tracker for Facilities & Ops.",
     "h1": "Inter-Location Transfers",
     "relatedSlugs": [
-      "/features/handover-acknowledgement",
-      "/features/return-check-in",
-      "/features/department-asset-view",
+      "/features/employee-handover-acknowledgement",
+      "/features/return-check-in-and-condition",
+      "/features/department-asset-visibility",
       "/features/inter-company-transfers"
     ]
   },
@@ -1228,15 +1230,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Reassign asset ownership or usage across companies within your group. Explore verified capabilities in The Magic Tracker for Group Admins.",
     "h1": "Inter-Company Transfers",
     "relatedSlugs": [
-      "/features/return-check-in",
-      "/features/department-asset-view",
+      "/features/return-check-in-and-condition",
+      "/features/department-asset-visibility",
       "/features/inter-location-transfers",
-      "/features/request-urgency-reasons"
+      "/features/request-urgency-and-justification"
     ]
   },
   {
     "num": 59,
-    "slug": "/features/request-urgency-reasons",
+    "slug": "/features/request-urgency-and-justification",
     "title": "Request Urgency & Justification",
     "category": "Core Features & Capabilities",
     "parent": "/features",
@@ -1249,15 +1251,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Capture priority urgency and business justification on every asset request. Explore verified capabilities in The Magic Tracker for Employees & Managers.",
     "h1": "Request Urgency & Justification",
     "relatedSlugs": [
-      "/features/department-asset-view",
+      "/features/department-asset-visibility",
       "/features/inter-location-transfers",
       "/features/inter-company-transfers",
-      "/features/approval-workflows"
+      "/features/multi-step-approval-workflows"
     ]
   },
   {
     "num": 60,
-    "slug": "/features/approval-workflows",
+    "slug": "/features/multi-step-approval-workflows",
     "title": "Multi-Step Approval Workflows",
     "category": "Core Features & Capabilities",
     "parent": "/features",
@@ -1272,7 +1274,7 @@ export const ALL_PAGES: PageEntry[] = [
     "relatedSlugs": [
       "/features/inter-location-transfers",
       "/features/inter-company-transfers",
-      "/features/request-urgency-reasons",
+      "/features/request-urgency-and-justification",
       "/features/amount-threshold-approvals"
     ]
   },
@@ -1292,14 +1294,14 @@ export const ALL_PAGES: PageEntry[] = [
     "h1": "Amount-Threshold Approvals",
     "relatedSlugs": [
       "/features/inter-company-transfers",
-      "/features/request-urgency-reasons",
-      "/features/approval-workflows",
-      "/features/company-approval-rules"
+      "/features/request-urgency-and-justification",
+      "/features/multi-step-approval-workflows",
+      "/features/company-specific-approval-rules"
     ]
   },
   {
     "num": 62,
-    "slug": "/features/company-approval-rules",
+    "slug": "/features/company-specific-approval-rules",
     "title": "Company-Specific Approval Rules",
     "category": "Core Features & Capabilities",
     "parent": "/features",
@@ -1312,15 +1314,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Customize approval steps per subsidiary or company in your organization. Explore verified capabilities in The Magic Tracker for Group Admins.",
     "h1": "Company-Specific Approval Rules",
     "relatedSlugs": [
-      "/features/request-urgency-reasons",
-      "/features/approval-workflows",
+      "/features/request-urgency-and-justification",
+      "/features/multi-step-approval-workflows",
       "/features/amount-threshold-approvals",
-      "/features/custom-roles"
+      "/features/custom-role-builder"
     ]
   },
   {
     "num": 63,
-    "slug": "/features/custom-roles",
+    "slug": "/features/custom-role-builder",
     "title": "Custom Role Builder",
     "category": "Core Features & Capabilities",
     "parent": "/features",
@@ -1333,15 +1335,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Create tailored roles with page-level permissions beyond default presets. Explore verified capabilities in The Magic Tracker for Security Admins.",
     "h1": "Custom Role Builder",
     "relatedSlugs": [
-      "/features/approval-workflows",
+      "/features/multi-step-approval-workflows",
       "/features/amount-threshold-approvals",
-      "/features/company-approval-rules",
-      "/features/mobile-app-permissions"
+      "/features/company-specific-approval-rules",
+      "/features/mobile-app-sign-in-control"
     ]
   },
   {
     "num": 64,
-    "slug": "/features/mobile-app-permissions",
+    "slug": "/features/mobile-app-sign-in-control",
     "title": "Mobile App Sign-In Control",
     "category": "Core Features & Capabilities",
     "parent": "/features",
@@ -1355,14 +1357,14 @@ export const ALL_PAGES: PageEntry[] = [
     "h1": "Mobile App Sign-In Control",
     "relatedSlugs": [
       "/features/amount-threshold-approvals",
-      "/features/company-approval-rules",
-      "/features/custom-roles",
-      "/features/multi-company-groups"
+      "/features/company-specific-approval-rules",
+      "/features/custom-role-builder",
+      "/features/multi-company-group-support"
     ]
   },
   {
     "num": 65,
-    "slug": "/features/multi-company-groups",
+    "slug": "/features/multi-company-group-support",
     "title": "Multi-Company Group Support",
     "category": "Core Features & Capabilities",
     "parent": "/features",
@@ -1375,15 +1377,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Manage multiple legal entities or subsidiaries inside one organization. Explore verified capabilities in The Magic Tracker for Enterprise Groups.",
     "h1": "Multi-Company Group Support",
     "relatedSlugs": [
-      "/features/company-approval-rules",
-      "/features/custom-roles",
-      "/features/mobile-app-permissions",
-      "/features/locations-hierarchy"
+      "/features/company-specific-approval-rules",
+      "/features/custom-role-builder",
+      "/features/mobile-app-sign-in-control",
+      "/features/sites-floors-and-rooms-hierarchy"
     ]
   },
   {
     "num": 66,
-    "slug": "/features/locations-hierarchy",
+    "slug": "/features/sites-floors-and-rooms-hierarchy",
     "title": "Sites, Floors & Rooms Hierarchy",
     "category": "Core Features & Capabilities",
     "parent": "/features",
@@ -1396,15 +1398,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Model physical campuses, buildings, floors, and rooms accurately. Explore verified capabilities in The Magic Tracker for Facilities Teams.",
     "h1": "Sites, Floors & Rooms Hierarchy",
     "relatedSlugs": [
-      "/features/custom-roles",
-      "/features/mobile-app-permissions",
-      "/features/multi-company-groups",
-      "/features/department-structure"
+      "/features/custom-role-builder",
+      "/features/mobile-app-sign-in-control",
+      "/features/multi-company-group-support",
+      "/features/department-organization"
     ]
   },
   {
     "num": 67,
-    "slug": "/features/department-structure",
+    "slug": "/features/department-organization",
     "title": "Department Organization",
     "category": "Core Features & Capabilities",
     "parent": "/features",
@@ -1417,15 +1419,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Map internal departments to locations, people, and cost centers. Explore verified capabilities in The Magic Tracker for HR & Operations.",
     "h1": "Department Organization",
     "relatedSlugs": [
-      "/features/mobile-app-permissions",
-      "/features/multi-company-groups",
-      "/features/locations-hierarchy",
-      "/features/category-checklists"
+      "/features/mobile-app-sign-in-control",
+      "/features/multi-company-group-support",
+      "/features/sites-floors-and-rooms-hierarchy",
+      "/features/category-specific-checklists"
     ]
   },
   {
     "num": 68,
-    "slug": "/features/category-checklists",
+    "slug": "/features/category-specific-checklists",
     "title": "Category-Specific Checklists",
     "category": "Core Features & Capabilities",
     "parent": "/features",
@@ -1438,15 +1440,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Attach tailored inspection questions to laptops, HVAC, machinery, or medical gear. Explore verified capabilities in The Magic Tracker for Maintenance Leads.",
     "h1": "Category-Specific Checklists",
     "relatedSlugs": [
-      "/features/multi-company-groups",
-      "/features/locations-hierarchy",
-      "/features/department-structure",
-      "/features/moment-checklists"
+      "/features/multi-company-group-support",
+      "/features/sites-floors-and-rooms-hierarchy",
+      "/features/department-organization",
+      "/features/lifecycle-moment-checklists"
     ]
   },
   {
     "num": 69,
-    "slug": "/features/moment-checklists",
+    "slug": "/features/lifecycle-moment-checklists",
     "title": "Lifecycle Moment Checklists",
     "category": "Core Features & Capabilities",
     "parent": "/features",
@@ -1459,15 +1461,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Trigger different checklists at handover, return, maintenance, or audit. Explore verified capabilities in The Magic Tracker for Quality Teams.",
     "h1": "Lifecycle Moment Checklists",
     "relatedSlugs": [
-      "/features/locations-hierarchy",
-      "/features/department-structure",
-      "/features/category-checklists",
-      "/features/depreciation-book-value"
+      "/features/sites-floors-and-rooms-hierarchy",
+      "/features/department-organization",
+      "/features/category-specific-checklists",
+      "/features/automated-book-value-calculation"
     ]
   },
   {
     "num": 70,
-    "slug": "/features/depreciation-book-value",
+    "slug": "/features/automated-book-value-calculation",
     "title": "Automated Book Value Calculation",
     "category": "Core Features & Capabilities",
     "parent": "/features",
@@ -1480,15 +1482,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Compute depreciated portfolio value without manual spreadsheet formulas. Explore verified capabilities in The Magic Tracker for Finance Teams.",
     "h1": "Automated Book Value Calculation",
     "relatedSlugs": [
-      "/features/department-structure",
-      "/features/category-checklists",
-      "/features/moment-checklists",
-      "/features/useful-life-defaults"
+      "/features/department-organization",
+      "/features/category-specific-checklists",
+      "/features/lifecycle-moment-checklists",
+      "/features/category-useful-life-defaults"
     ]
   },
   {
     "num": 71,
-    "slug": "/features/useful-life-defaults",
+    "slug": "/features/category-useful-life-defaults",
     "title": "Category Useful Life Defaults",
     "category": "Core Features & Capabilities",
     "parent": "/features",
@@ -1501,15 +1503,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Assign default useful life periods per asset category for consistent depreciation. Explore verified capabilities in The Magic Tracker for Accounting Teams.",
     "h1": "Category Useful Life Defaults",
     "relatedSlugs": [
-      "/features/category-checklists",
-      "/features/moment-checklists",
-      "/features/depreciation-book-value",
-      "/features/dead-asset-write-offs"
+      "/features/category-specific-checklists",
+      "/features/lifecycle-moment-checklists",
+      "/features/automated-book-value-calculation",
+      "/features/written-off-asset-archival"
     ]
   },
   {
     "num": 72,
-    "slug": "/features/dead-asset-write-offs",
+    "slug": "/features/written-off-asset-archival",
     "title": "Written-Off Asset Archival",
     "category": "Core Features & Capabilities",
     "parent": "/features",
@@ -1522,15 +1524,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Retain historical depreciated values for written-off equipment. Explore verified capabilities in The Magic Tracker for Finance & Audit.",
     "h1": "Written-Off Asset Archival",
     "relatedSlugs": [
-      "/features/moment-checklists",
-      "/features/depreciation-book-value",
-      "/features/useful-life-defaults",
-      "/features/disposal-records"
+      "/features/lifecycle-moment-checklists",
+      "/features/automated-book-value-calculation",
+      "/features/category-useful-life-defaults",
+      "/features/asset-disposal-records"
     ]
   },
   {
     "num": 73,
-    "slug": "/features/disposal-records",
+    "slug": "/features/asset-disposal-records",
     "title": "Asset Disposal Records",
     "category": "Core Features & Capabilities",
     "parent": "/features",
@@ -1543,9 +1545,9 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Document how and when retired assets were disposed of for audit readiness. Explore verified capabilities in The Magic Tracker for Compliance & Ops.",
     "h1": "Asset Disposal Records",
     "relatedSlugs": [
-      "/features/depreciation-book-value",
-      "/features/useful-life-defaults",
-      "/features/dead-asset-write-offs",
+      "/features/automated-book-value-calculation",
+      "/features/category-useful-life-defaults",
+      "/features/written-off-asset-archival",
       "/features/asset-reinstatement"
     ]
   },
@@ -1564,15 +1566,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Restore mistakenly retired or recovered assets back into active inventory. Explore verified capabilities in The Magic Tracker for Asset Admins.",
     "h1": "Asset Reinstatement",
     "relatedSlugs": [
-      "/features/useful-life-defaults",
-      "/features/dead-asset-write-offs",
-      "/features/disposal-records",
-      "/features/gst-input-credit"
+      "/features/category-useful-life-defaults",
+      "/features/written-off-asset-archival",
+      "/features/asset-disposal-records",
+      "/features/gst-input-credit-tracking"
     ]
   },
   {
     "num": 75,
-    "slug": "/features/gst-input-credit",
+    "slug": "/features/gst-input-credit-tracking",
     "title": "GST Input Credit Tracking",
     "category": "Core Features & Capabilities",
     "parent": "/features",
@@ -1585,8 +1587,8 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Track GST input tax credits associated with eligible asset purchases. Explore verified capabilities in The Magic Tracker for Finance & Tax Teams.",
     "h1": "GST Input Credit Tracking",
     "relatedSlugs": [
-      "/features/dead-asset-write-offs",
-      "/features/disposal-records",
+      "/features/written-off-asset-archival",
+      "/features/asset-disposal-records",
       "/features/asset-reinstatement",
       "/features"
     ]
@@ -1594,7 +1596,7 @@ export const ALL_PAGES: PageEntry[] = [
   {
     "num": 76,
     "slug": "/analytics",
-    "title": "Tracking, Monitoring & Analytics",
+    "title": "Analytics",
     "category": "Tracking, Monitoring & Analytics",
     "parent": "/analytics",
     "purpose": "Hub for live asset visibility, maintenance monitoring, audits, and reporting",
@@ -1602,40 +1604,40 @@ export const ALL_PAGES: PageEntry[] = [
     "intent": "Commercial / Product",
     "source": "https://themagictracker.com/",
     "visual": "Analytics Overview",
-    "seoTitle": "Tracking, Monitoring & Analytics | The Magic Tracker",
+    "seoTitle": "Analytics | The Magic Tracker",
     "metaDescription": "Hub for live asset visibility, maintenance monitoring, audits, and reporting. Explore verified capabilities in The Magic Tracker for Operations & Finance.",
-    "h1": "Tracking, Monitoring & Analytics",
+    "h1": "Analytics",
     "relatedSlugs": [
-      "/analytics/audit-discrepancies",
-      "/analytics/qr-scan-logging",
-      "/analytics/activity-log-monitoring",
-      "/analytics/lifecycle-reports"
+      "/analytics/audit-discrepancy-resolution",
+      "/analytics/qr-scan-device-and-time-logging",
+      "/analytics/unchangeable-activity-log",
+      "/analytics/asset-lifecycle-reports"
     ]
   },
   {
     "num": 77,
-    "slug": "/analytics/asset-utilization",
-    "title": "Asset Utilization Tracking",
+    "slug": "/analytics/asset-use-tracking",
+    "title": "Asset Use Tracking",
     "category": "Tracking, Monitoring & Analytics",
     "parent": "/analytics",
     "purpose": "Monitor allocated vs. available percentages across your entire asset base",
     "audience": "Operations Managers",
     "intent": "Informational",
     "source": "https://themagictracker.com/",
-    "visual": "Utilization KPI Card",
-    "seoTitle": "Asset Utilization Tracking | The Magic Tracker",
+    "visual": "Use KPI Card",
+    "seoTitle": "Asset Use Tracking | The Magic Tracker",
     "metaDescription": "Monitor allocated vs. available percentages across your entire asset base. Explore verified capabilities in The Magic Tracker for Operations Managers.",
-    "h1": "Asset Utilization Tracking",
+    "h1": "Asset Use Tracking",
     "relatedSlugs": [
-      "/analytics/qr-scan-logging",
-      "/analytics/activity-log-monitoring",
-      "/analytics/lifecycle-reports",
-      "/analytics/scheduled-pdf-excel-reports"
+      "/analytics/qr-scan-device-and-time-logging",
+      "/analytics/unchangeable-activity-log",
+      "/analytics/asset-lifecycle-reports",
+      "/analytics/scheduled-pdf-and-excel-reports"
     ]
   },
   {
     "num": 78,
-    "slug": "/analytics/portfolio-valuation",
+    "slug": "/analytics/portfolio-valuation-and-book-value",
     "title": "Portfolio Valuation & Book Value",
     "category": "Tracking, Monitoring & Analytics",
     "parent": "/analytics",
@@ -1648,15 +1650,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Track total asset acquisition cost against current depreciated value. Explore verified capabilities in The Magic Tracker for CFO & Finance.",
     "h1": "Portfolio Valuation & Book Value",
     "relatedSlugs": [
-      "/analytics/activity-log-monitoring",
-      "/analytics/lifecycle-reports",
-      "/analytics/scheduled-pdf-excel-reports",
-      "/analytics/report-distribution"
+      "/analytics/unchangeable-activity-log",
+      "/analytics/asset-lifecycle-reports",
+      "/analytics/scheduled-pdf-and-excel-reports",
+      "/analytics/report-distribution-to-cc-bcc"
     ]
   },
   {
     "num": 79,
-    "slug": "/analytics/maintenance-schedules",
+    "slug": "/analytics/maintenance-schedule-monitoring",
     "title": "Maintenance Schedule Monitoring",
     "category": "Tracking, Monitoring & Analytics",
     "parent": "/analytics",
@@ -1669,10 +1671,10 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Track upcoming, due-soon, and completed preventive maintenance tasks. Explore verified capabilities in The Magic Tracker for Facilities & Maintenance.",
     "h1": "Maintenance Schedule Monitoring",
     "relatedSlugs": [
-      "/analytics/lifecycle-reports",
-      "/analytics/scheduled-pdf-excel-reports",
-      "/analytics/report-distribution",
-      "/analytics/stop-report-emails"
+      "/analytics/asset-lifecycle-reports",
+      "/analytics/scheduled-pdf-and-excel-reports",
+      "/analytics/report-distribution-to-cc-bcc",
+      "/analytics/report-email-opt-out-management"
     ]
   },
   {
@@ -1690,15 +1692,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Configure monthly, quarterly, and semi-annual service cadences. Explore verified capabilities in The Magic Tracker for Maintenance Planners.",
     "h1": "Recurring Service Intervals",
     "relatedSlugs": [
-      "/analytics/scheduled-pdf-excel-reports",
-      "/analytics/report-distribution",
-      "/analytics/stop-report-emails",
-      "/analytics/cross-org-rental-tracking"
+      "/analytics/scheduled-pdf-and-excel-reports",
+      "/analytics/report-distribution-to-cc-bcc",
+      "/analytics/report-email-opt-out-management",
+      "/analytics/cross-org-rental-monitoring"
     ]
   },
   {
     "num": 81,
-    "slug": "/analytics/technician-workload",
+    "slug": "/analytics/technician-assignment-and-tracking",
     "title": "Technician Assignment & Tracking",
     "category": "Tracking, Monitoring & Analytics",
     "parent": "/analytics",
@@ -1711,10 +1713,10 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Assign internal technicians or external vendors to scheduled service tasks. Explore verified capabilities in The Magic Tracker for Maintenance Supervisors.",
     "h1": "Technician Assignment & Tracking",
     "relatedSlugs": [
-      "/analytics/report-distribution",
-      "/analytics/stop-report-emails",
-      "/analytics/cross-org-rental-tracking",
-      "/analytics/system-health"
+      "/analytics/report-distribution-to-cc-bcc",
+      "/analytics/report-email-opt-out-management",
+      "/analytics/cross-org-rental-monitoring",
+      "/analytics/platform-and-sync-health"
     ]
   },
   {
@@ -1732,10 +1734,10 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Receive automated reminders before scheduled service dates slip. Explore verified capabilities in The Magic Tracker for Operations & Facilities.",
     "h1": "Overdue Maintenance Alerts",
     "relatedSlugs": [
-      "/analytics/stop-report-emails",
-      "/analytics/cross-org-rental-tracking",
-      "/analytics/system-health",
-      "/analytics/advanced-filters"
+      "/analytics/report-email-opt-out-management",
+      "/analytics/cross-org-rental-monitoring",
+      "/analytics/platform-and-sync-health",
+      "/analytics/advanced-filtering-and-custom-views"
     ]
   },
   {
@@ -1753,10 +1755,10 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Triage repairs by High, Medium, and Low priority from intake to completion. Explore verified capabilities in The Magic Tracker for IT & Maintenance.",
     "h1": "Repair Priority Queues",
     "relatedSlugs": [
-      "/analytics/cross-org-rental-tracking",
-      "/analytics/system-health",
-      "/analytics/advanced-filters",
-      "/analytics/column-customization"
+      "/analytics/cross-org-rental-monitoring",
+      "/analytics/platform-and-sync-health",
+      "/analytics/advanced-filtering-and-custom-views",
+      "/analytics/custom-table-columns"
     ]
   },
   {
@@ -1774,15 +1776,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Review and approve repair cost estimates before work begins. Explore verified capabilities in The Magic Tracker for Managers & Finance.",
     "h1": "Repair Estimate Approvals",
     "relatedSlugs": [
-      "/analytics/system-health",
-      "/analytics/advanced-filters",
-      "/analytics/column-customization",
+      "/analytics/platform-and-sync-health",
+      "/analytics/advanced-filtering-and-custom-views",
+      "/analytics/custom-table-columns",
       "/analytics"
     ]
   },
   {
     "num": 85,
-    "slug": "/analytics/repair-cost-history",
+    "slug": "/analytics/asset-cost-history-tracking",
     "title": "Asset Cost History Tracking",
     "category": "Tracking, Monitoring & Analytics",
     "parent": "/analytics",
@@ -1795,15 +1797,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "See cumulative maintenance and repair spend per asset over its lifetime. Explore verified capabilities in The Magic Tracker for Finance & Asset Leads.",
     "h1": "Asset Cost History Tracking",
     "relatedSlugs": [
-      "/analytics/advanced-filters",
-      "/analytics/column-customization",
+      "/analytics/advanced-filtering-and-custom-views",
+      "/analytics/custom-table-columns",
       "/analytics",
-      "/analytics/asset-utilization"
+      "/analytics/asset-use-tracking"
     ]
   },
   {
     "num": 86,
-    "slug": "/analytics/consumable-stock-levels",
+    "slug": "/analytics/consumable-stock-monitoring",
     "title": "Consumable Stock Monitoring",
     "category": "Tracking, Monitoring & Analytics",
     "parent": "/analytics",
@@ -1816,15 +1818,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Track real-time quantities of toner, paper, spare parts, and supplies. Explore verified capabilities in The Magic Tracker for Inventory Teams.",
     "h1": "Consumable Stock Monitoring",
     "relatedSlugs": [
-      "/analytics/column-customization",
+      "/analytics/custom-table-columns",
       "/analytics",
-      "/analytics/asset-utilization",
-      "/analytics/portfolio-valuation"
+      "/analytics/asset-use-tracking",
+      "/analytics/portfolio-valuation-and-book-value"
     ]
   },
   {
     "num": 87,
-    "slug": "/analytics/low-stock-alerts",
+    "slug": "/analytics/low-stock-threshold-alerts",
     "title": "Low-Stock Threshold Alerts",
     "category": "Tracking, Monitoring & Analytics",
     "parent": "/analytics",
@@ -1838,14 +1840,14 @@ export const ALL_PAGES: PageEntry[] = [
     "h1": "Low-Stock Threshold Alerts",
     "relatedSlugs": [
       "/analytics",
-      "/analytics/asset-utilization",
-      "/analytics/portfolio-valuation",
-      "/analytics/maintenance-schedules"
+      "/analytics/asset-use-tracking",
+      "/analytics/portfolio-valuation-and-book-value",
+      "/analytics/maintenance-schedule-monitoring"
     ]
   },
   {
     "num": 88,
-    "slug": "/analytics/consumable-unit-costs",
+    "slug": "/analytics/consumable-unit-cost-tracking",
     "title": "Consumable Unit Cost Tracking",
     "category": "Tracking, Monitoring & Analytics",
     "parent": "/analytics",
@@ -1858,9 +1860,9 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Track cost per unit across replenishment batches. Explore verified capabilities in The Magic Tracker for Finance & Procurement.",
     "h1": "Consumable Unit Cost Tracking",
     "relatedSlugs": [
-      "/analytics/asset-utilization",
-      "/analytics/portfolio-valuation",
-      "/analytics/maintenance-schedules",
+      "/analytics/asset-use-tracking",
+      "/analytics/portfolio-valuation-and-book-value",
+      "/analytics/maintenance-schedule-monitoring",
       "/analytics/recurring-service-intervals"
     ]
   },
@@ -1879,15 +1881,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Compare consumable consumption across departments and locations. Explore verified capabilities in The Magic Tracker for Department Managers.",
     "h1": "Department Consumable Usage",
     "relatedSlugs": [
-      "/analytics/portfolio-valuation",
-      "/analytics/maintenance-schedules",
+      "/analytics/portfolio-valuation-and-book-value",
+      "/analytics/maintenance-schedule-monitoring",
       "/analytics/recurring-service-intervals",
-      "/analytics/technician-workload"
+      "/analytics/technician-assignment-and-tracking"
     ]
   },
   {
     "num": 90,
-    "slug": "/analytics/incident-reporting",
+    "slug": "/analytics/loss-and-damage-incident-tracking",
     "title": "Loss & Damage Incident Tracking",
     "category": "Tracking, Monitoring & Analytics",
     "parent": "/analytics",
@@ -1900,15 +1902,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Log lost, stolen, or damaged equipment with structured incident records. Explore verified capabilities in The Magic Tracker for Risk & Security.",
     "h1": "Loss & Damage Incident Tracking",
     "relatedSlugs": [
-      "/analytics/maintenance-schedules",
+      "/analytics/maintenance-schedule-monitoring",
       "/analytics/recurring-service-intervals",
-      "/analytics/technician-workload",
+      "/analytics/technician-assignment-and-tracking",
       "/analytics/overdue-maintenance-alerts"
     ]
   },
   {
     "num": 91,
-    "slug": "/analytics/investigation-status",
+    "slug": "/analytics/investigation-status-monitoring",
     "title": "Investigation Status Monitoring",
     "category": "Tracking, Monitoring & Analytics",
     "parent": "/analytics",
@@ -1922,14 +1924,14 @@ export const ALL_PAGES: PageEntry[] = [
     "h1": "Investigation Status Monitoring",
     "relatedSlugs": [
       "/analytics/recurring-service-intervals",
-      "/analytics/technician-workload",
+      "/analytics/technician-assignment-and-tracking",
       "/analytics/overdue-maintenance-alerts",
       "/analytics/repair-priority-queues"
     ]
   },
   {
     "num": 92,
-    "slug": "/analytics/insurance-recovery",
+    "slug": "/analytics/insurance-claims-and-recovery",
     "title": "Insurance Claims & Recovery",
     "category": "Tracking, Monitoring & Analytics",
     "parent": "/analytics",
@@ -1942,7 +1944,7 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Track insurance claims and recovered amounts against asset losses. Explore verified capabilities in The Magic Tracker for Finance & Risk.",
     "h1": "Insurance Claims & Recovery",
     "relatedSlugs": [
-      "/analytics/technician-workload",
+      "/analytics/technician-assignment-and-tracking",
       "/analytics/overdue-maintenance-alerts",
       "/analytics/repair-priority-queues",
       "/analytics/repair-estimate-approvals"
@@ -1966,12 +1968,12 @@ export const ALL_PAGES: PageEntry[] = [
       "/analytics/overdue-maintenance-alerts",
       "/analytics/repair-priority-queues",
       "/analytics/repair-estimate-approvals",
-      "/analytics/repair-cost-history"
+      "/analytics/asset-cost-history-tracking"
     ]
   },
   {
     "num": 94,
-    "slug": "/analytics/audit-cycle-progress",
+    "slug": "/analytics/audit-cycle-progress-tracking",
     "title": "Audit Cycle Progress Tracking",
     "category": "Tracking, Monitoring & Analytics",
     "parent": "/analytics",
@@ -1986,13 +1988,13 @@ export const ALL_PAGES: PageEntry[] = [
     "relatedSlugs": [
       "/analytics/repair-priority-queues",
       "/analytics/repair-estimate-approvals",
-      "/analytics/repair-cost-history",
-      "/analytics/consumable-stock-levels"
+      "/analytics/asset-cost-history-tracking",
+      "/analytics/consumable-stock-monitoring"
     ]
   },
   {
     "num": 95,
-    "slug": "/analytics/audit-discrepancies",
+    "slug": "/analytics/audit-discrepancy-resolution",
     "title": "Audit Discrepancy Resolution",
     "category": "Tracking, Monitoring & Analytics",
     "parent": "/analytics",
@@ -2006,36 +2008,36 @@ export const ALL_PAGES: PageEntry[] = [
     "h1": "Audit Discrepancy Resolution",
     "relatedSlugs": [
       "/analytics/repair-estimate-approvals",
-      "/analytics/repair-cost-history",
-      "/analytics/consumable-stock-levels",
-      "/analytics/low-stock-alerts"
+      "/analytics/asset-cost-history-tracking",
+      "/analytics/consumable-stock-monitoring",
+      "/analytics/low-stock-threshold-alerts"
     ]
   },
   {
     "num": 96,
-    "slug": "/analytics/qr-scan-logging",
+    "slug": "/analytics/qr-scan-device-and-time-logging",
     "title": "QR Scan Device & Time Logging",
     "category": "Tracking, Monitoring & Analytics",
     "parent": "/analytics",
     "purpose": "Record timestamp, device, browser, and optional location on every QR scan",
     "audience": "Security & Audit",
     "intent": "Informational",
-    "source": "https://themagictracker.com/privacy",
+    "source": "https://themagictracker.com/privacy-policy",
     "visual": "QR Scan Log Entry",
     "seoTitle": "QR Scan Device & Time Logging | The Magic Tracker",
     "metaDescription": "Record timestamp, device, browser, and optional location on every QR scan. Explore verified capabilities in The Magic Tracker for Security & Audit.",
     "h1": "QR Scan Device & Time Logging",
     "relatedSlugs": [
-      "/analytics/repair-cost-history",
-      "/analytics/consumable-stock-levels",
-      "/analytics/low-stock-alerts",
-      "/analytics/consumable-unit-costs"
+      "/analytics/asset-cost-history-tracking",
+      "/analytics/consumable-stock-monitoring",
+      "/analytics/low-stock-threshold-alerts",
+      "/analytics/consumable-unit-cost-tracking"
     ]
   },
   {
     "num": 97,
-    "slug": "/analytics/activity-log-monitoring",
-    "title": "Immutable Activity Log",
+    "slug": "/analytics/unchangeable-activity-log",
+    "title": "Unchangeable Activity Log",
     "category": "Tracking, Monitoring & Analytics",
     "parent": "/analytics",
     "purpose": "Audit every create, update, and delete action with actor and timestamp",
@@ -2043,19 +2045,19 @@ export const ALL_PAGES: PageEntry[] = [
     "intent": "Informational",
     "source": "https://themagictracker.com/",
     "visual": "Activity Stream",
-    "seoTitle": "Immutable Activity Log | The Magic Tracker",
+    "seoTitle": "Unchangeable Activity Log | The Magic Tracker",
     "metaDescription": "Audit every create, update, and delete action with actor and timestamp. Explore verified capabilities in The Magic Tracker for Compliance & Admins.",
-    "h1": "Immutable Activity Log",
+    "h1": "Unchangeable Activity Log",
     "relatedSlugs": [
-      "/analytics/consumable-stock-levels",
-      "/analytics/low-stock-alerts",
-      "/analytics/consumable-unit-costs",
+      "/analytics/consumable-stock-monitoring",
+      "/analytics/low-stock-threshold-alerts",
+      "/analytics/consumable-unit-cost-tracking",
       "/analytics/department-consumable-usage"
     ]
   },
   {
     "num": 98,
-    "slug": "/analytics/lifecycle-reports",
+    "slug": "/analytics/asset-lifecycle-reports",
     "title": "Asset Lifecycle Reports",
     "category": "Tracking, Monitoring & Analytics",
     "parent": "/analytics",
@@ -2068,15 +2070,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Analyze asset progression from acquisition through allocation to retirement. Explore verified capabilities in The Magic Tracker for Management.",
     "h1": "Asset Lifecycle Reports",
     "relatedSlugs": [
-      "/analytics/low-stock-alerts",
-      "/analytics/consumable-unit-costs",
+      "/analytics/low-stock-threshold-alerts",
+      "/analytics/consumable-unit-cost-tracking",
       "/analytics/department-consumable-usage",
-      "/analytics/incident-reporting"
+      "/analytics/loss-and-damage-incident-tracking"
     ]
   },
   {
     "num": 99,
-    "slug": "/analytics/scheduled-pdf-excel-reports",
+    "slug": "/analytics/scheduled-pdf-and-excel-reports",
     "title": "Scheduled PDF & Excel Reports",
     "category": "Tracking, Monitoring & Analytics",
     "parent": "/analytics",
@@ -2089,15 +2091,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Automate daily, weekly, or monthly report delivery as PDF and Excel attachments. Explore verified capabilities in The Magic Tracker for Leadership & Finance.",
     "h1": "Scheduled PDF & Excel Reports",
     "relatedSlugs": [
-      "/analytics/consumable-unit-costs",
+      "/analytics/consumable-unit-cost-tracking",
       "/analytics/department-consumable-usage",
-      "/analytics/incident-reporting",
-      "/analytics/investigation-status"
+      "/analytics/loss-and-damage-incident-tracking",
+      "/analytics/investigation-status-monitoring"
     ]
   },
   {
     "num": 100,
-    "slug": "/analytics/report-distribution",
+    "slug": "/analytics/report-distribution-to-cc-bcc",
     "title": "Report Distribution (To, CC, BCC)",
     "category": "Tracking, Monitoring & Analytics",
     "parent": "/analytics",
@@ -2111,14 +2113,14 @@ export const ALL_PAGES: PageEntry[] = [
     "h1": "Report Distribution (To, CC, BCC)",
     "relatedSlugs": [
       "/analytics/department-consumable-usage",
-      "/analytics/incident-reporting",
-      "/analytics/investigation-status",
-      "/analytics/insurance-recovery"
+      "/analytics/loss-and-damage-incident-tracking",
+      "/analytics/investigation-status-monitoring",
+      "/analytics/insurance-claims-and-recovery"
     ]
   },
   {
     "num": 101,
-    "slug": "/analytics/stop-report-emails",
+    "slug": "/analytics/report-email-opt-out-management",
     "title": "Report Email Opt-Out Management",
     "category": "Tracking, Monitoring & Analytics",
     "parent": "/analytics",
@@ -2131,15 +2133,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Allow recipients to manage or stop scheduled report emails cleanly. Explore verified capabilities in The Magic Tracker for All Recipients.",
     "h1": "Report Email Opt-Out Management",
     "relatedSlugs": [
-      "/analytics/incident-reporting",
-      "/analytics/investigation-status",
-      "/analytics/insurance-recovery",
+      "/analytics/loss-and-damage-incident-tracking",
+      "/analytics/investigation-status-monitoring",
+      "/analytics/insurance-claims-and-recovery",
       "/analytics/field-audit-verification"
     ]
   },
   {
     "num": 102,
-    "slug": "/analytics/cross-org-rental-tracking",
+    "slug": "/analytics/cross-org-rental-monitoring",
     "title": "Cross-Org Rental Monitoring",
     "category": "Tracking, Monitoring & Analytics",
     "parent": "/analytics",
@@ -2152,15 +2154,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Track active rentals, due dates, and status across partner organizations. Explore verified capabilities in The Magic Tracker for Group Operations.",
     "h1": "Cross-Org Rental Monitoring",
     "relatedSlugs": [
-      "/analytics/investigation-status",
-      "/analytics/insurance-recovery",
+      "/analytics/investigation-status-monitoring",
+      "/analytics/insurance-claims-and-recovery",
       "/analytics/field-audit-verification",
-      "/analytics/audit-cycle-progress"
+      "/analytics/audit-cycle-progress-tracking"
     ]
   },
   {
     "num": 103,
-    "slug": "/analytics/system-health",
+    "slug": "/analytics/platform-and-sync-health",
     "title": "Platform & Sync Health",
     "category": "Tracking, Monitoring & Analytics",
     "parent": "/analytics",
@@ -2173,15 +2175,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Monitor system status, background jobs, and HR sync health. Explore verified capabilities in The Magic Tracker for Platform Admins.",
     "h1": "Platform & Sync Health",
     "relatedSlugs": [
-      "/analytics/insurance-recovery",
+      "/analytics/insurance-claims-and-recovery",
       "/analytics/field-audit-verification",
-      "/analytics/audit-cycle-progress",
-      "/analytics/audit-discrepancies"
+      "/analytics/audit-cycle-progress-tracking",
+      "/analytics/audit-discrepancy-resolution"
     ]
   },
   {
     "num": 104,
-    "slug": "/analytics/advanced-filters",
+    "slug": "/analytics/advanced-filtering-and-custom-views",
     "title": "Advanced Filtering & Custom Views",
     "category": "Tracking, Monitoring & Analytics",
     "parent": "/analytics",
@@ -2195,14 +2197,14 @@ export const ALL_PAGES: PageEntry[] = [
     "h1": "Advanced Filtering & Custom Views",
     "relatedSlugs": [
       "/analytics/field-audit-verification",
-      "/analytics/audit-cycle-progress",
-      "/analytics/audit-discrepancies",
-      "/analytics/qr-scan-logging"
+      "/analytics/audit-cycle-progress-tracking",
+      "/analytics/audit-discrepancy-resolution",
+      "/analytics/qr-scan-device-and-time-logging"
     ]
   },
   {
     "num": 105,
-    "slug": "/analytics/column-customization",
+    "slug": "/analytics/custom-table-columns",
     "title": "Custom Table Columns",
     "category": "Tracking, Monitoring & Analytics",
     "parent": "/analytics",
@@ -2215,36 +2217,36 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Personalize register tables to display the exact asset attributes your team needs. Explore verified capabilities in The Magic Tracker for All Users.",
     "h1": "Custom Table Columns",
     "relatedSlugs": [
-      "/analytics/audit-cycle-progress",
-      "/analytics/audit-discrepancies",
-      "/analytics/qr-scan-logging",
-      "/analytics/activity-log-monitoring"
+      "/analytics/audit-cycle-progress-tracking",
+      "/analytics/audit-discrepancy-resolution",
+      "/analytics/qr-scan-device-and-time-logging",
+      "/analytics/unchangeable-activity-log"
     ]
   },
   {
     "num": 106,
     "slug": "/workflows",
-    "title": "Workflows & Operational Processes",
+    "title": "Workflows",
     "category": "Workflows, Automation & Processes",
     "parent": "/workflows",
-    "purpose": "End-to-end operational workflows supported by The Magic Tracker",
+    "purpose": "Start-to-finish operational workflows supported by The Magic Tracker",
     "audience": "Operations & IT Leads",
     "intent": "Commercial / Informational",
     "source": "https://themagictracker.com/",
     "visual": "Workflow Hub",
-    "seoTitle": "Workflows & Operational Processes | The Magic Tracker",
-    "metaDescription": "End-to-end operational workflows supported by The Magic Tracker. Explore verified capabilities in The Magic Tracker for Operations & IT Leads.",
-    "h1": "Workflows & Operational Processes",
+    "seoTitle": "Workflows | The Magic Tracker",
+    "metaDescription": "Start-to-finish operational workflows supported by The Magic Tracker. Explore verified capabilities in The Magic Tracker for Operations & IT Leads.",
+    "h1": "Workflows",
     "relatedSlugs": [
-      "/workflows/cross-org-rental-return",
-      "/workflows/scheduled-report-automation",
-      "/workflows/low-stock-escalation",
-      "/workflows/role-governance"
+      "/workflows/rental-approval-and-return-flow",
+      "/workflows/automated-report-scheduling",
+      "/workflows/low-stock-threshold-escalation",
+      "/workflows/role-and-access-governance"
     ]
   },
   {
     "num": 107,
-    "slug": "/workflows/organization-onboarding",
+    "slug": "/workflows/organization-onboarding-workflow",
     "title": "Organization Onboarding Workflow",
     "category": "Workflows, Automation & Processes",
     "parent": "/workflows",
@@ -2257,16 +2259,16 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Four-step path from signup to live asset tracking in one afternoon. Explore verified capabilities in The Magic Tracker for New Customers.",
     "h1": "Organization Onboarding Workflow",
     "relatedSlugs": [
-      "/workflows/scheduled-report-automation",
-      "/workflows/low-stock-escalation",
-      "/workflows/role-governance",
-      "/workflows/checklist-enforcement"
+      "/workflows/automated-report-scheduling",
+      "/workflows/low-stock-threshold-escalation",
+      "/workflows/role-and-access-governance",
+      "/workflows/condition-checklist-enforcement"
     ]
   },
   {
     "num": 108,
-    "slug": "/workflows/spreadsheet-migration",
-    "title": "Spreadsheet-to-Register Migration",
+    "slug": "/workflows/spreadsheet-to-register-migration",
+    "title": "Spreadsheet-To-Register Migration",
     "category": "Workflows, Automation & Processes",
     "parent": "/workflows",
     "purpose": "Transition from static Excel/CSV sheets to a live, auditable register",
@@ -2274,19 +2276,19 @@ export const ALL_PAGES: PageEntry[] = [
     "intent": "How-To",
     "source": "https://themagictracker.com/",
     "visual": "Migration Checklist",
-    "seoTitle": "Spreadsheet-to-Register Migration | The Magic Tracker",
+    "seoTitle": "Spreadsheet-To-Register Migration | The Magic Tracker",
     "metaDescription": "Transition from static Excel/CSV sheets to a live, auditable register. Explore verified capabilities in The Magic Tracker for IT & Operations.",
-    "h1": "Spreadsheet-to-Register Migration",
+    "h1": "Spreadsheet-To-Register Migration",
     "relatedSlugs": [
-      "/workflows/low-stock-escalation",
-      "/workflows/role-governance",
-      "/workflows/checklist-enforcement",
-      "/workflows/warranty-claim-prep"
+      "/workflows/low-stock-threshold-escalation",
+      "/workflows/role-and-access-governance",
+      "/workflows/condition-checklist-enforcement",
+      "/workflows/warranty-tracking-and-claim-prep"
     ]
   },
   {
     "num": 109,
-    "slug": "/workflows/employee-onboarding",
+    "slug": "/workflows/new-joiner-equipment-provisioning",
     "title": "New Joiner Equipment Provisioning",
     "category": "Workflows, Automation & Processes",
     "parent": "/workflows",
@@ -2299,15 +2301,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Prepare, approve, and assign laptops and gear before day one. Explore verified capabilities in The Magic Tracker for HR & IT.",
     "h1": "New Joiner Equipment Provisioning",
     "relatedSlugs": [
-      "/workflows/role-governance",
-      "/workflows/checklist-enforcement",
-      "/workflows/warranty-claim-prep",
-      "/workflows/depreciation-closing"
+      "/workflows/role-and-access-governance",
+      "/workflows/condition-checklist-enforcement",
+      "/workflows/warranty-tracking-and-claim-prep",
+      "/workflows/depreciation-period-review"
     ]
   },
   {
     "num": 110,
-    "slug": "/workflows/employee-offboarding",
+    "slug": "/workflows/employee-offboarding-and-exit-clearance",
     "title": "Employee Offboarding & Exit Clearance",
     "category": "Workflows, Automation & Processes",
     "parent": "/workflows",
@@ -2320,15 +2322,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Reclaim assigned assets, inspect condition, and sign off exit clearance. Explore verified capabilities in The Magic Tracker for HR & IT.",
     "h1": "Employee Offboarding & Exit Clearance",
     "relatedSlugs": [
-      "/workflows/checklist-enforcement",
-      "/workflows/warranty-claim-prep",
-      "/workflows/depreciation-closing",
-      "/workflows/document-archival"
+      "/workflows/condition-checklist-enforcement",
+      "/workflows/warranty-tracking-and-claim-prep",
+      "/workflows/depreciation-period-review",
+      "/workflows/invoice-and-document-archival"
     ]
   },
   {
     "num": 111,
-    "slug": "/workflows/request-approve-allocate",
+    "slug": "/workflows/request-approve-and-allocate-flow",
     "title": "Request, Approve & Allocate Flow",
     "category": "Workflows, Automation & Processes",
     "parent": "/workflows",
@@ -2341,15 +2343,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Complete lifecycle from employee request to manager approval and handover. Explore verified capabilities in The Magic Tracker for All Teams.",
     "h1": "Request, Approve & Allocate Flow",
     "relatedSlugs": [
-      "/workflows/warranty-claim-prep",
-      "/workflows/depreciation-closing",
-      "/workflows/document-archival",
-      "/workflows/hr-sync-automation"
+      "/workflows/warranty-tracking-and-claim-prep",
+      "/workflows/depreciation-period-review",
+      "/workflows/invoice-and-document-archival",
+      "/workflows/hr-joiner-and-leaver-sync-flow"
     ]
   },
   {
     "num": 112,
-    "slug": "/workflows/bulk-qr-rollout",
+    "slug": "/workflows/bulk-qr-tagging-and-rollout",
     "title": "Bulk QR Tagging & Rollout",
     "category": "Workflows, Automation & Processes",
     "parent": "/workflows",
@@ -2362,15 +2364,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Generate, print, and apply QR labels across offices and campuses. Explore verified capabilities in The Magic Tracker for IT & Facilities.",
     "h1": "Bulk QR Tagging & Rollout",
     "relatedSlugs": [
-      "/workflows/depreciation-closing",
-      "/workflows/document-archival",
-      "/workflows/hr-sync-automation",
-      "/workflows/ai-invoice-reading"
+      "/workflows/depreciation-period-review",
+      "/workflows/invoice-and-document-archival",
+      "/workflows/hr-joiner-and-leaver-sync-flow",
+      "/workflows/ai-assisted-invoice-reading"
     ]
   },
   {
     "num": 113,
-    "slug": "/workflows/preventive-maintenance-cycle",
+    "slug": "/workflows/preventive-maintenance-execution",
     "title": "Preventive Maintenance Execution",
     "category": "Workflows, Automation & Processes",
     "parent": "/workflows",
@@ -2383,16 +2385,16 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Schedule, notify, inspect via checklist, and log completed service. Explore verified capabilities in The Magic Tracker for Maintenance Teams.",
     "h1": "Preventive Maintenance Execution",
     "relatedSlugs": [
-      "/workflows/document-archival",
-      "/workflows/hr-sync-automation",
-      "/workflows/ai-invoice-reading",
+      "/workflows/invoice-and-document-archival",
+      "/workflows/hr-joiner-and-leaver-sync-flow",
+      "/workflows/ai-assisted-invoice-reading",
       "/workflows"
     ]
   },
   {
     "num": 114,
-    "slug": "/workflows/repair-approval-workflow",
-    "title": "End-to-End Repair Workflow",
+    "slug": "/workflows/start-to-finish-repair-workflow",
+    "title": "Start-To-Finish Repair Workflow",
     "category": "Workflows, Automation & Processes",
     "parent": "/workflows",
     "purpose": "Triage repair priority, obtain estimate approval, route to vendor, and close",
@@ -2400,19 +2402,19 @@ export const ALL_PAGES: PageEntry[] = [
     "intent": "Workflow",
     "source": "https://themagictracker.com/",
     "visual": "Repair Lifecycle",
-    "seoTitle": "End-to-End Repair Workflow | The Magic Tracker",
+    "seoTitle": "Start-To-Finish Repair Workflow | The Magic Tracker",
     "metaDescription": "Triage repair priority, obtain estimate approval, route to vendor, and close. Explore verified capabilities in The Magic Tracker for IT & Facilities.",
-    "h1": "End-to-End Repair Workflow",
+    "h1": "Start-To-Finish Repair Workflow",
     "relatedSlugs": [
-      "/workflows/hr-sync-automation",
-      "/workflows/ai-invoice-reading",
+      "/workflows/hr-joiner-and-leaver-sync-flow",
+      "/workflows/ai-assisted-invoice-reading",
       "/workflows",
-      "/workflows/organization-onboarding"
+      "/workflows/organization-onboarding-workflow"
     ]
   },
   {
     "num": 115,
-    "slug": "/workflows/consumable-replenishment",
+    "slug": "/workflows/consumable-replenishment-flow",
     "title": "Consumable Replenishment Flow",
     "category": "Workflows, Automation & Processes",
     "parent": "/workflows",
@@ -2425,15 +2427,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Detect low stock, reorder supplies, update unit costs, and track usage. Explore verified capabilities in The Magic Tracker for Procurement & Ops.",
     "h1": "Consumable Replenishment Flow",
     "relatedSlugs": [
-      "/workflows/ai-invoice-reading",
+      "/workflows/ai-assisted-invoice-reading",
       "/workflows",
-      "/workflows/organization-onboarding",
-      "/workflows/spreadsheet-migration"
+      "/workflows/organization-onboarding-workflow",
+      "/workflows/spreadsheet-to-register-migration"
     ]
   },
   {
     "num": 116,
-    "slug": "/workflows/loss-damage-recovery",
+    "slug": "/workflows/loss-and-damage-recovery-process",
     "title": "Loss & Damage Recovery Process",
     "category": "Workflows, Automation & Processes",
     "parent": "/workflows",
@@ -2447,14 +2449,14 @@ export const ALL_PAGES: PageEntry[] = [
     "h1": "Loss & Damage Recovery Process",
     "relatedSlugs": [
       "/workflows",
-      "/workflows/organization-onboarding",
-      "/workflows/spreadsheet-migration",
-      "/workflows/employee-onboarding"
+      "/workflows/organization-onboarding-workflow",
+      "/workflows/spreadsheet-to-register-migration",
+      "/workflows/new-joiner-equipment-provisioning"
     ]
   },
   {
     "num": 117,
-    "slug": "/workflows/annual-audit-cycle",
+    "slug": "/workflows/physical-audit-cycle-execution",
     "title": "Physical Audit Cycle Execution",
     "category": "Workflows, Automation & Processes",
     "parent": "/workflows",
@@ -2467,15 +2469,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Launch audit cycle, scan assets in field, and track completion percentage. Explore verified capabilities in The Magic Tracker for Auditors.",
     "h1": "Physical Audit Cycle Execution",
     "relatedSlugs": [
-      "/workflows/organization-onboarding",
-      "/workflows/spreadsheet-migration",
-      "/workflows/employee-onboarding",
-      "/workflows/employee-offboarding"
+      "/workflows/organization-onboarding-workflow",
+      "/workflows/spreadsheet-to-register-migration",
+      "/workflows/new-joiner-equipment-provisioning",
+      "/workflows/employee-offboarding-and-exit-clearance"
     ]
   },
   {
     "num": 118,
-    "slug": "/workflows/discrepancy-remediation",
+    "slug": "/workflows/audit-discrepancy-remediation",
     "title": "Audit Discrepancy Remediation",
     "category": "Workflows, Automation & Processes",
     "parent": "/workflows",
@@ -2488,15 +2490,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Investigate flagged discrepancies and update asset status or location. Explore verified capabilities in The Magic Tracker for Auditors & Ops.",
     "h1": "Audit Discrepancy Remediation",
     "relatedSlugs": [
-      "/workflows/spreadsheet-migration",
-      "/workflows/employee-onboarding",
-      "/workflows/employee-offboarding",
-      "/workflows/request-approve-allocate"
+      "/workflows/spreadsheet-to-register-migration",
+      "/workflows/new-joiner-equipment-provisioning",
+      "/workflows/employee-offboarding-and-exit-clearance",
+      "/workflows/request-approve-and-allocate-flow"
     ]
   },
   {
     "num": 119,
-    "slug": "/workflows/branch-asset-transfer",
+    "slug": "/workflows/inter-branch-asset-transfer",
     "title": "Inter-Branch Asset Transfer",
     "category": "Workflows, Automation & Processes",
     "parent": "/workflows",
@@ -2509,15 +2511,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Move assets between sites while preserving custody and location history. Explore verified capabilities in The Magic Tracker for Facilities & Logistics.",
     "h1": "Inter-Branch Asset Transfer",
     "relatedSlugs": [
-      "/workflows/employee-onboarding",
-      "/workflows/employee-offboarding",
-      "/workflows/request-approve-allocate",
-      "/workflows/bulk-qr-rollout"
+      "/workflows/new-joiner-equipment-provisioning",
+      "/workflows/employee-offboarding-and-exit-clearance",
+      "/workflows/request-approve-and-allocate-flow",
+      "/workflows/bulk-qr-tagging-and-rollout"
     ]
   },
   {
     "num": 120,
-    "slug": "/workflows/company-reassignment",
+    "slug": "/workflows/inter-company-asset-reassignment",
     "title": "Inter-Company Asset Reassignment",
     "category": "Workflows, Automation & Processes",
     "parent": "/workflows",
@@ -2530,16 +2532,16 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Transfer assets between group companies with updated ownership records. Explore verified capabilities in The Magic Tracker for Group Finance.",
     "h1": "Inter-Company Asset Reassignment",
     "relatedSlugs": [
-      "/workflows/employee-offboarding",
-      "/workflows/request-approve-allocate",
-      "/workflows/bulk-qr-rollout",
-      "/workflows/preventive-maintenance-cycle"
+      "/workflows/employee-offboarding-and-exit-clearance",
+      "/workflows/request-approve-and-allocate-flow",
+      "/workflows/bulk-qr-tagging-and-rollout",
+      "/workflows/preventive-maintenance-execution"
     ]
   },
   {
     "num": 121,
-    "slug": "/workflows/write-off-disposal",
-    "title": "End-of-Life Write-Off & Disposal",
+    "slug": "/workflows/end-of-life-write-off-and-disposal",
+    "title": "End-Of-Life Write-Off & Disposal",
     "category": "Workflows, Automation & Processes",
     "parent": "/workflows",
     "purpose": "Move retired assets to Dead Assets and record final disposal details",
@@ -2547,19 +2549,19 @@ export const ALL_PAGES: PageEntry[] = [
     "intent": "Workflow",
     "source": "https://themagictracker.com/",
     "visual": "Disposal Flow",
-    "seoTitle": "End-of-Life Write-Off & Disposal | The Magic Tracker",
+    "seoTitle": "End-Of-Life Write-Off & Disposal | The Magic Tracker",
     "metaDescription": "Move retired assets to Dead Assets and record final disposal details. Explore verified capabilities in The Magic Tracker for Finance & Ops.",
-    "h1": "End-of-Life Write-Off & Disposal",
+    "h1": "End-Of-Life Write-Off & Disposal",
     "relatedSlugs": [
-      "/workflows/request-approve-allocate",
-      "/workflows/bulk-qr-rollout",
-      "/workflows/preventive-maintenance-cycle",
-      "/workflows/repair-approval-workflow"
+      "/workflows/request-approve-and-allocate-flow",
+      "/workflows/bulk-qr-tagging-and-rollout",
+      "/workflows/preventive-maintenance-execution",
+      "/workflows/start-to-finish-repair-workflow"
     ]
   },
   {
     "num": 122,
-    "slug": "/workflows/asset-reinstatement",
+    "slug": "/workflows/written-off-asset-reinstatement",
     "title": "Written-Off Asset Reinstatement",
     "category": "Workflows, Automation & Processes",
     "parent": "/workflows",
@@ -2572,36 +2574,36 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Bring recovered or repaired written-off assets back into active service. Explore verified capabilities in The Magic Tracker for Asset Admins.",
     "h1": "Written-Off Asset Reinstatement",
     "relatedSlugs": [
-      "/workflows/bulk-qr-rollout",
-      "/workflows/preventive-maintenance-cycle",
-      "/workflows/repair-approval-workflow",
-      "/workflows/consumable-replenishment"
+      "/workflows/bulk-qr-tagging-and-rollout",
+      "/workflows/preventive-maintenance-execution",
+      "/workflows/start-to-finish-repair-workflow",
+      "/workflows/consumable-replenishment-flow"
     ]
   },
   {
     "num": 123,
-    "slug": "/workflows/procurement-to-asset",
-    "title": "Procurement Request to Asset",
+    "slug": "/workflows/procurement-request-to-asset",
+    "title": "Procurement Request To Asset",
     "category": "Workflows, Automation & Processes",
     "parent": "/workflows",
-    "purpose": "Approve purchase requests and register received equipment seamlessly",
+    "purpose": "Approve purchase requests and register received equipment smoothly",
     "audience": "Procurement & IT",
     "intent": "Workflow",
     "source": "https://themagictracker.com/",
     "visual": "Procurement Flow",
-    "seoTitle": "Procurement Request to Asset | The Magic Tracker",
-    "metaDescription": "Approve purchase requests and register received equipment seamlessly. Explore verified capabilities in The Magic Tracker for Procurement & IT.",
-    "h1": "Procurement Request to Asset",
+    "seoTitle": "Procurement Request To Asset | The Magic Tracker",
+    "metaDescription": "Approve purchase requests and register received equipment smoothly. Explore verified capabilities in The Magic Tracker for Procurement & IT.",
+    "h1": "Procurement Request To Asset",
     "relatedSlugs": [
-      "/workflows/preventive-maintenance-cycle",
-      "/workflows/repair-approval-workflow",
-      "/workflows/consumable-replenishment",
-      "/workflows/loss-damage-recovery"
+      "/workflows/preventive-maintenance-execution",
+      "/workflows/start-to-finish-repair-workflow",
+      "/workflows/consumable-replenishment-flow",
+      "/workflows/loss-and-damage-recovery-process"
     ]
   },
   {
     "num": 124,
-    "slug": "/workflows/vendor-repair-routing",
+    "slug": "/workflows/vendor-coordination-and-costing",
     "title": "Vendor Coordination & Costing",
     "category": "Workflows, Automation & Processes",
     "parent": "/workflows",
@@ -2614,15 +2616,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Assign external repair vendors, track quotes, and record final invoices. Explore verified capabilities in The Magic Tracker for Facilities & Ops.",
     "h1": "Vendor Coordination & Costing",
     "relatedSlugs": [
-      "/workflows/repair-approval-workflow",
-      "/workflows/consumable-replenishment",
-      "/workflows/loss-damage-recovery",
-      "/workflows/annual-audit-cycle"
+      "/workflows/start-to-finish-repair-workflow",
+      "/workflows/consumable-replenishment-flow",
+      "/workflows/loss-and-damage-recovery-process",
+      "/workflows/physical-audit-cycle-execution"
     ]
   },
   {
     "num": 125,
-    "slug": "/workflows/cross-org-rental-listing",
+    "slug": "/workflows/cross-org-rental-listing-flow",
     "title": "Cross-Org Rental Listing Flow",
     "category": "Workflows, Automation & Processes",
     "parent": "/workflows",
@@ -2635,15 +2637,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Publish idle assets for internal or partner company rental. Explore verified capabilities in The Magic Tracker for Group Operations.",
     "h1": "Cross-Org Rental Listing Flow",
     "relatedSlugs": [
-      "/workflows/consumable-replenishment",
-      "/workflows/loss-damage-recovery",
-      "/workflows/annual-audit-cycle",
-      "/workflows/discrepancy-remediation"
+      "/workflows/consumable-replenishment-flow",
+      "/workflows/loss-and-damage-recovery-process",
+      "/workflows/physical-audit-cycle-execution",
+      "/workflows/audit-discrepancy-remediation"
     ]
   },
   {
     "num": 126,
-    "slug": "/workflows/cross-org-rental-return",
+    "slug": "/workflows/rental-approval-and-return-flow",
     "title": "Rental Approval & Return Flow",
     "category": "Workflows, Automation & Processes",
     "parent": "/workflows",
@@ -2656,15 +2658,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Approve rental requests, track active period, and confirm return. Explore verified capabilities in The Magic Tracker for Group Operations.",
     "h1": "Rental Approval & Return Flow",
     "relatedSlugs": [
-      "/workflows/loss-damage-recovery",
-      "/workflows/annual-audit-cycle",
-      "/workflows/discrepancy-remediation",
-      "/workflows/branch-asset-transfer"
+      "/workflows/loss-and-damage-recovery-process",
+      "/workflows/physical-audit-cycle-execution",
+      "/workflows/audit-discrepancy-remediation",
+      "/workflows/inter-branch-asset-transfer"
     ]
   },
   {
     "num": 127,
-    "slug": "/workflows/scheduled-report-automation",
+    "slug": "/workflows/automated-report-scheduling",
     "title": "Automated Report Scheduling",
     "category": "Workflows, Automation & Processes",
     "parent": "/workflows",
@@ -2677,15 +2679,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Configure recurring PDF and Excel reports sent automatically by email. Explore verified capabilities in The Magic Tracker for Admins & Finance.",
     "h1": "Automated Report Scheduling",
     "relatedSlugs": [
-      "/workflows/annual-audit-cycle",
-      "/workflows/discrepancy-remediation",
-      "/workflows/branch-asset-transfer",
-      "/workflows/company-reassignment"
+      "/workflows/physical-audit-cycle-execution",
+      "/workflows/audit-discrepancy-remediation",
+      "/workflows/inter-branch-asset-transfer",
+      "/workflows/inter-company-asset-reassignment"
     ]
   },
   {
     "num": 128,
-    "slug": "/workflows/low-stock-escalation",
+    "slug": "/workflows/low-stock-threshold-escalation",
     "title": "Low-Stock Threshold Escalation",
     "category": "Workflows, Automation & Processes",
     "parent": "/workflows",
@@ -2698,15 +2700,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Notify procurement owners when category stock drops below minimum. Explore verified capabilities in The Magic Tracker for Inventory & Ops.",
     "h1": "Low-Stock Threshold Escalation",
     "relatedSlugs": [
-      "/workflows/discrepancy-remediation",
-      "/workflows/branch-asset-transfer",
-      "/workflows/company-reassignment",
-      "/workflows/write-off-disposal"
+      "/workflows/audit-discrepancy-remediation",
+      "/workflows/inter-branch-asset-transfer",
+      "/workflows/inter-company-asset-reassignment",
+      "/workflows/end-of-life-write-off-and-disposal"
     ]
   },
   {
     "num": 129,
-    "slug": "/workflows/role-governance",
+    "slug": "/workflows/role-and-access-governance",
     "title": "Role & Access Governance",
     "category": "Workflows, Automation & Processes",
     "parent": "/workflows",
@@ -2719,15 +2721,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Onboard users, assign roles, and review mobile app access permissions. Explore verified capabilities in The Magic Tracker for Security Admins.",
     "h1": "Role & Access Governance",
     "relatedSlugs": [
-      "/workflows/branch-asset-transfer",
-      "/workflows/company-reassignment",
-      "/workflows/write-off-disposal",
-      "/workflows/asset-reinstatement"
+      "/workflows/inter-branch-asset-transfer",
+      "/workflows/inter-company-asset-reassignment",
+      "/workflows/end-of-life-write-off-and-disposal",
+      "/workflows/written-off-asset-reinstatement"
     ]
   },
   {
     "num": 130,
-    "slug": "/workflows/checklist-enforcement",
+    "slug": "/workflows/condition-checklist-enforcement",
     "title": "Condition Checklist Enforcement",
     "category": "Workflows, Automation & Processes",
     "parent": "/workflows",
@@ -2740,15 +2742,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Require standardized condition checks at handover, return, and audit. Explore verified capabilities in The Magic Tracker for Quality Leads.",
     "h1": "Condition Checklist Enforcement",
     "relatedSlugs": [
-      "/workflows/company-reassignment",
-      "/workflows/write-off-disposal",
-      "/workflows/asset-reinstatement",
-      "/workflows/procurement-to-asset"
+      "/workflows/inter-company-asset-reassignment",
+      "/workflows/end-of-life-write-off-and-disposal",
+      "/workflows/written-off-asset-reinstatement",
+      "/workflows/procurement-request-to-asset"
     ]
   },
   {
     "num": 131,
-    "slug": "/workflows/warranty-claim-prep",
+    "slug": "/workflows/warranty-tracking-and-claim-prep",
     "title": "Warranty Tracking & Claim Prep",
     "category": "Workflows, Automation & Processes",
     "parent": "/workflows",
@@ -2761,15 +2763,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Retrieve warranty letters, purchase invoices, and repair logs for claims. Explore verified capabilities in The Magic Tracker for IT & Procurement.",
     "h1": "Warranty Tracking & Claim Prep",
     "relatedSlugs": [
-      "/workflows/write-off-disposal",
-      "/workflows/asset-reinstatement",
-      "/workflows/procurement-to-asset",
-      "/workflows/vendor-repair-routing"
+      "/workflows/end-of-life-write-off-and-disposal",
+      "/workflows/written-off-asset-reinstatement",
+      "/workflows/procurement-request-to-asset",
+      "/workflows/vendor-coordination-and-costing"
     ]
   },
   {
     "num": 132,
-    "slug": "/workflows/depreciation-closing",
+    "slug": "/workflows/depreciation-period-review",
     "title": "Depreciation Period Review",
     "category": "Workflows, Automation & Processes",
     "parent": "/workflows",
@@ -2782,15 +2784,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Review book values and export depreciation schedules for accounting close. Explore verified capabilities in The Magic Tracker for Finance Teams.",
     "h1": "Depreciation Period Review",
     "relatedSlugs": [
-      "/workflows/asset-reinstatement",
-      "/workflows/procurement-to-asset",
-      "/workflows/vendor-repair-routing",
-      "/workflows/cross-org-rental-listing"
+      "/workflows/written-off-asset-reinstatement",
+      "/workflows/procurement-request-to-asset",
+      "/workflows/vendor-coordination-and-costing",
+      "/workflows/cross-org-rental-listing-flow"
     ]
   },
   {
     "num": 133,
-    "slug": "/workflows/document-archival",
+    "slug": "/workflows/invoice-and-document-archival",
     "title": "Invoice & Document Archival",
     "category": "Workflows, Automation & Processes",
     "parent": "/workflows",
@@ -2803,15 +2805,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Attach purchase invoices and compliance PDFs directly to asset records. Explore verified capabilities in The Magic Tracker for Finance & Admins.",
     "h1": "Invoice & Document Archival",
     "relatedSlugs": [
-      "/workflows/procurement-to-asset",
-      "/workflows/vendor-repair-routing",
-      "/workflows/cross-org-rental-listing",
-      "/workflows/cross-org-rental-return"
+      "/workflows/procurement-request-to-asset",
+      "/workflows/vendor-coordination-and-costing",
+      "/workflows/cross-org-rental-listing-flow",
+      "/workflows/rental-approval-and-return-flow"
     ]
   },
   {
     "num": 134,
-    "slug": "/workflows/hr-sync-automation",
+    "slug": "/workflows/hr-joiner-and-leaver-sync-flow",
     "title": "HR Joiner & Leaver Sync Flow",
     "category": "Workflows, Automation & Processes",
     "parent": "/workflows",
@@ -2824,37 +2826,37 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Sync new hires and departures from HR systems into asset readiness queues. Explore verified capabilities in The Magic Tracker for HR & IT.",
     "h1": "HR Joiner & Leaver Sync Flow",
     "relatedSlugs": [
-      "/workflows/vendor-repair-routing",
-      "/workflows/cross-org-rental-listing",
-      "/workflows/cross-org-rental-return",
-      "/workflows/scheduled-report-automation"
+      "/workflows/vendor-coordination-and-costing",
+      "/workflows/cross-org-rental-listing-flow",
+      "/workflows/rental-approval-and-return-flow",
+      "/workflows/automated-report-scheduling"
     ]
   },
   {
     "num": 135,
-    "slug": "/workflows/ai-invoice-reading",
+    "slug": "/workflows/ai-assisted-invoice-reading",
     "title": "AI-Assisted Invoice Reading",
     "category": "Workflows, Automation & Processes",
     "parent": "/workflows",
     "purpose": "Use optional AI suggestions to extract asset details from invoices for review",
     "audience": "Procurement & Finance",
     "intent": "Workflow",
-    "source": "https://themagictracker.com/privacy",
+    "source": "https://themagictracker.com/privacy-policy",
     "visual": "AI Review Flow",
     "seoTitle": "AI-Assisted Invoice Reading | The Magic Tracker",
     "metaDescription": "Use optional AI suggestions to extract asset details from invoices for review. Explore verified capabilities in The Magic Tracker for Procurement & Finance.",
     "h1": "AI-Assisted Invoice Reading",
     "relatedSlugs": [
-      "/workflows/cross-org-rental-listing",
-      "/workflows/cross-org-rental-return",
-      "/workflows/scheduled-report-automation",
-      "/workflows/low-stock-escalation"
+      "/workflows/cross-org-rental-listing-flow",
+      "/workflows/rental-approval-and-return-flow",
+      "/workflows/automated-report-scheduling",
+      "/workflows/low-stock-threshold-escalation"
     ]
   },
   {
     "num": 136,
     "slug": "/integrations",
-    "title": "Integrations & Connectivity",
+    "title": "Integrations",
     "category": "Integrations & Connectivity",
     "parent": "/integrations",
     "purpose": "Overview of built-in scanning, imports, email, HR sync, and REST API",
@@ -2862,19 +2864,19 @@ export const ALL_PAGES: PageEntry[] = [
     "intent": "Commercial / Technical",
     "source": "https://themagictracker.com/",
     "visual": "Integrations Grid",
-    "seoTitle": "Integrations & Connectivity | The Magic Tracker",
+    "seoTitle": "Integrations | The Magic Tracker",
     "metaDescription": "Overview of built-in scanning, imports, email, HR sync, and REST API. Explore verified capabilities in The Magic Tracker for IT & Developers.",
-    "h1": "Integrations & Connectivity",
+    "h1": "Integrations",
     "relatedSlugs": [
-      "/integrations/hr-sync-logs",
-      "/integrations/openai-optional-features",
-      "/integrations/locale-currency",
+      "/integrations/hr-sync-logs-and-troubleshooting",
+      "/integrations/optional-ai-features-openai",
+      "/integrations/multi-currency-and-locale-settings",
       "/integrations/protected-file-access"
     ]
   },
   {
     "num": 137,
-    "slug": "/integrations/qr-browser-scanner",
+    "slug": "/integrations/zero-install-browser-qr-scanner",
     "title": "Zero-Install Browser QR Scanner",
     "category": "Integrations & Connectivity",
     "parent": "/integrations",
@@ -2887,36 +2889,36 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "How any smartphone camera opens asset pages and issue reporting. Explore verified capabilities in The Magic Tracker for All Users.",
     "h1": "Zero-Install Browser QR Scanner",
     "relatedSlugs": [
-      "/integrations/openai-optional-features",
-      "/integrations/locale-currency",
+      "/integrations/optional-ai-features-openai",
+      "/integrations/multi-currency-and-locale-settings",
       "/integrations/protected-file-access",
-      "/integrations/google-callback"
+      "/integrations/google-oauth-and-sign-in-callback"
     ]
   },
   {
     "num": 138,
-    "slug": "/integrations/android-field-app",
+    "slug": "/integrations/android-field-app-integration",
     "title": "Android Field App Integration",
     "category": "Integrations & Connectivity",
     "parent": "/integrations",
     "purpose": "Connect field staff with faster QR scanning and photo capture",
     "audience": "Field Teams",
     "intent": "Product / Technical",
-    "source": "https://themagictracker.com/get-the-app",
+    "source": "https://themagictracker.com/get-the-android-field-app",
     "visual": "Android App Card",
     "seoTitle": "Android Field App Integration | The Magic Tracker",
     "metaDescription": "Connect field staff with faster QR scanning and photo capture. Explore verified capabilities in The Magic Tracker for Field Teams.",
     "h1": "Android Field App Integration",
     "relatedSlugs": [
-      "/integrations/locale-currency",
+      "/integrations/multi-currency-and-locale-settings",
       "/integrations/protected-file-access",
-      "/integrations/google-callback",
-      "/integrations/api-error-handling"
+      "/integrations/google-oauth-and-sign-in-callback",
+      "/integrations/api-error-codes-and-handling"
     ]
   },
   {
     "num": 139,
-    "slug": "/integrations/excel-csv",
+    "slug": "/integrations/excel-and-csv-import-export",
     "title": "Excel & CSV Import/Export",
     "category": "Integrations & Connectivity",
     "parent": "/integrations",
@@ -2930,14 +2932,14 @@ export const ALL_PAGES: PageEntry[] = [
     "h1": "Excel & CSV Import/Export",
     "relatedSlugs": [
       "/integrations/protected-file-access",
-      "/integrations/google-callback",
-      "/integrations/api-error-handling",
-      "/integrations/api-key-rotation"
+      "/integrations/google-oauth-and-sign-in-callback",
+      "/integrations/api-error-codes-and-handling",
+      "/integrations/api-key-rotation-and-security"
     ]
   },
   {
     "num": 140,
-    "slug": "/integrations/gmail-smtp",
+    "slug": "/integrations/gmail-email-integration",
     "title": "Gmail Email Integration",
     "category": "Integrations & Connectivity",
     "parent": "/integrations",
@@ -2950,15 +2952,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Send notifications and scheduled reports through Gmail. Explore verified capabilities in The Magic Tracker for Workspace Admins.",
     "h1": "Gmail Email Integration",
     "relatedSlugs": [
-      "/integrations/google-callback",
-      "/integrations/api-error-handling",
-      "/integrations/api-key-rotation",
-      "/integrations/data-portability"
+      "/integrations/google-oauth-and-sign-in-callback",
+      "/integrations/api-error-codes-and-handling",
+      "/integrations/api-key-rotation-and-security",
+      "/integrations/data-portability-and-backups"
     ]
   },
   {
     "num": 141,
-    "slug": "/integrations/custom-smtp",
+    "slug": "/integrations/custom-smtp-server-setup",
     "title": "Custom SMTP Server Setup",
     "category": "Integrations & Connectivity",
     "parent": "/integrations",
@@ -2971,15 +2973,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Route all system emails and reports through your organization SMTP server. Explore verified capabilities in The Magic Tracker for IT Admins.",
     "h1": "Custom SMTP Server Setup",
     "relatedSlugs": [
-      "/integrations/api-error-handling",
-      "/integrations/api-key-rotation",
-      "/integrations/data-portability",
+      "/integrations/api-error-codes-and-handling",
+      "/integrations/api-key-rotation-and-security",
+      "/integrations/data-portability-and-backups",
       "/integrations"
     ]
   },
   {
     "num": 142,
-    "slug": "/integrations/email-routing",
+    "slug": "/integrations/organization-email-routing",
     "title": "Organization Email Routing",
     "category": "Integrations & Connectivity",
     "parent": "/integrations",
@@ -2992,15 +2994,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Configure sender identities and routing rules for transactional alerts. Explore verified capabilities in The Magic Tracker for Platform Admins.",
     "h1": "Organization Email Routing",
     "relatedSlugs": [
-      "/integrations/api-key-rotation",
-      "/integrations/data-portability",
+      "/integrations/api-key-rotation-and-security",
+      "/integrations/data-portability-and-backups",
       "/integrations",
-      "/integrations/qr-browser-scanner"
+      "/integrations/zero-install-browser-qr-scanner"
     ]
   },
   {
     "num": 143,
-    "slug": "/integrations/pdf-excel-reports",
+    "slug": "/integrations/automated-pdf-and-excel-delivery",
     "title": "Automated PDF & Excel Delivery",
     "category": "Integrations & Connectivity",
     "parent": "/integrations",
@@ -3013,15 +3015,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Generate formatted PDF and Excel attachments for scheduled email reports. Explore verified capabilities in The Magic Tracker for Finance & Ops.",
     "h1": "Automated PDF & Excel Delivery",
     "relatedSlugs": [
-      "/integrations/data-portability",
+      "/integrations/data-portability-and-backups",
       "/integrations",
-      "/integrations/qr-browser-scanner",
-      "/integrations/android-field-app"
+      "/integrations/zero-install-browser-qr-scanner",
+      "/integrations/android-field-app-integration"
     ]
   },
   {
     "num": 144,
-    "slug": "/integrations/rest-api",
+    "slug": "/integrations/rest-api-overview",
     "title": "REST API Overview",
     "category": "Integrations & Connectivity",
     "parent": "/integrations",
@@ -3035,14 +3037,14 @@ export const ALL_PAGES: PageEntry[] = [
     "h1": "REST API Overview",
     "relatedSlugs": [
       "/integrations",
-      "/integrations/qr-browser-scanner",
-      "/integrations/android-field-app",
-      "/integrations/excel-csv"
+      "/integrations/zero-install-browser-qr-scanner",
+      "/integrations/android-field-app-integration",
+      "/integrations/excel-and-csv-import-export"
     ]
   },
   {
     "num": 145,
-    "slug": "/integrations/api-keys",
+    "slug": "/integrations/api-keys-and-scoped-access",
     "title": "API Keys & Scoped Access",
     "category": "Integrations & Connectivity",
     "parent": "/integrations",
@@ -3055,16 +3057,16 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Create, manage, and revoke organization API keys with usage visibility. Explore verified capabilities in The Magic Tracker for Developers & Admins.",
     "h1": "API Keys & Scoped Access",
     "relatedSlugs": [
-      "/integrations/qr-browser-scanner",
-      "/integrations/android-field-app",
-      "/integrations/excel-csv",
-      "/integrations/gmail-smtp"
+      "/integrations/zero-install-browser-qr-scanner",
+      "/integrations/android-field-app-integration",
+      "/integrations/excel-and-csv-import-export",
+      "/integrations/gmail-email-integration"
     ]
   },
   {
     "num": 146,
     "slug": "/integrations/api-authentication",
-    "title": "API Authentication (/api/v1/auth/login)",
+    "title": "API Authentication",
     "category": "Integrations & Connectivity",
     "parent": "/integrations",
     "purpose": "Authenticate API requests and obtain access tokens securely",
@@ -3072,20 +3074,20 @@ export const ALL_PAGES: PageEntry[] = [
     "intent": "Technical",
     "source": "https://themagictracker.com/",
     "visual": "Auth Endpoint Card",
-    "seoTitle": "API Authentication (/api/v1/auth/login) | The Magic Tracker",
+    "seoTitle": "API Authentication | The Magic Tracker",
     "metaDescription": "Authenticate API requests and obtain access tokens securely. Explore verified capabilities in The Magic Tracker for Developers.",
-    "h1": "API Authentication (/api/v1/auth/login)",
+    "h1": "API Authentication",
     "relatedSlugs": [
-      "/integrations/android-field-app",
-      "/integrations/excel-csv",
-      "/integrations/gmail-smtp",
-      "/integrations/custom-smtp"
+      "/integrations/android-field-app-integration",
+      "/integrations/excel-and-csv-import-export",
+      "/integrations/gmail-email-integration",
+      "/integrations/custom-smtp-server-setup"
     ]
   },
   {
     "num": 147,
-    "slug": "/integrations/api-token-refresh",
-    "title": "Token Refresh (/api/v1/auth/refresh)",
+    "slug": "/integrations/token-refresh",
+    "title": "Token Refresh",
     "category": "Integrations & Connectivity",
     "parent": "/integrations",
     "purpose": "Refresh API session tokens without re-authenticating credentials",
@@ -3093,20 +3095,20 @@ export const ALL_PAGES: PageEntry[] = [
     "intent": "Technical",
     "source": "https://themagictracker.com/",
     "visual": "Token Refresh Card",
-    "seoTitle": "Token Refresh (/api/v1/auth/refresh) | The Magic Tracker",
+    "seoTitle": "Token Refresh | The Magic Tracker",
     "metaDescription": "Refresh API session tokens without re-authenticating credentials. Explore verified capabilities in The Magic Tracker for Developers.",
-    "h1": "Token Refresh (/api/v1/auth/refresh)",
+    "h1": "Token Refresh",
     "relatedSlugs": [
-      "/integrations/excel-csv",
-      "/integrations/gmail-smtp",
-      "/integrations/custom-smtp",
-      "/integrations/email-routing"
+      "/integrations/excel-and-csv-import-export",
+      "/integrations/gmail-email-integration",
+      "/integrations/custom-smtp-server-setup",
+      "/integrations/organization-email-routing"
     ]
   },
   {
     "num": 148,
-    "slug": "/integrations/api-assets-endpoint",
-    "title": "Assets Endpoint (/api/v1/assets)",
+    "slug": "/integrations/assets-endpoint",
+    "title": "Assets Endpoint",
     "category": "Integrations & Connectivity",
     "parent": "/integrations",
     "purpose": "Query and synchronize asset records programmatically via REST",
@@ -3114,19 +3116,19 @@ export const ALL_PAGES: PageEntry[] = [
     "intent": "Technical",
     "source": "https://themagictracker.com/",
     "visual": "Assets Endpoint Card",
-    "seoTitle": "Assets Endpoint (/api/v1/assets) | The Magic Tracker",
+    "seoTitle": "Assets Endpoint | The Magic Tracker",
     "metaDescription": "Query and synchronize asset records programmatically via REST. Explore verified capabilities in The Magic Tracker for Developers.",
-    "h1": "Assets Endpoint (/api/v1/assets)",
+    "h1": "Assets Endpoint",
     "relatedSlugs": [
-      "/integrations/gmail-smtp",
-      "/integrations/custom-smtp",
-      "/integrations/email-routing",
-      "/integrations/pdf-excel-reports"
+      "/integrations/gmail-email-integration",
+      "/integrations/custom-smtp-server-setup",
+      "/integrations/organization-email-routing",
+      "/integrations/automated-pdf-and-excel-delivery"
     ]
   },
   {
     "num": 149,
-    "slug": "/integrations/api-android-download",
+    "slug": "/integrations/android-build-endpoint",
     "title": "Android Build Endpoint",
     "category": "Integrations & Connectivity",
     "parent": "/integrations",
@@ -3139,15 +3141,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Programmatic access to latest Android app release metadata and download. Explore verified capabilities in The Magic Tracker for IT MDM Teams.",
     "h1": "Android Build Endpoint",
     "relatedSlugs": [
-      "/integrations/custom-smtp",
-      "/integrations/email-routing",
-      "/integrations/pdf-excel-reports",
-      "/integrations/rest-api"
+      "/integrations/custom-smtp-server-setup",
+      "/integrations/organization-email-routing",
+      "/integrations/automated-pdf-and-excel-delivery",
+      "/integrations/rest-api-overview"
     ]
   },
   {
     "num": 150,
-    "slug": "/integrations/platform-api",
+    "slug": "/integrations/platform-administration-api",
     "title": "Platform Administration API",
     "category": "Integrations & Connectivity",
     "parent": "/integrations",
@@ -3160,15 +3162,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Platform-level endpoints for multi-organization administration. Explore verified capabilities in The Magic Tracker for Platform Engineers.",
     "h1": "Platform Administration API",
     "relatedSlugs": [
-      "/integrations/email-routing",
-      "/integrations/pdf-excel-reports",
-      "/integrations/rest-api",
-      "/integrations/api-keys"
+      "/integrations/organization-email-routing",
+      "/integrations/automated-pdf-and-excel-delivery",
+      "/integrations/rest-api-overview",
+      "/integrations/api-keys-and-scoped-access"
     ]
   },
   {
     "num": 151,
-    "slug": "/integrations/software-watch",
+    "slug": "/integrations/software-watch-integration",
     "title": "Software Watch Integration",
     "category": "Integrations & Connectivity",
     "parent": "/integrations",
@@ -3181,15 +3183,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Connect software monitoring keys and platform endpoints. Explore verified capabilities in The Magic Tracker for IT & Platform Admins.",
     "h1": "Software Watch Integration",
     "relatedSlugs": [
-      "/integrations/pdf-excel-reports",
-      "/integrations/rest-api",
-      "/integrations/api-keys",
+      "/integrations/automated-pdf-and-excel-delivery",
+      "/integrations/rest-api-overview",
+      "/integrations/api-keys-and-scoped-access",
       "/integrations/api-authentication"
     ]
   },
   {
     "num": 152,
-    "slug": "/integrations/hr-systems",
+    "slug": "/integrations/hr-and-recruitment-integration",
     "title": "HR & Recruitment Integration",
     "category": "Integrations & Connectivity",
     "parent": "/integrations",
@@ -3202,15 +3204,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Sync new joiners, leavers, and job openings from HR systems. Explore verified capabilities in The Magic Tracker for HR & IT.",
     "h1": "HR & Recruitment Integration",
     "relatedSlugs": [
-      "/integrations/rest-api",
-      "/integrations/api-keys",
+      "/integrations/rest-api-overview",
+      "/integrations/api-keys-and-scoped-access",
       "/integrations/api-authentication",
-      "/integrations/api-token-refresh"
+      "/integrations/token-refresh"
     ]
   },
   {
     "num": 153,
-    "slug": "/integrations/hr-sync-logs",
+    "slug": "/integrations/hr-sync-logs-and-troubleshooting",
     "title": "HR Sync Logs & Troubleshooting",
     "category": "Integrations & Connectivity",
     "parent": "/integrations",
@@ -3223,36 +3225,36 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Inspect every HR synchronization run, matched records, and errors. Explore verified capabilities in The Magic Tracker for IT Admins.",
     "h1": "HR Sync Logs & Troubleshooting",
     "relatedSlugs": [
-      "/integrations/api-keys",
+      "/integrations/api-keys-and-scoped-access",
       "/integrations/api-authentication",
-      "/integrations/api-token-refresh",
-      "/integrations/api-assets-endpoint"
+      "/integrations/token-refresh",
+      "/integrations/assets-endpoint"
     ]
   },
   {
     "num": 154,
-    "slug": "/integrations/openai-optional-features",
+    "slug": "/integrations/optional-ai-features-openai",
     "title": "Optional AI Features (OpenAI)",
     "category": "Integrations & Connectivity",
     "parent": "/integrations",
     "purpose": "Understand how optional OpenAI-assisted invoice reading works with human review",
     "audience": "Security & Admins",
     "intent": "Technical / Legal",
-    "source": "https://themagictracker.com/privacy",
+    "source": "https://themagictracker.com/privacy-policy",
     "visual": "AI Disclosure Card",
     "seoTitle": "Optional AI Features (OpenAI) | The Magic Tracker",
     "metaDescription": "Understand how optional OpenAI-assisted invoice reading works with human review. Explore verified capabilities in The Magic Tracker for Security & Admins.",
     "h1": "Optional AI Features (OpenAI)",
     "relatedSlugs": [
       "/integrations/api-authentication",
-      "/integrations/api-token-refresh",
-      "/integrations/api-assets-endpoint",
-      "/integrations/api-android-download"
+      "/integrations/token-refresh",
+      "/integrations/assets-endpoint",
+      "/integrations/android-build-endpoint"
     ]
   },
   {
     "num": 155,
-    "slug": "/integrations/locale-currency",
+    "slug": "/integrations/multi-currency-and-locale-settings",
     "title": "Multi-Currency & Locale Settings",
     "category": "Integrations & Connectivity",
     "parent": "/integrations",
@@ -3265,36 +3267,36 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Format prices, currencies, and dates per organization preferences. Explore verified capabilities in The Magic Tracker for Global Teams.",
     "h1": "Multi-Currency & Locale Settings",
     "relatedSlugs": [
-      "/integrations/api-token-refresh",
-      "/integrations/api-assets-endpoint",
-      "/integrations/api-android-download",
-      "/integrations/platform-api"
+      "/integrations/token-refresh",
+      "/integrations/assets-endpoint",
+      "/integrations/android-build-endpoint",
+      "/integrations/platform-administration-api"
     ]
   },
   {
     "num": 156,
     "slug": "/integrations/protected-file-access",
-    "title": "Protected File Access (mt_files)",
+    "title": "Protected File Access",
     "category": "Integrations & Connectivity",
     "parent": "/integrations",
     "purpose": "Ensure uploaded photos and documents open only for signed-in org members",
     "audience": "Security Reviewers",
     "intent": "Technical",
-    "source": "https://themagictracker.com/cookies",
+    "source": "https://themagictracker.com/cookie-and-storage-policy",
     "visual": "File Security Card",
-    "seoTitle": "Protected File Access (mt_files) | The Magic Tracker",
+    "seoTitle": "Protected File Access | The Magic Tracker",
     "metaDescription": "Ensure uploaded photos and documents open only for signed-in org members. Explore verified capabilities in The Magic Tracker for Security Reviewers.",
-    "h1": "Protected File Access (mt_files)",
+    "h1": "Protected File Access",
     "relatedSlugs": [
-      "/integrations/api-assets-endpoint",
-      "/integrations/api-android-download",
-      "/integrations/platform-api",
-      "/integrations/software-watch"
+      "/integrations/assets-endpoint",
+      "/integrations/android-build-endpoint",
+      "/integrations/platform-administration-api",
+      "/integrations/software-watch-integration"
     ]
   },
   {
     "num": 157,
-    "slug": "/integrations/google-callback",
+    "slug": "/integrations/google-oauth-and-sign-in-callback",
     "title": "Google OAuth & Sign-In Callback",
     "category": "Integrations & Connectivity",
     "parent": "/integrations",
@@ -3307,15 +3309,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Support Google sign-in and workspace callback verification. Explore verified capabilities in The Magic Tracker for IT & Users.",
     "h1": "Google OAuth & Sign-In Callback",
     "relatedSlugs": [
-      "/integrations/api-android-download",
-      "/integrations/platform-api",
-      "/integrations/software-watch",
-      "/integrations/hr-systems"
+      "/integrations/android-build-endpoint",
+      "/integrations/platform-administration-api",
+      "/integrations/software-watch-integration",
+      "/integrations/hr-and-recruitment-integration"
     ]
   },
   {
     "num": 158,
-    "slug": "/integrations/api-error-handling",
+    "slug": "/integrations/api-error-codes-and-handling",
     "title": "API Error Codes & Handling",
     "category": "Integrations & Connectivity",
     "parent": "/integrations",
@@ -3328,15 +3330,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Handle HTTP status codes and structured JSON error payloads cleanly. Explore verified capabilities in The Magic Tracker for Developers.",
     "h1": "API Error Codes & Handling",
     "relatedSlugs": [
-      "/integrations/platform-api",
-      "/integrations/software-watch",
-      "/integrations/hr-systems",
-      "/integrations/hr-sync-logs"
+      "/integrations/platform-administration-api",
+      "/integrations/software-watch-integration",
+      "/integrations/hr-and-recruitment-integration",
+      "/integrations/hr-sync-logs-and-troubleshooting"
     ]
   },
   {
     "num": 159,
-    "slug": "/integrations/api-key-rotation",
+    "slug": "/integrations/api-key-rotation-and-security",
     "title": "API Key Rotation & Security",
     "category": "Integrations & Connectivity",
     "parent": "/integrations",
@@ -3349,15 +3351,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Best practices for rotating keys and monitoring API usage. Explore verified capabilities in The Magic Tracker for Security & Devs.",
     "h1": "API Key Rotation & Security",
     "relatedSlugs": [
-      "/integrations/software-watch",
-      "/integrations/hr-systems",
-      "/integrations/hr-sync-logs",
-      "/integrations/openai-optional-features"
+      "/integrations/software-watch-integration",
+      "/integrations/hr-and-recruitment-integration",
+      "/integrations/hr-sync-logs-and-troubleshooting",
+      "/integrations/optional-ai-features-openai"
     ]
   },
   {
     "num": 160,
-    "slug": "/integrations/data-portability",
+    "slug": "/integrations/data-portability-and-backups",
     "title": "Data Portability & Backups",
     "category": "Integrations & Connectivity",
     "parent": "/integrations",
@@ -3370,16 +3372,16 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Export full organization records in standard CSV and Excel formats. Explore verified capabilities in The Magic Tracker for IT & Compliance.",
     "h1": "Data Portability & Backups",
     "relatedSlugs": [
-      "/integrations/hr-systems",
-      "/integrations/hr-sync-logs",
-      "/integrations/openai-optional-features",
-      "/integrations/locale-currency"
+      "/integrations/hr-and-recruitment-integration",
+      "/integrations/hr-sync-logs-and-troubleshooting",
+      "/integrations/optional-ai-features-openai",
+      "/integrations/multi-currency-and-locale-settings"
     ]
   },
   {
     "num": 161,
     "slug": "/solutions",
-    "title": "Industry Solutions & Use Cases",
+    "title": "Solutions",
     "category": "Use Cases & Industry Applications",
     "parent": "/solutions",
     "purpose": "Explore how IT, Facilities, Manufacturing, Healthcare, Education, and Finance use The Magic Tracker",
@@ -3387,22 +3389,22 @@ export const ALL_PAGES: PageEntry[] = [
     "intent": "Commercial",
     "source": "https://themagictracker.com/#solutions",
     "visual": "Industry Cards Grid",
-    "seoTitle": "Industry Solutions & Use Cases | The Magic Tracker",
+    "seoTitle": "Solutions | The Magic Tracker",
     "metaDescription": "Explore how IT, Facilities, Manufacturing, Healthcare, Education, and Finance use The Magic Tracker. Explore verified capabilities in The Magic Tracker for Decision Makers.",
-    "h1": "Industry Solutions & Use Cases",
+    "h1": "Solutions",
     "relatedSlugs": [
-      "/solutions/healthcare-calibration",
-      "/solutions/healthcare-serial-tracing",
-      "/solutions/healthcare-change-history",
-      "/solutions/education-multi-campus"
+      "/solutions/medical-device-calibration-schedules",
+      "/solutions/medical-device-serial-tracing",
+      "/solutions/healthcare-asset-change-history",
+      "/solutions/multi-campus-equipment-governance"
     ]
   },
   {
     "num": 162,
-    "slug": "/solutions/it-departments",
+    "slug": "/industries-we-serve/it-departments",
     "title": "IT Departments",
     "category": "Use Cases & Industry Applications",
-    "parent": "/solutions",
+    "parent": "/industries-we-serve",
     "purpose": "Manage laptops, monitors, peripherals, warranties, and onboarding/offboarding",
     "audience": "IT Managers",
     "intent": "Commercial",
@@ -3412,18 +3414,18 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Manage laptops, monitors, peripherals, warranties, and onboarding/offboarding. Explore verified capabilities in The Magic Tracker for IT Managers.",
     "h1": "IT Departments",
     "relatedSlugs": [
-      "/solutions/healthcare-serial-tracing",
-      "/solutions/healthcare-change-history",
-      "/solutions/education-multi-campus",
-      "/solutions/education-lab-library"
+      "/solutions/medical-device-serial-tracing",
+      "/solutions/healthcare-asset-change-history",
+      "/solutions/multi-campus-equipment-governance",
+      "/solutions/classroom-lab-and-library-gear"
     ]
   },
   {
     "num": 163,
-    "slug": "/solutions/facilities",
+    "slug": "/industries-we-serve/facilities-management",
     "title": "Facilities Management",
     "category": "Use Cases & Industry Applications",
-    "parent": "/solutions",
+    "parent": "/industries-we-serve",
     "purpose": "Track furniture, HVAC, electrical, shared equipment, and vendor maintenance",
     "audience": "Facilities Directors",
     "intent": "Commercial",
@@ -3433,18 +3435,18 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Track furniture, HVAC, electrical, shared equipment, and vendor maintenance. Explore verified capabilities in The Magic Tracker for Facilities Directors.",
     "h1": "Facilities Management",
     "relatedSlugs": [
-      "/solutions/healthcare-change-history",
-      "/solutions/education-multi-campus",
-      "/solutions/education-lab-library",
-      "/solutions/education-bulk-qr"
+      "/solutions/healthcare-asset-change-history",
+      "/solutions/multi-campus-equipment-governance",
+      "/solutions/classroom-lab-and-library-gear",
+      "/solutions/bulk-qr-tagging-for-campuses"
     ]
   },
   {
     "num": 164,
-    "slug": "/solutions/manufacturing",
+    "slug": "/industries-we-serve/manufacturing-operations",
     "title": "Manufacturing Operations",
     "category": "Use Cases & Industry Applications",
-    "parent": "/solutions",
+    "parent": "/industries-we-serve",
     "purpose": "Maintain machinery, tools, production equipment, service history, and spare parts",
     "audience": "Plant Managers",
     "intent": "Commercial",
@@ -3454,18 +3456,18 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Maintain machinery, tools, production equipment, service history, and spare parts. Explore verified capabilities in The Magic Tracker for Plant Managers.",
     "h1": "Manufacturing Operations",
     "relatedSlugs": [
-      "/solutions/education-multi-campus",
-      "/solutions/education-lab-library",
-      "/solutions/education-bulk-qr",
-      "/solutions/finance-depreciation-books"
+      "/solutions/multi-campus-equipment-governance",
+      "/solutions/classroom-lab-and-library-gear",
+      "/solutions/bulk-qr-tagging-for-campuses",
+      "/solutions/asset-valuation-and-depreciation-books"
     ]
   },
   {
     "num": 165,
-    "slug": "/solutions/healthcare",
+    "slug": "/industries-we-serve/healthcare-organizations",
     "title": "Healthcare Organizations",
     "category": "Use Cases & Industry Applications",
-    "parent": "/solutions",
+    "parent": "/industries-we-serve",
     "purpose": "Track medical devices, calibration schedules, serial numbers, and change history",
     "audience": "Healthcare Ops",
     "intent": "Commercial",
@@ -3475,18 +3477,18 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Track medical devices, calibration schedules, serial numbers, and change history. Explore verified capabilities in The Magic Tracker for Healthcare Ops.",
     "h1": "Healthcare Organizations",
     "relatedSlugs": [
-      "/solutions/education-lab-library",
-      "/solutions/education-bulk-qr",
-      "/solutions/finance-depreciation-books",
-      "/solutions/finance-cost-reporting"
+      "/solutions/classroom-lab-and-library-gear",
+      "/solutions/bulk-qr-tagging-for-campuses",
+      "/solutions/asset-valuation-and-depreciation-books",
+      "/solutions/maintenance-and-repair-cost-reporting"
     ]
   },
   {
     "num": 166,
-    "slug": "/solutions/education",
+    "slug": "/industries-we-serve/education-and-campuses",
     "title": "Education & Campuses",
     "category": "Use Cases & Industry Applications",
-    "parent": "/solutions",
+    "parent": "/industries-we-serve",
     "purpose": "Manage classroom, lab, and library equipment across multi-campus locations",
     "audience": "Campus IT & Admin",
     "intent": "Commercial",
@@ -3496,18 +3498,18 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Manage classroom, lab, and library equipment across multi-campus locations. Explore verified capabilities in The Magic Tracker for Campus IT & Admin.",
     "h1": "Education & Campuses",
     "relatedSlugs": [
-      "/solutions/education-bulk-qr",
-      "/solutions/finance-depreciation-books",
-      "/solutions/finance-cost-reporting",
-      "/solutions/finance-gst-audit-exports"
+      "/solutions/bulk-qr-tagging-for-campuses",
+      "/solutions/asset-valuation-and-depreciation-books",
+      "/solutions/maintenance-and-repair-cost-reporting",
+      "/solutions/gst-input-credit-and-audit-exports"
     ]
   },
   {
     "num": 167,
-    "slug": "/solutions/finance-audit",
+    "slug": "/industries-we-serve/finance-and-audit-teams",
     "title": "Finance & Audit Teams",
     "category": "Use Cases & Industry Applications",
-    "parent": "/solutions",
+    "parent": "/industries-we-serve",
     "purpose": "Control asset valuations, depreciation, cost reporting, and audit exports",
     "audience": "Finance & Auditors",
     "intent": "Commercial",
@@ -3517,15 +3519,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Control asset valuations, depreciation, cost reporting, and audit exports. Explore verified capabilities in The Magic Tracker for Finance & Auditors.",
     "h1": "Finance & Audit Teams",
     "relatedSlugs": [
-      "/solutions/finance-depreciation-books",
-      "/solutions/finance-cost-reporting",
-      "/solutions/finance-gst-audit-exports",
-      "/solutions/multi-company-governance"
+      "/solutions/asset-valuation-and-depreciation-books",
+      "/solutions/maintenance-and-repair-cost-reporting",
+      "/solutions/gst-input-credit-and-audit-exports",
+      "/solutions/multi-company-group-governance"
     ]
   },
   {
     "num": 168,
-    "slug": "/solutions/it-hardware-lifecycle",
+    "slug": "/solutions/it-hardware-lifecycle-tracking",
     "title": "IT Hardware Lifecycle Tracking",
     "category": "Use Cases & Industry Applications",
     "parent": "/solutions",
@@ -3538,15 +3540,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Follow laptops and workstations from procurement to retirement. Explore verified capabilities in The Magic Tracker for IT Asset Managers.",
     "h1": "IT Hardware Lifecycle Tracking",
     "relatedSlugs": [
-      "/solutions/finance-cost-reporting",
-      "/solutions/finance-gst-audit-exports",
-      "/solutions/multi-company-governance",
-      "/solutions/cross-org-equipment-sharing"
+      "/solutions/maintenance-and-repair-cost-reporting",
+      "/solutions/gst-input-credit-and-audit-exports",
+      "/solutions/multi-company-group-governance",
+      "/solutions/cross-org-equipment-renting"
     ]
   },
   {
     "num": 169,
-    "slug": "/solutions/it-onboarding-offboarding",
+    "slug": "/solutions/it-onboarding-and-offboarding-gear",
     "title": "IT Onboarding & Offboarding Gear",
     "category": "Use Cases & Industry Applications",
     "parent": "/solutions",
@@ -3559,15 +3561,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Coordinate laptop provisioning for new hires and exit clearances for leavers. Explore verified capabilities in The Magic Tracker for IT & HR.",
     "h1": "IT Onboarding & Offboarding Gear",
     "relatedSlugs": [
-      "/solutions/finance-gst-audit-exports",
-      "/solutions/multi-company-governance",
-      "/solutions/cross-org-equipment-sharing",
-      "/solutions/departmental-consumables"
+      "/solutions/gst-input-credit-and-audit-exports",
+      "/solutions/multi-company-group-governance",
+      "/solutions/cross-org-equipment-renting",
+      "/solutions/departmental-consumables-control"
     ]
   },
   {
     "num": 170,
-    "slug": "/solutions/it-warranty-repairs",
+    "slug": "/solutions/it-warranty-and-repair-management",
     "title": "IT Warranty & Repair Management",
     "category": "Use Cases & Industry Applications",
     "parent": "/solutions",
@@ -3580,15 +3582,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Store warranty letters, log repair tickets, and approve vendor estimates. Explore verified capabilities in The Magic Tracker for IT Support Leads.",
     "h1": "IT Warranty & Repair Management",
     "relatedSlugs": [
-      "/solutions/multi-company-governance",
-      "/solutions/cross-org-equipment-sharing",
-      "/solutions/departmental-consumables",
-      "/solutions/field-team-audits"
+      "/solutions/multi-company-group-governance",
+      "/solutions/cross-org-equipment-renting",
+      "/solutions/departmental-consumables-control",
+      "/solutions/distributed-field-team-audits"
     ]
   },
   {
     "num": 171,
-    "slug": "/solutions/it-peripherals-tracking",
+    "slug": "/solutions/monitors-and-peripherals-tracking",
     "title": "Monitors & Peripherals Tracking",
     "category": "Use Cases & Industry Applications",
     "parent": "/solutions",
@@ -3601,15 +3603,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Keep accurate counts and assignments for monitors, docks, and accessories. Explore verified capabilities in The Magic Tracker for IT Coordinators.",
     "h1": "Monitors & Peripherals Tracking",
     "relatedSlugs": [
-      "/solutions/cross-org-equipment-sharing",
-      "/solutions/departmental-consumables",
-      "/solutions/field-team-audits",
+      "/solutions/cross-org-equipment-renting",
+      "/solutions/departmental-consumables-control",
+      "/solutions/distributed-field-team-audits",
       "/solutions"
     ]
   },
   {
     "num": 172,
-    "slug": "/solutions/facilities-hvac-maintenance",
+    "slug": "/solutions/hvac-and-electrical-preventive-service",
     "title": "HVAC & Electrical Preventive Service",
     "category": "Use Cases & Industry Applications",
     "parent": "/solutions",
@@ -3622,15 +3624,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Schedule recurring filter changes, UPS tests, and building inspections. Explore verified capabilities in The Magic Tracker for Facilities Engineers.",
     "h1": "HVAC & Electrical Preventive Service",
     "relatedSlugs": [
-      "/solutions/departmental-consumables",
-      "/solutions/field-team-audits",
+      "/solutions/departmental-consumables-control",
+      "/solutions/distributed-field-team-audits",
       "/solutions",
-      "/solutions/it-departments"
+      "/industries-we-serve/it-departments"
     ]
   },
   {
     "num": 173,
-    "slug": "/solutions/facilities-multi-location",
+    "slug": "/solutions/multi-location-workspace-equipment",
     "title": "Multi-Location Workspace Equipment",
     "category": "Use Cases & Industry Applications",
     "parent": "/solutions",
@@ -3643,10 +3645,10 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Track furniture and shared equipment across sites, floors, and rooms. Explore verified capabilities in The Magic Tracker for Workplace Managers.",
     "h1": "Multi-Location Workspace Equipment",
     "relatedSlugs": [
-      "/solutions/field-team-audits",
+      "/solutions/distributed-field-team-audits",
       "/solutions",
-      "/solutions/it-departments",
-      "/solutions/facilities"
+      "/industries-we-serve/it-departments",
+      "/industries-we-serve/facilities-management"
     ]
   },
   {
@@ -3665,14 +3667,14 @@ export const ALL_PAGES: PageEntry[] = [
     "h1": "Facilities Vendor Coordination",
     "relatedSlugs": [
       "/solutions",
-      "/solutions/it-departments",
-      "/solutions/facilities",
-      "/solutions/manufacturing"
+      "/industries-we-serve/it-departments",
+      "/industries-we-serve/facilities-management",
+      "/industries-we-serve/manufacturing-operations"
     ]
   },
   {
     "num": 175,
-    "slug": "/solutions/manufacturing-machinery-service",
+    "slug": "/solutions/machinery-and-production-service-logs",
     "title": "Machinery & Production Service Logs",
     "category": "Use Cases & Industry Applications",
     "parent": "/solutions",
@@ -3685,15 +3687,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Maintain complete service histories for critical shop-floor equipment. Explore verified capabilities in The Magic Tracker for Maintenance Managers.",
     "h1": "Machinery & Production Service Logs",
     "relatedSlugs": [
-      "/solutions/it-departments",
-      "/solutions/facilities",
-      "/solutions/manufacturing",
-      "/solutions/healthcare"
+      "/industries-we-serve/it-departments",
+      "/industries-we-serve/facilities-management",
+      "/industries-we-serve/manufacturing-operations",
+      "/industries-we-serve/healthcare-organizations"
     ]
   },
   {
     "num": 176,
-    "slug": "/solutions/manufacturing-spare-parts",
+    "slug": "/solutions/spare-parts-and-consumables-stock",
     "title": "Spare-Parts & Consumables Stock",
     "category": "Use Cases & Industry Applications",
     "parent": "/solutions",
@@ -3706,36 +3708,36 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Prevent downtime with low-stock thresholds on critical spare parts. Explore verified capabilities in The Magic Tracker for Plant Inventory.",
     "h1": "Spare-Parts & Consumables Stock",
     "relatedSlugs": [
-      "/solutions/facilities",
-      "/solutions/manufacturing",
-      "/solutions/healthcare",
-      "/solutions/education"
+      "/industries-we-serve/facilities-management",
+      "/industries-we-serve/manufacturing-operations",
+      "/industries-we-serve/healthcare-organizations",
+      "/industries-we-serve/education-and-campuses"
     ]
   },
   {
     "num": 177,
-    "slug": "/solutions/manufacturing-audit-logs",
+    "slug": "/solutions/audit-ready-production-logs",
     "title": "Audit-Ready Production Logs",
     "category": "Use Cases & Industry Applications",
     "parent": "/solutions",
-    "purpose": "Preserve immutable maintenance and inspection records for safety audits",
+    "purpose": "Preserve unchangeable maintenance and inspection records for safety audits",
     "audience": "Quality & Compliance",
     "intent": "Use Case",
     "source": "https://themagictracker.com/#solutions",
     "visual": "Audit Log Card",
     "seoTitle": "Audit-Ready Production Logs | The Magic Tracker",
-    "metaDescription": "Preserve immutable maintenance and inspection records for safety audits. Explore verified capabilities in The Magic Tracker for Quality & Compliance.",
+    "metaDescription": "Preserve unchangeable maintenance and inspection records for safety audits. Explore verified capabilities in The Magic Tracker for Quality & Compliance.",
     "h1": "Audit-Ready Production Logs",
     "relatedSlugs": [
-      "/solutions/manufacturing",
-      "/solutions/healthcare",
-      "/solutions/education",
-      "/solutions/finance-audit"
+      "/industries-we-serve/manufacturing-operations",
+      "/industries-we-serve/healthcare-organizations",
+      "/industries-we-serve/education-and-campuses",
+      "/industries-we-serve/finance-and-audit-teams"
     ]
   },
   {
     "num": 178,
-    "slug": "/solutions/healthcare-calibration",
+    "slug": "/solutions/medical-device-calibration-schedules",
     "title": "Medical Device Calibration Schedules",
     "category": "Use Cases & Industry Applications",
     "parent": "/solutions",
@@ -3748,15 +3750,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Never miss recurring calibration dates for clinical and lab instruments. Explore verified capabilities in The Magic Tracker for Biomedical & Ops.",
     "h1": "Medical Device Calibration Schedules",
     "relatedSlugs": [
-      "/solutions/healthcare",
-      "/solutions/education",
-      "/solutions/finance-audit",
-      "/solutions/it-hardware-lifecycle"
+      "/industries-we-serve/healthcare-organizations",
+      "/industries-we-serve/education-and-campuses",
+      "/industries-we-serve/finance-and-audit-teams",
+      "/solutions/it-hardware-lifecycle-tracking"
     ]
   },
   {
     "num": 179,
-    "slug": "/solutions/healthcare-serial-tracing",
+    "slug": "/solutions/medical-device-serial-tracing",
     "title": "Medical Device Serial Tracing",
     "category": "Use Cases & Industry Applications",
     "parent": "/solutions",
@@ -3769,15 +3771,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Locate specific serial numbers across rooms and departments instantly. Explore verified capabilities in The Magic Tracker for Clinical Operations.",
     "h1": "Medical Device Serial Tracing",
     "relatedSlugs": [
-      "/solutions/education",
-      "/solutions/finance-audit",
-      "/solutions/it-hardware-lifecycle",
-      "/solutions/it-onboarding-offboarding"
+      "/industries-we-serve/education-and-campuses",
+      "/industries-we-serve/finance-and-audit-teams",
+      "/solutions/it-hardware-lifecycle-tracking",
+      "/solutions/it-onboarding-and-offboarding-gear"
     ]
   },
   {
     "num": 180,
-    "slug": "/solutions/healthcare-change-history",
+    "slug": "/solutions/healthcare-asset-change-history",
     "title": "Healthcare Asset Change History",
     "category": "Use Cases & Industry Applications",
     "parent": "/solutions",
@@ -3790,15 +3792,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Maintain a complete, user-attributed trail of every device update. Explore verified capabilities in The Magic Tracker for Healthcare Compliance.",
     "h1": "Healthcare Asset Change History",
     "relatedSlugs": [
-      "/solutions/finance-audit",
-      "/solutions/it-hardware-lifecycle",
-      "/solutions/it-onboarding-offboarding",
-      "/solutions/it-warranty-repairs"
+      "/industries-we-serve/finance-and-audit-teams",
+      "/solutions/it-hardware-lifecycle-tracking",
+      "/solutions/it-onboarding-and-offboarding-gear",
+      "/solutions/it-warranty-and-repair-management"
     ]
   },
   {
     "num": 181,
-    "slug": "/solutions/education-multi-campus",
+    "slug": "/solutions/multi-campus-equipment-governance",
     "title": "Multi-Campus Equipment Governance",
     "category": "Use Cases & Industry Applications",
     "parent": "/solutions",
@@ -3811,15 +3813,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Unify asset registers across schools, buildings, and regional campuses. Explore verified capabilities in The Magic Tracker for District IT.",
     "h1": "Multi-Campus Equipment Governance",
     "relatedSlugs": [
-      "/solutions/it-hardware-lifecycle",
-      "/solutions/it-onboarding-offboarding",
-      "/solutions/it-warranty-repairs",
-      "/solutions/it-peripherals-tracking"
+      "/solutions/it-hardware-lifecycle-tracking",
+      "/solutions/it-onboarding-and-offboarding-gear",
+      "/solutions/it-warranty-and-repair-management",
+      "/solutions/monitors-and-peripherals-tracking"
     ]
   },
   {
     "num": 182,
-    "slug": "/solutions/education-lab-library",
+    "slug": "/solutions/classroom-lab-and-library-gear",
     "title": "Classroom, Lab & Library Gear",
     "category": "Use Cases & Industry Applications",
     "parent": "/solutions",
@@ -3832,16 +3834,16 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Track shared AV, lab instruments, and library equipment allocations. Explore verified capabilities in The Magic Tracker for Campus Operations.",
     "h1": "Classroom, Lab & Library Gear",
     "relatedSlugs": [
-      "/solutions/it-onboarding-offboarding",
-      "/solutions/it-warranty-repairs",
-      "/solutions/it-peripherals-tracking",
-      "/solutions/facilities-hvac-maintenance"
+      "/solutions/it-onboarding-and-offboarding-gear",
+      "/solutions/it-warranty-and-repair-management",
+      "/solutions/monitors-and-peripherals-tracking",
+      "/solutions/hvac-and-electrical-preventive-service"
     ]
   },
   {
     "num": 183,
-    "slug": "/solutions/education-bulk-qr",
-    "title": "Bulk QR Tagging for Campuses",
+    "slug": "/solutions/bulk-qr-tagging-for-campuses",
+    "title": "Bulk QR Tagging For Campuses",
     "category": "Use Cases & Industry Applications",
     "parent": "/solutions",
     "purpose": "Tag hundreds of classroom assets quickly using batch QR label printing",
@@ -3849,19 +3851,19 @@ export const ALL_PAGES: PageEntry[] = [
     "intent": "Use Case",
     "source": "https://themagictracker.com/#solutions",
     "visual": "Bulk QR Card",
-    "seoTitle": "Bulk QR Tagging for Campuses | The Magic Tracker",
+    "seoTitle": "Bulk QR Tagging For Campuses | The Magic Tracker",
     "metaDescription": "Tag hundreds of classroom assets quickly using batch QR label printing. Explore verified capabilities in The Magic Tracker for School IT Teams.",
-    "h1": "Bulk QR Tagging for Campuses",
+    "h1": "Bulk QR Tagging For Campuses",
     "relatedSlugs": [
-      "/solutions/it-warranty-repairs",
-      "/solutions/it-peripherals-tracking",
-      "/solutions/facilities-hvac-maintenance",
-      "/solutions/facilities-multi-location"
+      "/solutions/it-warranty-and-repair-management",
+      "/solutions/monitors-and-peripherals-tracking",
+      "/solutions/hvac-and-electrical-preventive-service",
+      "/solutions/multi-location-workspace-equipment"
     ]
   },
   {
     "num": 184,
-    "slug": "/solutions/finance-depreciation-books",
+    "slug": "/solutions/asset-valuation-and-depreciation-books",
     "title": "Asset Valuation & Depreciation Books",
     "category": "Use Cases & Industry Applications",
     "parent": "/solutions",
@@ -3874,15 +3876,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Monitor portfolio value after depreciation without fragile formulas. Explore verified capabilities in The Magic Tracker for Controllers.",
     "h1": "Asset Valuation & Depreciation Books",
     "relatedSlugs": [
-      "/solutions/it-peripherals-tracking",
-      "/solutions/facilities-hvac-maintenance",
-      "/solutions/facilities-multi-location",
+      "/solutions/monitors-and-peripherals-tracking",
+      "/solutions/hvac-and-electrical-preventive-service",
+      "/solutions/multi-location-workspace-equipment",
       "/solutions/facilities-vendor-coordination"
     ]
   },
   {
     "num": 185,
-    "slug": "/solutions/finance-cost-reporting",
+    "slug": "/solutions/maintenance-and-repair-cost-reporting",
     "title": "Maintenance & Repair Cost Reporting",
     "category": "Use Cases & Industry Applications",
     "parent": "/solutions",
@@ -3895,15 +3897,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Analyze total cost of ownership across departments and categories. Explore verified capabilities in The Magic Tracker for FP&A Teams.",
     "h1": "Maintenance & Repair Cost Reporting",
     "relatedSlugs": [
-      "/solutions/facilities-hvac-maintenance",
-      "/solutions/facilities-multi-location",
+      "/solutions/hvac-and-electrical-preventive-service",
+      "/solutions/multi-location-workspace-equipment",
       "/solutions/facilities-vendor-coordination",
-      "/solutions/manufacturing-machinery-service"
+      "/solutions/machinery-and-production-service-logs"
     ]
   },
   {
     "num": 186,
-    "slug": "/solutions/finance-gst-audit-exports",
+    "slug": "/solutions/gst-input-credit-and-audit-exports",
     "title": "GST Input Credit & Audit Exports",
     "category": "Use Cases & Industry Applications",
     "parent": "/solutions",
@@ -3916,15 +3918,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Export clean CSV and Excel schedules for tax and external financial audits. Explore verified capabilities in The Magic Tracker for Tax & Audit Teams.",
     "h1": "GST Input Credit & Audit Exports",
     "relatedSlugs": [
-      "/solutions/facilities-multi-location",
+      "/solutions/multi-location-workspace-equipment",
       "/solutions/facilities-vendor-coordination",
-      "/solutions/manufacturing-machinery-service",
-      "/solutions/manufacturing-spare-parts"
+      "/solutions/machinery-and-production-service-logs",
+      "/solutions/spare-parts-and-consumables-stock"
     ]
   },
   {
     "num": 187,
-    "slug": "/solutions/multi-company-governance",
+    "slug": "/solutions/multi-company-group-governance",
     "title": "Multi-Company Group Governance",
     "category": "Use Cases & Industry Applications",
     "parent": "/solutions",
@@ -3938,14 +3940,14 @@ export const ALL_PAGES: PageEntry[] = [
     "h1": "Multi-Company Group Governance",
     "relatedSlugs": [
       "/solutions/facilities-vendor-coordination",
-      "/solutions/manufacturing-machinery-service",
-      "/solutions/manufacturing-spare-parts",
-      "/solutions/manufacturing-audit-logs"
+      "/solutions/machinery-and-production-service-logs",
+      "/solutions/spare-parts-and-consumables-stock",
+      "/solutions/audit-ready-production-logs"
     ]
   },
   {
     "num": 188,
-    "slug": "/solutions/cross-org-equipment-sharing",
+    "slug": "/solutions/cross-org-equipment-renting",
     "title": "Cross-Org Equipment Renting",
     "category": "Use Cases & Industry Applications",
     "parent": "/solutions",
@@ -3958,15 +3960,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Track equipment rented or shared between partner organizations. Explore verified capabilities in The Magic Tracker for Partner Operations.",
     "h1": "Cross-Org Equipment Renting",
     "relatedSlugs": [
-      "/solutions/manufacturing-machinery-service",
-      "/solutions/manufacturing-spare-parts",
-      "/solutions/manufacturing-audit-logs",
-      "/solutions/healthcare-calibration"
+      "/solutions/machinery-and-production-service-logs",
+      "/solutions/spare-parts-and-consumables-stock",
+      "/solutions/audit-ready-production-logs",
+      "/solutions/medical-device-calibration-schedules"
     ]
   },
   {
     "num": 189,
-    "slug": "/solutions/departmental-consumables",
+    "slug": "/solutions/departmental-consumables-control",
     "title": "Departmental Consumables Control",
     "category": "Use Cases & Industry Applications",
     "parent": "/solutions",
@@ -3979,37 +3981,37 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Track office and operational supplies issued to each department. Explore verified capabilities in The Magic Tracker for Office Managers.",
     "h1": "Departmental Consumables Control",
     "relatedSlugs": [
-      "/solutions/manufacturing-spare-parts",
-      "/solutions/manufacturing-audit-logs",
-      "/solutions/healthcare-calibration",
-      "/solutions/healthcare-serial-tracing"
+      "/solutions/spare-parts-and-consumables-stock",
+      "/solutions/audit-ready-production-logs",
+      "/solutions/medical-device-calibration-schedules",
+      "/solutions/medical-device-serial-tracing"
     ]
   },
   {
     "num": 190,
-    "slug": "/solutions/field-team-audits",
+    "slug": "/solutions/distributed-field-team-audits",
     "title": "Distributed Field Team Audits",
     "category": "Use Cases & Industry Applications",
     "parent": "/solutions",
     "purpose": "Run physical verification cycles across remote sites with the Android app",
     "audience": "Field Auditors",
     "intent": "Use Case",
-    "source": "https://themagictracker.com/get-the-app",
+    "source": "https://themagictracker.com/get-the-android-field-app",
     "visual": "Field Audit Card",
     "seoTitle": "Distributed Field Team Audits | The Magic Tracker",
     "metaDescription": "Run physical verification cycles across remote sites with the Android app. Explore verified capabilities in The Magic Tracker for Field Auditors.",
     "h1": "Distributed Field Team Audits",
     "relatedSlugs": [
-      "/solutions/manufacturing-audit-logs",
-      "/solutions/healthcare-calibration",
-      "/solutions/healthcare-serial-tracing",
-      "/solutions/healthcare-change-history"
+      "/solutions/audit-ready-production-logs",
+      "/solutions/medical-device-calibration-schedules",
+      "/solutions/medical-device-serial-tracing",
+      "/solutions/healthcare-asset-change-history"
     ]
   },
   {
     "num": 191,
     "slug": "/guides",
-    "title": "Guides, Tutorials & Documentation",
+    "title": "Guides",
     "category": "Guides, Tutorials & Documentation",
     "parent": "/guides",
     "purpose": "Step-by-step product guides for setting up and running The Magic Tracker",
@@ -4017,20 +4019,20 @@ export const ALL_PAGES: PageEntry[] = [
     "intent": "Informational / Docs",
     "source": "https://themagictracker.com/",
     "visual": "Guides Directory",
-    "seoTitle": "Guides, Tutorials & Documentation | The Magic Tracker",
+    "seoTitle": "Guides | The Magic Tracker",
     "metaDescription": "Step-by-step product guides for setting up and running The Magic Tracker. Explore verified capabilities in The Magic Tracker for All Users.",
-    "h1": "Guides, Tutorials & Documentation",
+    "h1": "Guides",
     "relatedSlugs": [
-      "/guides/exit-clearances",
-      "/guides/email-smtp-setup",
-      "/guides/scheduled-reports",
-      "/guides/api-keys-usage"
+      "/guides/managing-employee-exit-clearances",
+      "/guides/configuring-email-and-smtp",
+      "/guides/scheduling-pdf-and-excel-reports",
+      "/guides/generating-and-using-api-keys"
     ]
   },
   {
     "num": 192,
-    "slug": "/guides/quickstart-same-day",
-    "title": "Quickstart: Set Up in an Afternoon",
+    "slug": "/guides/quickstart-set-up-in-an-afternoon",
+    "title": "Quickstart: Set Up In An Afternoon",
     "category": "Guides, Tutorials & Documentation",
     "parent": "/guides",
     "purpose": "Go from signup to live asset tracking and QR labels in one day",
@@ -4038,40 +4040,40 @@ export const ALL_PAGES: PageEntry[] = [
     "intent": "Tutorial",
     "source": "https://themagictracker.com/",
     "visual": "Quickstart Steps",
-    "seoTitle": "Quickstart: Set Up in an Afternoon | The Magic Tracker",
+    "seoTitle": "Quickstart: Set Up In An Afternoon | The Magic Tracker",
     "metaDescription": "Go from signup to live asset tracking and QR labels in one day. Explore verified capabilities in The Magic Tracker for New Admins.",
-    "h1": "Quickstart: Set Up in an Afternoon",
+    "h1": "Quickstart: Set Up In An Afternoon",
     "relatedSlugs": [
-      "/guides/email-smtp-setup",
-      "/guides/scheduled-reports",
-      "/guides/api-keys-usage",
-      "/guides/hr-integration"
+      "/guides/configuring-email-and-smtp",
+      "/guides/scheduling-pdf-and-excel-reports",
+      "/guides/generating-and-using-api-keys",
+      "/guides/connecting-your-hr-system"
     ]
   },
   {
     "num": 193,
-    "slug": "/guides/create-organization",
+    "slug": "/guides/creating-your-organization",
     "title": "Creating Your Organization",
     "category": "Guides, Tutorials & Documentation",
     "parent": "/guides",
     "purpose": "Sign up, choose a plan, and configure your organization profile",
     "audience": "New Admins",
     "intent": "Tutorial",
-    "source": "https://themagictracker.com/signup/create",
+    "source": "https://themagictracker.com/signup/create-your-organization",
     "visual": "Org Setup Card",
     "seoTitle": "Creating Your Organization | The Magic Tracker",
     "metaDescription": "Sign up, choose a plan, and configure your organization profile. Explore verified capabilities in The Magic Tracker for New Admins.",
     "h1": "Creating Your Organization",
     "relatedSlugs": [
-      "/guides/scheduled-reports",
-      "/guides/api-keys-usage",
-      "/guides/hr-integration",
-      "/guides/checklists"
+      "/guides/scheduling-pdf-and-excel-reports",
+      "/guides/generating-and-using-api-keys",
+      "/guides/connecting-your-hr-system",
+      "/guides/using-condition-checklists"
     ]
   },
   {
     "num": 194,
-    "slug": "/guides/locations-departments",
+    "slug": "/guides/adding-locations-and-departments",
     "title": "Adding Locations & Departments",
     "category": "Guides, Tutorials & Documentation",
     "parent": "/guides",
@@ -4084,16 +4086,16 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Structure sites, floors, rooms, and internal departments. Explore verified capabilities in The Magic Tracker for Workspace Admins.",
     "h1": "Adding Locations & Departments",
     "relatedSlugs": [
-      "/guides/api-keys-usage",
-      "/guides/hr-integration",
-      "/guides/checklists",
-      "/guides/documents-photos"
+      "/guides/generating-and-using-api-keys",
+      "/guides/connecting-your-hr-system",
+      "/guides/using-condition-checklists",
+      "/guides/managing-documents-and-photos"
     ]
   },
   {
     "num": 195,
-    "slug": "/guides/group-companies",
-    "title": "Setting Up Companies in a Group",
+    "slug": "/guides/setting-up-companies-in-a-group",
+    "title": "Setting Up Companies In A Group",
     "category": "Guides, Tutorials & Documentation",
     "parent": "/guides",
     "purpose": "Configure multiple companies for ownership, staff, and approval rules",
@@ -4101,19 +4103,19 @@ export const ALL_PAGES: PageEntry[] = [
     "intent": "Tutorial",
     "source": "https://themagictracker.com/",
     "visual": "Companies Guide",
-    "seoTitle": "Setting Up Companies in a Group | The Magic Tracker",
+    "seoTitle": "Setting Up Companies In A Group | The Magic Tracker",
     "metaDescription": "Configure multiple companies for ownership, staff, and approval rules. Explore verified capabilities in The Magic Tracker for Group Admins.",
-    "h1": "Setting Up Companies in a Group",
+    "h1": "Setting Up Companies In A Group",
     "relatedSlugs": [
-      "/guides/hr-integration",
-      "/guides/checklists",
-      "/guides/documents-photos",
-      "/guides/mandatory-fields"
+      "/guides/connecting-your-hr-system",
+      "/guides/using-condition-checklists",
+      "/guides/managing-documents-and-photos",
+      "/guides/configuring-mandatory-fields"
     ]
   },
   {
     "num": 196,
-    "slug": "/guides/import-spreadsheet",
+    "slug": "/guides/importing-your-first-spreadsheet",
     "title": "Importing Your First Spreadsheet",
     "category": "Guides, Tutorials & Documentation",
     "parent": "/guides",
@@ -4126,15 +4128,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Prepare CSV or Excel files and map columns cleanly into your register. Explore verified capabilities in The Magic Tracker for Data Admins.",
     "h1": "Importing Your First Spreadsheet",
     "relatedSlugs": [
-      "/guides/checklists",
-      "/guides/documents-photos",
-      "/guides/mandatory-fields",
-      "/guides/appearance-branding"
+      "/guides/using-condition-checklists",
+      "/guides/managing-documents-and-photos",
+      "/guides/configuring-mandatory-fields",
+      "/guides/customizing-appearance-and-branding"
     ]
   },
   {
     "num": 197,
-    "slug": "/guides/print-qr-labels",
+    "slug": "/guides/printing-and-applying-qr-labels",
     "title": "Printing & Applying QR Labels",
     "category": "Guides, Tutorials & Documentation",
     "parent": "/guides",
@@ -4147,16 +4149,16 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Generate single or batch QR labels and attach them to physical assets. Explore verified capabilities in The Magic Tracker for Operations Teams.",
     "h1": "Printing & Applying QR Labels",
     "relatedSlugs": [
-      "/guides/documents-photos",
-      "/guides/mandatory-fields",
-      "/guides/appearance-branding",
-      "/guides/login-security"
+      "/guides/managing-documents-and-photos",
+      "/guides/configuring-mandatory-fields",
+      "/guides/customizing-appearance-and-branding",
+      "/guides/managing-login-and-device-security"
     ]
   },
   {
     "num": 198,
-    "slug": "/guides/browser-qr-scanning",
-    "title": "Scanning QR Codes with Any Phone",
+    "slug": "/guides/scanning-qr-codes-with-any-phone",
+    "title": "Scanning QR Codes With Any Phone",
     "category": "Guides, Tutorials & Documentation",
     "parent": "/guides",
     "purpose": "Use any smartphone camera to view asset details or report issues",
@@ -4164,40 +4166,40 @@ export const ALL_PAGES: PageEntry[] = [
     "intent": "Tutorial",
     "source": "https://themagictracker.com/",
     "visual": "Phone Scan Guide",
-    "seoTitle": "Scanning QR Codes with Any Phone | The Magic Tracker",
+    "seoTitle": "Scanning QR Codes With Any Phone | The Magic Tracker",
     "metaDescription": "Use any smartphone camera to view asset details or report issues. Explore verified capabilities in The Magic Tracker for All Staff.",
-    "h1": "Scanning QR Codes with Any Phone",
+    "h1": "Scanning QR Codes With Any Phone",
     "relatedSlugs": [
-      "/guides/mandatory-fields",
-      "/guides/appearance-branding",
-      "/guides/login-security",
-      "/guides/exporting-data"
+      "/guides/configuring-mandatory-fields",
+      "/guides/customizing-appearance-and-branding",
+      "/guides/managing-login-and-device-security",
+      "/guides/exporting-organization-data"
     ]
   },
   {
     "num": 199,
-    "slug": "/guides/android-app-setup",
-    "title": "Installing & Using the Android App",
+    "slug": "/guides/installing-and-using-the-android-app",
+    "title": "Installing & Using The Android App",
     "category": "Guides, Tutorials & Documentation",
     "parent": "/guides",
     "purpose": "Download the APK, enable browser install permission, and sign in",
     "audience": "Field Staff",
     "intent": "Tutorial",
-    "source": "https://themagictracker.com/get-the-app",
+    "source": "https://themagictracker.com/get-the-android-field-app",
     "visual": "Android Install Guide",
-    "seoTitle": "Installing & Using the Android App | The Magic Tracker",
+    "seoTitle": "Installing & Using The Android App | The Magic Tracker",
     "metaDescription": "Download the APK, enable browser install permission, and sign in. Explore verified capabilities in The Magic Tracker for Field Staff.",
-    "h1": "Installing & Using the Android App",
+    "h1": "Installing & Using The Android App",
     "relatedSlugs": [
-      "/guides/appearance-branding",
-      "/guides/login-security",
-      "/guides/exporting-data",
-      "/guides/troubleshooting-setup"
+      "/guides/customizing-appearance-and-branding",
+      "/guides/managing-login-and-device-security",
+      "/guides/exporting-organization-data",
+      "/guides/troubleshooting-common-setup-issues"
     ]
   },
   {
     "num": 200,
-    "slug": "/guides/roles-permissions",
+    "slug": "/guides/configuring-user-roles-and-permissions",
     "title": "Configuring User Roles & Permissions",
     "category": "Guides, Tutorials & Documentation",
     "parent": "/guides",
@@ -4210,15 +4212,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Assign built-in roles or create custom roles with page-level access. Explore verified capabilities in The Magic Tracker for Admins.",
     "h1": "Configuring User Roles & Permissions",
     "relatedSlugs": [
-      "/guides/login-security",
-      "/guides/exporting-data",
-      "/guides/troubleshooting-setup",
+      "/guides/managing-login-and-device-security",
+      "/guides/exporting-organization-data",
+      "/guides/troubleshooting-common-setup-issues",
       "/guides"
     ]
   },
   {
     "num": 201,
-    "slug": "/guides/approval-workflows",
+    "slug": "/guides/creating-approval-workflows",
     "title": "Creating Approval Workflows",
     "category": "Guides, Tutorials & Documentation",
     "parent": "/guides",
@@ -4231,15 +4233,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Set up multi-step approvals by company and cost threshold. Explore verified capabilities in The Magic Tracker for Operations Admins.",
     "h1": "Creating Approval Workflows",
     "relatedSlugs": [
-      "/guides/exporting-data",
-      "/guides/troubleshooting-setup",
+      "/guides/exporting-organization-data",
+      "/guides/troubleshooting-common-setup-issues",
       "/guides",
-      "/guides/quickstart-same-day"
+      "/guides/quickstart-set-up-in-an-afternoon"
     ]
   },
   {
     "num": 202,
-    "slug": "/guides/preventive-maintenance",
+    "slug": "/guides/setting-up-preventive-maintenance",
     "title": "Setting Up Preventive Maintenance",
     "category": "Guides, Tutorials & Documentation",
     "parent": "/guides",
@@ -4252,15 +4254,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Create recurring service schedules and assign technicians. Explore verified capabilities in The Magic Tracker for Maintenance Leads.",
     "h1": "Setting Up Preventive Maintenance",
     "relatedSlugs": [
-      "/guides/troubleshooting-setup",
+      "/guides/troubleshooting-common-setup-issues",
       "/guides",
-      "/guides/quickstart-same-day",
-      "/guides/create-organization"
+      "/guides/quickstart-set-up-in-an-afternoon",
+      "/guides/creating-your-organization"
     ]
   },
   {
     "num": 203,
-    "slug": "/guides/repairs-vendors",
+    "slug": "/guides/managing-repair-requests-and-vendors",
     "title": "Managing Repair Requests & Vendors",
     "category": "Guides, Tutorials & Documentation",
     "parent": "/guides",
@@ -4274,14 +4276,14 @@ export const ALL_PAGES: PageEntry[] = [
     "h1": "Managing Repair Requests & Vendors",
     "relatedSlugs": [
       "/guides",
-      "/guides/quickstart-same-day",
-      "/guides/create-organization",
-      "/guides/locations-departments"
+      "/guides/quickstart-set-up-in-an-afternoon",
+      "/guides/creating-your-organization",
+      "/guides/adding-locations-and-departments"
     ]
   },
   {
     "num": 204,
-    "slug": "/guides/consumables-thresholds",
+    "slug": "/guides/tracking-consumables-and-thresholds",
     "title": "Tracking Consumables & Thresholds",
     "category": "Guides, Tutorials & Documentation",
     "parent": "/guides",
@@ -4294,15 +4296,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Add consumable items, set reorder thresholds, and log department usage. Explore verified capabilities in The Magic Tracker for Inventory Leads.",
     "h1": "Tracking Consumables & Thresholds",
     "relatedSlugs": [
-      "/guides/quickstart-same-day",
-      "/guides/create-organization",
-      "/guides/locations-departments",
-      "/guides/group-companies"
+      "/guides/quickstart-set-up-in-an-afternoon",
+      "/guides/creating-your-organization",
+      "/guides/adding-locations-and-departments",
+      "/guides/setting-up-companies-in-a-group"
     ]
   },
   {
     "num": 205,
-    "slug": "/guides/running-field-audit",
+    "slug": "/guides/running-your-first-field-audit",
     "title": "Running Your First Field Audit",
     "category": "Guides, Tutorials & Documentation",
     "parent": "/guides",
@@ -4315,15 +4317,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Create an audit cycle and verify assets using QR scans. Explore verified capabilities in The Magic Tracker for Auditors.",
     "h1": "Running Your First Field Audit",
     "relatedSlugs": [
-      "/guides/create-organization",
-      "/guides/locations-departments",
-      "/guides/group-companies",
-      "/guides/import-spreadsheet"
+      "/guides/creating-your-organization",
+      "/guides/adding-locations-and-departments",
+      "/guides/setting-up-companies-in-a-group",
+      "/guides/importing-your-first-spreadsheet"
     ]
   },
   {
     "num": 206,
-    "slug": "/guides/resolving-discrepancies",
+    "slug": "/guides/resolving-audit-discrepancies",
     "title": "Resolving Audit Discrepancies",
     "category": "Guides, Tutorials & Documentation",
     "parent": "/guides",
@@ -4336,15 +4338,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Review flagged assets and update locations, conditions, or statuses. Explore verified capabilities in The Magic Tracker for Auditors & Ops.",
     "h1": "Resolving Audit Discrepancies",
     "relatedSlugs": [
-      "/guides/locations-departments",
-      "/guides/group-companies",
-      "/guides/import-spreadsheet",
-      "/guides/print-qr-labels"
+      "/guides/adding-locations-and-departments",
+      "/guides/setting-up-companies-in-a-group",
+      "/guides/importing-your-first-spreadsheet",
+      "/guides/printing-and-applying-qr-labels"
     ]
   },
   {
     "num": 207,
-    "slug": "/guides/depreciation-book-value",
+    "slug": "/guides/understanding-depreciation-and-book-value",
     "title": "Understanding Depreciation & Book Value",
     "category": "Guides, Tutorials & Documentation",
     "parent": "/guides",
@@ -4357,15 +4359,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Configure useful life defaults and review depreciated portfolio values. Explore verified capabilities in The Magic Tracker for Finance Users.",
     "h1": "Understanding Depreciation & Book Value",
     "relatedSlugs": [
-      "/guides/group-companies",
-      "/guides/import-spreadsheet",
-      "/guides/print-qr-labels",
-      "/guides/browser-qr-scanning"
+      "/guides/setting-up-companies-in-a-group",
+      "/guides/importing-your-first-spreadsheet",
+      "/guides/printing-and-applying-qr-labels",
+      "/guides/scanning-qr-codes-with-any-phone"
     ]
   },
   {
     "num": 208,
-    "slug": "/guides/dead-assets-disposal",
+    "slug": "/guides/recording-dead-assets-and-disposals",
     "title": "Recording Dead Assets & Disposals",
     "category": "Guides, Tutorials & Documentation",
     "parent": "/guides",
@@ -4378,15 +4380,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Write off retired equipment and reinstate assets when needed. Explore verified capabilities in The Magic Tracker for Finance & Admins.",
     "h1": "Recording Dead Assets & Disposals",
     "relatedSlugs": [
-      "/guides/import-spreadsheet",
-      "/guides/print-qr-labels",
-      "/guides/browser-qr-scanning",
-      "/guides/android-app-setup"
+      "/guides/importing-your-first-spreadsheet",
+      "/guides/printing-and-applying-qr-labels",
+      "/guides/scanning-qr-codes-with-any-phone",
+      "/guides/installing-and-using-the-android-app"
     ]
   },
   {
     "num": 209,
-    "slug": "/guides/exit-clearances",
+    "slug": "/guides/managing-employee-exit-clearances",
     "title": "Managing Employee Exit Clearances",
     "category": "Guides, Tutorials & Documentation",
     "parent": "/guides",
@@ -4399,15 +4401,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Verify and check in all assigned gear during offboarding. Explore verified capabilities in The Magic Tracker for HR & IT.",
     "h1": "Managing Employee Exit Clearances",
     "relatedSlugs": [
-      "/guides/print-qr-labels",
-      "/guides/browser-qr-scanning",
-      "/guides/android-app-setup",
-      "/guides/roles-permissions"
+      "/guides/printing-and-applying-qr-labels",
+      "/guides/scanning-qr-codes-with-any-phone",
+      "/guides/installing-and-using-the-android-app",
+      "/guides/configuring-user-roles-and-permissions"
     ]
   },
   {
     "num": 210,
-    "slug": "/guides/email-smtp-setup",
+    "slug": "/guides/configuring-email-and-smtp",
     "title": "Configuring Email & SMTP",
     "category": "Guides, Tutorials & Documentation",
     "parent": "/guides",
@@ -4420,15 +4422,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Connect Gmail or a custom SMTP server for notifications and reports. Explore verified capabilities in The Magic Tracker for IT Admins.",
     "h1": "Configuring Email & SMTP",
     "relatedSlugs": [
-      "/guides/browser-qr-scanning",
-      "/guides/android-app-setup",
-      "/guides/roles-permissions",
-      "/guides/approval-workflows"
+      "/guides/scanning-qr-codes-with-any-phone",
+      "/guides/installing-and-using-the-android-app",
+      "/guides/configuring-user-roles-and-permissions",
+      "/guides/creating-approval-workflows"
     ]
   },
   {
     "num": 211,
-    "slug": "/guides/scheduled-reports",
+    "slug": "/guides/scheduling-pdf-and-excel-reports",
     "title": "Scheduling PDF & Excel Reports",
     "category": "Guides, Tutorials & Documentation",
     "parent": "/guides",
@@ -4441,15 +4443,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Configure daily, weekly, or monthly automated report emails. Explore verified capabilities in The Magic Tracker for Admins & Finance.",
     "h1": "Scheduling PDF & Excel Reports",
     "relatedSlugs": [
-      "/guides/android-app-setup",
-      "/guides/roles-permissions",
-      "/guides/approval-workflows",
-      "/guides/preventive-maintenance"
+      "/guides/installing-and-using-the-android-app",
+      "/guides/configuring-user-roles-and-permissions",
+      "/guides/creating-approval-workflows",
+      "/guides/setting-up-preventive-maintenance"
     ]
   },
   {
     "num": 212,
-    "slug": "/guides/api-keys-usage",
+    "slug": "/guides/generating-and-using-api-keys",
     "title": "Generating & Using API Keys",
     "category": "Guides, Tutorials & Documentation",
     "parent": "/guides",
@@ -4462,15 +4464,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Create API keys and authenticate requests to the REST API. Explore verified capabilities in The Magic Tracker for Developers.",
     "h1": "Generating & Using API Keys",
     "relatedSlugs": [
-      "/guides/roles-permissions",
-      "/guides/approval-workflows",
-      "/guides/preventive-maintenance",
-      "/guides/repairs-vendors"
+      "/guides/configuring-user-roles-and-permissions",
+      "/guides/creating-approval-workflows",
+      "/guides/setting-up-preventive-maintenance",
+      "/guides/managing-repair-requests-and-vendors"
     ]
   },
   {
     "num": 213,
-    "slug": "/guides/hr-integration",
+    "slug": "/guides/connecting-your-hr-system",
     "title": "Connecting Your HR System",
     "category": "Guides, Tutorials & Documentation",
     "parent": "/guides",
@@ -4483,15 +4485,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Sync joiners, leavers, and job openings and inspect sync logs. Explore verified capabilities in The Magic Tracker for HR & IT Admins.",
     "h1": "Connecting Your HR System",
     "relatedSlugs": [
-      "/guides/approval-workflows",
-      "/guides/preventive-maintenance",
-      "/guides/repairs-vendors",
-      "/guides/consumables-thresholds"
+      "/guides/creating-approval-workflows",
+      "/guides/setting-up-preventive-maintenance",
+      "/guides/managing-repair-requests-and-vendors",
+      "/guides/tracking-consumables-and-thresholds"
     ]
   },
   {
     "num": 214,
-    "slug": "/guides/checklists",
+    "slug": "/guides/using-condition-checklists",
     "title": "Using Condition Checklists",
     "category": "Guides, Tutorials & Documentation",
     "parent": "/guides",
@@ -4504,15 +4506,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Build category-specific checklists for handover, return, and audits. Explore verified capabilities in The Magic Tracker for Quality & Ops.",
     "h1": "Using Condition Checklists",
     "relatedSlugs": [
-      "/guides/preventive-maintenance",
-      "/guides/repairs-vendors",
-      "/guides/consumables-thresholds",
-      "/guides/running-field-audit"
+      "/guides/setting-up-preventive-maintenance",
+      "/guides/managing-repair-requests-and-vendors",
+      "/guides/tracking-consumables-and-thresholds",
+      "/guides/running-your-first-field-audit"
     ]
   },
   {
     "num": 215,
-    "slug": "/guides/documents-photos",
+    "slug": "/guides/managing-documents-and-photos",
     "title": "Managing Documents & Photos",
     "category": "Guides, Tutorials & Documentation",
     "parent": "/guides",
@@ -4525,15 +4527,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Upload invoices, warranty letters, and photos with secure org access. Explore verified capabilities in The Magic Tracker for All Admins.",
     "h1": "Managing Documents & Photos",
     "relatedSlugs": [
-      "/guides/repairs-vendors",
-      "/guides/consumables-thresholds",
-      "/guides/running-field-audit",
-      "/guides/resolving-discrepancies"
+      "/guides/managing-repair-requests-and-vendors",
+      "/guides/tracking-consumables-and-thresholds",
+      "/guides/running-your-first-field-audit",
+      "/guides/resolving-audit-discrepancies"
     ]
   },
   {
     "num": 216,
-    "slug": "/guides/mandatory-fields",
+    "slug": "/guides/configuring-mandatory-fields",
     "title": "Configuring Mandatory Fields",
     "category": "Guides, Tutorials & Documentation",
     "parent": "/guides",
@@ -4546,15 +4548,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Enforce required asset fields to maintain clean register data. Explore verified capabilities in The Magic Tracker for Data Admins.",
     "h1": "Configuring Mandatory Fields",
     "relatedSlugs": [
-      "/guides/consumables-thresholds",
-      "/guides/running-field-audit",
-      "/guides/resolving-discrepancies",
-      "/guides/depreciation-book-value"
+      "/guides/tracking-consumables-and-thresholds",
+      "/guides/running-your-first-field-audit",
+      "/guides/resolving-audit-discrepancies",
+      "/guides/understanding-depreciation-and-book-value"
     ]
   },
   {
     "num": 217,
-    "slug": "/guides/appearance-branding",
+    "slug": "/guides/customizing-appearance-and-branding",
     "title": "Customizing Appearance & Branding",
     "category": "Guides, Tutorials & Documentation",
     "parent": "/guides",
@@ -4567,15 +4569,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Choose light/dark themes, brand accent colors, density, and org branding. Explore verified capabilities in The Magic Tracker for Workspace Admins.",
     "h1": "Customizing Appearance & Branding",
     "relatedSlugs": [
-      "/guides/running-field-audit",
-      "/guides/resolving-discrepancies",
-      "/guides/depreciation-book-value",
-      "/guides/dead-assets-disposal"
+      "/guides/running-your-first-field-audit",
+      "/guides/resolving-audit-discrepancies",
+      "/guides/understanding-depreciation-and-book-value",
+      "/guides/recording-dead-assets-and-disposals"
     ]
   },
   {
     "num": 218,
-    "slug": "/guides/login-security",
+    "slug": "/guides/managing-login-and-device-security",
     "title": "Managing Login & Device Security",
     "category": "Guides, Tutorials & Documentation",
     "parent": "/guides",
@@ -4588,15 +4590,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Review sign-in alerts, known devices, and password policies. Explore verified capabilities in The Magic Tracker for All Users.",
     "h1": "Managing Login & Device Security",
     "relatedSlugs": [
-      "/guides/resolving-discrepancies",
-      "/guides/depreciation-book-value",
-      "/guides/dead-assets-disposal",
-      "/guides/exit-clearances"
+      "/guides/resolving-audit-discrepancies",
+      "/guides/understanding-depreciation-and-book-value",
+      "/guides/recording-dead-assets-and-disposals",
+      "/guides/managing-employee-exit-clearances"
     ]
   },
   {
     "num": 219,
-    "slug": "/guides/exporting-data",
+    "slug": "/guides/exporting-organization-data",
     "title": "Exporting Organization Data",
     "category": "Guides, Tutorials & Documentation",
     "parent": "/guides",
@@ -4609,15 +4611,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Download complete CSV and Excel backups of your organization records. Explore verified capabilities in The Magic Tracker for Admins & Finance.",
     "h1": "Exporting Organization Data",
     "relatedSlugs": [
-      "/guides/depreciation-book-value",
-      "/guides/dead-assets-disposal",
-      "/guides/exit-clearances",
-      "/guides/email-smtp-setup"
+      "/guides/understanding-depreciation-and-book-value",
+      "/guides/recording-dead-assets-and-disposals",
+      "/guides/managing-employee-exit-clearances",
+      "/guides/configuring-email-and-smtp"
     ]
   },
   {
     "num": 220,
-    "slug": "/guides/troubleshooting-setup",
+    "slug": "/guides/troubleshooting-common-setup-issues",
     "title": "Troubleshooting Common Setup Issues",
     "category": "Guides, Tutorials & Documentation",
     "parent": "/guides",
@@ -4630,16 +4632,16 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Resolve import mapping, SMTP, QR scanning, and permission questions. Explore verified capabilities in The Magic Tracker for Admins & Support.",
     "h1": "Troubleshooting Common Setup Issues",
     "relatedSlugs": [
-      "/guides/dead-assets-disposal",
-      "/guides/exit-clearances",
-      "/guides/email-smtp-setup",
-      "/guides/scheduled-reports"
+      "/guides/recording-dead-assets-and-disposals",
+      "/guides/managing-employee-exit-clearances",
+      "/guides/configuring-email-and-smtp",
+      "/guides/scheduling-pdf-and-excel-reports"
     ]
   },
   {
     "num": 221,
     "slug": "/resources",
-    "title": "Resources & Operational Playbooks",
+    "title": "Resources",
     "category": "Resources & Playbooks",
     "parent": "/resources",
     "purpose": "Practical guides and best practices for modern asset management",
@@ -4647,20 +4649,20 @@ export const ALL_PAGES: PageEntry[] = [
     "intent": "Informational",
     "source": "https://themagictracker.com/",
     "visual": "Resources Hub",
-    "seoTitle": "Resources & Operational Playbooks | The Magic Tracker",
+    "seoTitle": "Resources | The Magic Tracker",
     "metaDescription": "Practical guides and best practices for modern asset management. Explore verified capabilities in The Magic Tracker for Operations & IT Leaders.",
-    "h1": "Resources & Operational Playbooks",
+    "h1": "Resources",
     "relatedSlugs": [
-      "/resources/coordinating-repair-vendors",
-      "/resources/asset-lifecycle-costing",
+      "/resources/coordinating-external-repair-vendors",
+      "/resources/understanding-asset-lifecycle-costs",
       "/resources/qr-labeling-best-practices",
-      "/resources/cross-company-asset-sharing"
+      "/resources/managing-cross-company-asset-sharing"
     ]
   },
   {
     "num": 222,
-    "slug": "/resources/why-spreadsheets-fail",
-    "title": "Why Spreadsheets Fail at Asset Tracking",
+    "slug": "/resources/why-spreadsheets-fail-at-asset-tracking",
+    "title": "Why Spreadsheets Fail At Asset Tracking",
     "category": "Resources & Playbooks",
     "parent": "/resources",
     "purpose": "Why static spreadsheets lose history, ownership, and maintenance timing",
@@ -4668,19 +4670,19 @@ export const ALL_PAGES: PageEntry[] = [
     "intent": "Educational",
     "source": "https://themagictracker.com/",
     "visual": "Comparison Breakdown",
-    "seoTitle": "Why Spreadsheets Fail at Asset Tracking | The Magic Tracker",
+    "seoTitle": "Why Spreadsheets Fail At Asset Tracking | The Magic Tracker",
     "metaDescription": "Why static spreadsheets lose history, ownership, and maintenance timing. Explore verified capabilities in The Magic Tracker for IT & Operations.",
-    "h1": "Why Spreadsheets Fail at Asset Tracking",
+    "h1": "Why Spreadsheets Fail At Asset Tracking",
     "relatedSlugs": [
-      "/resources/asset-lifecycle-costing",
+      "/resources/understanding-asset-lifecycle-costs",
       "/resources/qr-labeling-best-practices",
-      "/resources/cross-company-asset-sharing",
-      "/resources/organization-data-hygiene"
+      "/resources/managing-cross-company-asset-sharing",
+      "/resources/maintaining-organization-data-hygiene"
     ]
   },
   {
     "num": 223,
-    "slug": "/resources/lighter-than-cmms",
+    "slug": "/resources/choosing-right-sized-asset-software",
     "title": "Choosing Right-Sized Asset Software",
     "category": "Resources & Playbooks",
     "parent": "/resources",
@@ -4694,15 +4696,15 @@ export const ALL_PAGES: PageEntry[] = [
     "h1": "Choosing Right-Sized Asset Software",
     "relatedSlugs": [
       "/resources/qr-labeling-best-practices",
-      "/resources/cross-company-asset-sharing",
-      "/resources/organization-data-hygiene",
-      "/resources/role-separation-best-practices"
+      "/resources/managing-cross-company-asset-sharing",
+      "/resources/maintaining-organization-data-hygiene",
+      "/resources/role-separation-for-admins-and-auditors"
     ]
   },
   {
     "num": 224,
-    "slug": "/resources/structuring-asset-tags",
-    "title": "How to Structure Asset Tags & Categories",
+    "slug": "/resources/how-to-structure-asset-tags-and-categories",
+    "title": "How To Structure Asset Tags & Categories",
     "category": "Resources & Playbooks",
     "parent": "/resources",
     "purpose": "Practical naming conventions for tags, categories, and subcategories",
@@ -4710,20 +4712,20 @@ export const ALL_PAGES: PageEntry[] = [
     "intent": "Best Practice",
     "source": "https://themagictracker.com/",
     "visual": "Tagging Pattern Card",
-    "seoTitle": "How to Structure Asset Tags & Categories | The Magic Tracker",
+    "seoTitle": "How To Structure Asset Tags & Categories | The Magic Tracker",
     "metaDescription": "Practical naming conventions for tags, categories, and subcategories. Explore verified capabilities in The Magic Tracker for Asset Admins.",
-    "h1": "How to Structure Asset Tags & Categories",
+    "h1": "How To Structure Asset Tags & Categories",
     "relatedSlugs": [
-      "/resources/cross-company-asset-sharing",
-      "/resources/organization-data-hygiene",
-      "/resources/role-separation-best-practices",
-      "/resources/same-day-rollout-checklist"
+      "/resources/managing-cross-company-asset-sharing",
+      "/resources/maintaining-organization-data-hygiene",
+      "/resources/role-separation-for-admins-and-auditors",
+      "/resources/same-day-asset-rollout-checklist"
     ]
   },
   {
     "num": 225,
-    "slug": "/resources/audit-ready-register",
-    "title": "Building an Audit-Ready Asset Register",
+    "slug": "/resources/building-an-audit-ready-asset-register",
+    "title": "Building An Audit-Ready Asset Register",
     "category": "Resources & Playbooks",
     "parent": "/resources",
     "purpose": "Data hygiene practices that keep your asset register accurate year-round",
@@ -4731,20 +4733,20 @@ export const ALL_PAGES: PageEntry[] = [
     "intent": "Best Practice",
     "source": "https://themagictracker.com/",
     "visual": "Audit Readiness List",
-    "seoTitle": "Building an Audit-Ready Asset Register | The Magic Tracker",
+    "seoTitle": "Building An Audit-Ready Asset Register | The Magic Tracker",
     "metaDescription": "Data hygiene practices that keep your asset register accurate year-round. Explore verified capabilities in The Magic Tracker for Finance & Audit.",
-    "h1": "Building an Audit-Ready Asset Register",
+    "h1": "Building An Audit-Ready Asset Register",
     "relatedSlugs": [
-      "/resources/organization-data-hygiene",
-      "/resources/role-separation-best-practices",
-      "/resources/same-day-rollout-checklist",
+      "/resources/maintaining-organization-data-hygiene",
+      "/resources/role-separation-for-admins-and-auditors",
+      "/resources/same-day-asset-rollout-checklist",
       "/resources"
     ]
   },
   {
     "num": 226,
-    "slug": "/resources/preventive-vs-reactive",
-    "title": "Preventive vs. Reactive Maintenance",
+    "slug": "/resources/preventive-vs-reactive-maintenance",
+    "title": "Preventive Vs. Reactive Maintenance",
     "category": "Resources & Playbooks",
     "parent": "/resources",
     "purpose": "Shift from emergency repairs to scheduled preventive service",
@@ -4752,19 +4754,19 @@ export const ALL_PAGES: PageEntry[] = [
     "intent": "Educational",
     "source": "https://themagictracker.com/",
     "visual": "Maintenance Matrix",
-    "seoTitle": "Preventive vs. Reactive Maintenance | The Magic Tracker",
+    "seoTitle": "Preventive Vs. Reactive Maintenance | The Magic Tracker",
     "metaDescription": "Shift from emergency repairs to scheduled preventive service. Explore verified capabilities in The Magic Tracker for Facilities & Ops.",
-    "h1": "Preventive vs. Reactive Maintenance",
+    "h1": "Preventive Vs. Reactive Maintenance",
     "relatedSlugs": [
-      "/resources/role-separation-best-practices",
-      "/resources/same-day-rollout-checklist",
+      "/resources/role-separation-for-admins-and-auditors",
+      "/resources/same-day-asset-rollout-checklist",
       "/resources",
-      "/resources/why-spreadsheets-fail"
+      "/resources/why-spreadsheets-fail-at-asset-tracking"
     ]
   },
   {
     "num": 227,
-    "slug": "/resources/approval-thresholds-guide",
+    "slug": "/resources/designing-multi-level-approval-thresholds",
     "title": "Designing Multi-Level Approval Thresholds",
     "category": "Resources & Playbooks",
     "parent": "/resources",
@@ -4777,16 +4779,16 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Balance speed and financial control with amount-based approval rules. Explore verified capabilities in The Magic Tracker for Finance & Ops.",
     "h1": "Designing Multi-Level Approval Thresholds",
     "relatedSlugs": [
-      "/resources/same-day-rollout-checklist",
+      "/resources/same-day-asset-rollout-checklist",
       "/resources",
-      "/resources/why-spreadsheets-fail",
-      "/resources/lighter-than-cmms"
+      "/resources/why-spreadsheets-fail-at-asset-tracking",
+      "/resources/choosing-right-sized-asset-software"
     ]
   },
   {
     "num": 228,
-    "slug": "/resources/offboarding-asset-recovery",
-    "title": "Reducing Asset Loss at Offboarding",
+    "slug": "/resources/reducing-asset-loss-at-offboarding",
+    "title": "Reducing Asset Loss At Offboarding",
     "category": "Resources & Playbooks",
     "parent": "/resources",
     "purpose": "Connect HR departures to IT exit clearances before the last day",
@@ -4794,19 +4796,19 @@ export const ALL_PAGES: PageEntry[] = [
     "intent": "Best Practice",
     "source": "https://themagictracker.com/",
     "visual": "Offboarding Checklist",
-    "seoTitle": "Reducing Asset Loss at Offboarding | The Magic Tracker",
+    "seoTitle": "Reducing Asset Loss At Offboarding | The Magic Tracker",
     "metaDescription": "Connect HR departures to IT exit clearances before the last day. Explore verified capabilities in The Magic Tracker for HR & IT.",
-    "h1": "Reducing Asset Loss at Offboarding",
+    "h1": "Reducing Asset Loss At Offboarding",
     "relatedSlugs": [
       "/resources",
-      "/resources/why-spreadsheets-fail",
-      "/resources/lighter-than-cmms",
-      "/resources/structuring-asset-tags"
+      "/resources/why-spreadsheets-fail-at-asset-tracking",
+      "/resources/choosing-right-sized-asset-software",
+      "/resources/how-to-structure-asset-tags-and-categories"
     ]
   },
   {
     "num": 229,
-    "slug": "/resources/consumables-stock-control",
+    "slug": "/resources/managing-consumables-without-overstocking",
     "title": "Managing Consumables Without Overstocking",
     "category": "Resources & Playbooks",
     "parent": "/resources",
@@ -4819,16 +4821,16 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Use reorder thresholds and department tracking to control supply spend. Explore verified capabilities in The Magic Tracker for Procurement.",
     "h1": "Managing Consumables Without Overstocking",
     "relatedSlugs": [
-      "/resources/why-spreadsheets-fail",
-      "/resources/lighter-than-cmms",
-      "/resources/structuring-asset-tags",
-      "/resources/audit-ready-register"
+      "/resources/why-spreadsheets-fail-at-asset-tracking",
+      "/resources/choosing-right-sized-asset-software",
+      "/resources/how-to-structure-asset-tags-and-categories",
+      "/resources/building-an-audit-ready-asset-register"
     ]
   },
   {
     "num": 230,
-    "slug": "/resources/physical-audit-playbook",
-    "title": "Practical Guide to Physical Asset Audits",
+    "slug": "/resources/practical-guide-to-physical-asset-audits",
+    "title": "Practical Guide To Physical Asset Audits",
     "category": "Resources & Playbooks",
     "parent": "/resources",
     "purpose": "Plan audit cycles, assign field scanners, and resolve discrepancies fast",
@@ -4836,20 +4838,20 @@ export const ALL_PAGES: PageEntry[] = [
     "intent": "Best Practice",
     "source": "https://themagictracker.com/",
     "visual": "Audit Playbook",
-    "seoTitle": "Practical Guide to Physical Asset Audits | The Magic Tracker",
+    "seoTitle": "Practical Guide To Physical Asset Audits | The Magic Tracker",
     "metaDescription": "Plan audit cycles, assign field scanners, and resolve discrepancies fast. Explore verified capabilities in The Magic Tracker for Auditors & Ops.",
-    "h1": "Practical Guide to Physical Asset Audits",
+    "h1": "Practical Guide To Physical Asset Audits",
     "relatedSlugs": [
-      "/resources/lighter-than-cmms",
-      "/resources/structuring-asset-tags",
-      "/resources/audit-ready-register",
-      "/resources/preventive-vs-reactive"
+      "/resources/choosing-right-sized-asset-software",
+      "/resources/how-to-structure-asset-tags-and-categories",
+      "/resources/building-an-audit-ready-asset-register",
+      "/resources/preventive-vs-reactive-maintenance"
     ]
   },
   {
     "num": 231,
-    "slug": "/resources/financial-audit-prep",
-    "title": "Preparing Asset Registers for Financial Audits",
+    "slug": "/resources/preparing-asset-registers-for-financial-audits",
+    "title": "Preparing Asset Registers For Financial Audits",
     "category": "Resources & Playbooks",
     "parent": "/resources",
     "purpose": "Align book values, disposals, and invoices before audit season",
@@ -4857,19 +4859,19 @@ export const ALL_PAGES: PageEntry[] = [
     "intent": "Best Practice",
     "source": "https://themagictracker.com/",
     "visual": "Financial Prep List",
-    "seoTitle": "Preparing Asset Registers for Financial Audits | The Magic Tracker",
+    "seoTitle": "Preparing Asset Registers For Financial Audits | The Magic Tracker",
     "metaDescription": "Align book values, disposals, and invoices before audit season. Explore verified capabilities in The Magic Tracker for Finance & Accounting.",
-    "h1": "Preparing Asset Registers for Financial Audits",
+    "h1": "Preparing Asset Registers For Financial Audits",
     "relatedSlugs": [
-      "/resources/structuring-asset-tags",
-      "/resources/audit-ready-register",
-      "/resources/preventive-vs-reactive",
-      "/resources/approval-thresholds-guide"
+      "/resources/how-to-structure-asset-tags-and-categories",
+      "/resources/building-an-audit-ready-asset-register",
+      "/resources/preventive-vs-reactive-maintenance",
+      "/resources/designing-multi-level-approval-thresholds"
     ]
   },
   {
     "num": 232,
-    "slug": "/resources/multi-location-governance",
+    "slug": "/resources/multi-location-asset-governance",
     "title": "Multi-Location Asset Governance",
     "category": "Resources & Playbooks",
     "parent": "/resources",
@@ -4882,15 +4884,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Standardize tags, checklists, and custody across distributed sites. Explore verified capabilities in The Magic Tracker for Multi-Site Ops.",
     "h1": "Multi-Location Asset Governance",
     "relatedSlugs": [
-      "/resources/audit-ready-register",
-      "/resources/preventive-vs-reactive",
-      "/resources/approval-thresholds-guide",
-      "/resources/offboarding-asset-recovery"
+      "/resources/building-an-audit-ready-asset-register",
+      "/resources/preventive-vs-reactive-maintenance",
+      "/resources/designing-multi-level-approval-thresholds",
+      "/resources/reducing-asset-loss-at-offboarding"
     ]
   },
   {
     "num": 233,
-    "slug": "/resources/handover-checklist-standards",
+    "slug": "/resources/standardizing-handover-and-return-checklists",
     "title": "Standardizing Handover & Return Checklists",
     "category": "Resources & Playbooks",
     "parent": "/resources",
@@ -4903,15 +4905,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Eliminate condition disputes with consistent handover questions. Explore verified capabilities in The Magic Tracker for IT & Facilities.",
     "h1": "Standardizing Handover & Return Checklists",
     "relatedSlugs": [
-      "/resources/preventive-vs-reactive",
-      "/resources/approval-thresholds-guide",
-      "/resources/offboarding-asset-recovery",
-      "/resources/consumables-stock-control"
+      "/resources/preventive-vs-reactive-maintenance",
+      "/resources/designing-multi-level-approval-thresholds",
+      "/resources/reducing-asset-loss-at-offboarding",
+      "/resources/managing-consumables-without-overstocking"
     ]
   },
   {
     "num": 234,
-    "slug": "/resources/coordinating-repair-vendors",
+    "slug": "/resources/coordinating-external-repair-vendors",
     "title": "Coordinating External Repair Vendors",
     "category": "Resources & Playbooks",
     "parent": "/resources",
@@ -4924,15 +4926,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Track estimates, turnaround, and repair costs per vendor. Explore verified capabilities in The Magic Tracker for Facilities & IT.",
     "h1": "Coordinating External Repair Vendors",
     "relatedSlugs": [
-      "/resources/approval-thresholds-guide",
-      "/resources/offboarding-asset-recovery",
-      "/resources/consumables-stock-control",
-      "/resources/physical-audit-playbook"
+      "/resources/designing-multi-level-approval-thresholds",
+      "/resources/reducing-asset-loss-at-offboarding",
+      "/resources/managing-consumables-without-overstocking",
+      "/resources/practical-guide-to-physical-asset-audits"
     ]
   },
   {
     "num": 235,
-    "slug": "/resources/asset-lifecycle-costing",
+    "slug": "/resources/understanding-asset-lifecycle-costs",
     "title": "Understanding Asset Lifecycle Costs",
     "category": "Resources & Playbooks",
     "parent": "/resources",
@@ -4945,10 +4947,10 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Combine purchase price, repairs, maintenance, and depreciation. Explore verified capabilities in The Magic Tracker for Finance & Ops.",
     "h1": "Understanding Asset Lifecycle Costs",
     "relatedSlugs": [
-      "/resources/offboarding-asset-recovery",
-      "/resources/consumables-stock-control",
-      "/resources/physical-audit-playbook",
-      "/resources/financial-audit-prep"
+      "/resources/reducing-asset-loss-at-offboarding",
+      "/resources/managing-consumables-without-overstocking",
+      "/resources/practical-guide-to-physical-asset-audits",
+      "/resources/preparing-asset-registers-for-financial-audits"
     ]
   },
   {
@@ -4966,15 +4968,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Label placement, batch printing, and browser vs. app scanning tips. Explore verified capabilities in The Magic Tracker for Operations Teams.",
     "h1": "QR Labeling Best Practices",
     "relatedSlugs": [
-      "/resources/consumables-stock-control",
-      "/resources/physical-audit-playbook",
-      "/resources/financial-audit-prep",
-      "/resources/multi-location-governance"
+      "/resources/managing-consumables-without-overstocking",
+      "/resources/practical-guide-to-physical-asset-audits",
+      "/resources/preparing-asset-registers-for-financial-audits",
+      "/resources/multi-location-asset-governance"
     ]
   },
   {
     "num": 237,
-    "slug": "/resources/cross-company-asset-sharing",
+    "slug": "/resources/managing-cross-company-asset-sharing",
     "title": "Managing Cross-Company Asset Sharing",
     "category": "Resources & Playbooks",
     "parent": "/resources",
@@ -4987,15 +4989,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Track equipment loaned or rented across group companies cleanly. Explore verified capabilities in The Magic Tracker for Group Operations.",
     "h1": "Managing Cross-Company Asset Sharing",
     "relatedSlugs": [
-      "/resources/physical-audit-playbook",
-      "/resources/financial-audit-prep",
-      "/resources/multi-location-governance",
-      "/resources/handover-checklist-standards"
+      "/resources/practical-guide-to-physical-asset-audits",
+      "/resources/preparing-asset-registers-for-financial-audits",
+      "/resources/multi-location-asset-governance",
+      "/resources/standardizing-handover-and-return-checklists"
     ]
   },
   {
     "num": 238,
-    "slug": "/resources/organization-data-hygiene",
+    "slug": "/resources/maintaining-organization-data-hygiene",
     "title": "Maintaining Organization Data Hygiene",
     "category": "Resources & Playbooks",
     "parent": "/resources",
@@ -5008,16 +5010,16 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Use mandatory fields, custom columns, and bulk edits to stay clean. Explore verified capabilities in The Magic Tracker for Data Admins.",
     "h1": "Maintaining Organization Data Hygiene",
     "relatedSlugs": [
-      "/resources/financial-audit-prep",
-      "/resources/multi-location-governance",
-      "/resources/handover-checklist-standards",
-      "/resources/coordinating-repair-vendors"
+      "/resources/preparing-asset-registers-for-financial-audits",
+      "/resources/multi-location-asset-governance",
+      "/resources/standardizing-handover-and-return-checklists",
+      "/resources/coordinating-external-repair-vendors"
     ]
   },
   {
     "num": 239,
-    "slug": "/resources/role-separation-best-practices",
-    "title": "Role Separation for Admins & Auditors",
+    "slug": "/resources/role-separation-for-admins-and-auditors",
+    "title": "Role Separation For Admins & Auditors",
     "category": "Resources & Playbooks",
     "parent": "/resources",
     "purpose": "Design least-privilege access across Admins, Technicians, and Auditors",
@@ -5025,19 +5027,19 @@ export const ALL_PAGES: PageEntry[] = [
     "intent": "Best Practice",
     "source": "https://themagictracker.com/",
     "visual": "Role Separation Card",
-    "seoTitle": "Role Separation for Admins & Auditors | The Magic Tracker",
+    "seoTitle": "Role Separation For Admins & Auditors | The Magic Tracker",
     "metaDescription": "Design least-privilege access across Admins, Technicians, and Auditors. Explore verified capabilities in The Magic Tracker for Security & IT.",
-    "h1": "Role Separation for Admins & Auditors",
+    "h1": "Role Separation For Admins & Auditors",
     "relatedSlugs": [
-      "/resources/multi-location-governance",
-      "/resources/handover-checklist-standards",
-      "/resources/coordinating-repair-vendors",
-      "/resources/asset-lifecycle-costing"
+      "/resources/multi-location-asset-governance",
+      "/resources/standardizing-handover-and-return-checklists",
+      "/resources/coordinating-external-repair-vendors",
+      "/resources/understanding-asset-lifecycle-costs"
     ]
   },
   {
     "num": 240,
-    "slug": "/resources/same-day-rollout-checklist",
+    "slug": "/resources/same-day-asset-rollout-checklist",
     "title": "Same-Day Asset Rollout Checklist",
     "category": "Resources & Playbooks",
     "parent": "/resources",
@@ -5050,16 +5052,16 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Step-by-step launch checklist for teams migrating from spreadsheets. Explore verified capabilities in The Magic Tracker for Project Leads.",
     "h1": "Same-Day Asset Rollout Checklist",
     "relatedSlugs": [
-      "/resources/handover-checklist-standards",
-      "/resources/coordinating-repair-vendors",
-      "/resources/asset-lifecycle-costing",
+      "/resources/standardizing-handover-and-return-checklists",
+      "/resources/coordinating-external-repair-vendors",
+      "/resources/understanding-asset-lifecycle-costs",
       "/resources/qr-labeling-best-practices"
     ]
   },
   {
     "num": 241,
     "slug": "/faq",
-    "title": "Frequently Asked Questions",
+    "title": "FAQ",
     "category": "FAQs, Help & Glossary",
     "parent": "/faq",
     "purpose": "Answers to common questions about getting started, QR codes, pricing, security, and API",
@@ -5067,19 +5069,19 @@ export const ALL_PAGES: PageEntry[] = [
     "intent": "Informational",
     "source": "https://themagictracker.com/#faq",
     "visual": "FAQ Accordion",
-    "seoTitle": "Frequently Asked Questions | The Magic Tracker",
+    "seoTitle": "FAQ | The Magic Tracker",
     "metaDescription": "Answers to common questions about getting started, QR codes, pricing, security, and API. Explore verified capabilities in The Magic Tracker for Prospective Buyers & Users.",
-    "h1": "Frequently Asked Questions",
+    "h1": "FAQ",
     "relatedSlugs": [
-      "/glossary/maintenance-repair-terms",
-      "/glossary/audit-verification-terms",
-      "/glossary/depreciation-financial-terms",
-      "/glossary/consumables-procurement-terms"
+      "/glossary/maintenance-and-repair-terms",
+      "/glossary/audit-and-verification-terms",
+      "/glossary/depreciation-and-financial-terms",
+      "/glossary/consumables-and-procurement-terms"
     ]
   },
   {
     "num": 242,
-    "slug": "/faq/getting-started",
+    "slug": "/faq/getting-started-faq",
     "title": "Getting Started FAQ",
     "category": "FAQs, Help & Glossary",
     "parent": "/faq",
@@ -5092,15 +5094,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "How quickly organizations launch, add locations, and invite colleagues. Explore verified capabilities in The Magic Tracker for New Users.",
     "h1": "Getting Started FAQ",
     "relatedSlugs": [
-      "/glossary/audit-verification-terms",
-      "/glossary/depreciation-financial-terms",
-      "/glossary/consumables-procurement-terms",
-      "/glossary/access-security-terms"
+      "/glossary/audit-and-verification-terms",
+      "/glossary/depreciation-and-financial-terms",
+      "/glossary/consumables-and-procurement-terms",
+      "/glossary/access-control-and-security-terms"
     ]
   },
   {
     "num": 243,
-    "slug": "/faq/import-and-qr-codes",
+    "slug": "/faq/data-import-and-qr-codes-faq",
     "title": "Data Import & QR Codes FAQ",
     "category": "FAQs, Help & Glossary",
     "parent": "/faq",
@@ -5113,15 +5115,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "CSV/Excel mapping, batch QR labels, browser scanning, and Android app. Explore verified capabilities in The Magic Tracker for Operations & IT.",
     "h1": "Data Import & QR Codes FAQ",
     "relatedSlugs": [
-      "/glossary/depreciation-financial-terms",
-      "/glossary/consumables-procurement-terms",
-      "/glossary/access-security-terms",
-      "/glossary/api-integration-terms"
+      "/glossary/depreciation-and-financial-terms",
+      "/glossary/consumables-and-procurement-terms",
+      "/glossary/access-control-and-security-terms",
+      "/glossary/api-and-integration-terms"
     ]
   },
   {
     "num": 244,
-    "slug": "/faq/maintenance-and-repairs",
+    "slug": "/faq/maintenance-and-repairs-faq",
     "title": "Maintenance & Repairs FAQ",
     "category": "FAQs, Help & Glossary",
     "parent": "/faq",
@@ -5134,36 +5136,36 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Recurring schedules, reminders, repair priorities, and vendor tracking. Explore verified capabilities in The Magic Tracker for Facilities & IT.",
     "h1": "Maintenance & Repairs FAQ",
     "relatedSlugs": [
-      "/glossary/consumables-procurement-terms",
-      "/glossary/access-security-terms",
-      "/glossary/api-integration-terms",
+      "/glossary/consumables-and-procurement-terms",
+      "/glossary/access-control-and-security-terms",
+      "/glossary/api-and-integration-terms",
       "/faq"
     ]
   },
   {
     "num": 245,
-    "slug": "/faq/audits-and-compliance",
+    "slug": "/faq/audits-and-activity-log-faq",
     "title": "Audits & Activity Log FAQ",
     "category": "FAQs, Help & Glossary",
     "parent": "/faq",
-    "purpose": "Field audits, discrepancy flags, and immutable change logging",
+    "purpose": "Field audits, discrepancy flags, and unchangeable change logging",
     "audience": "Auditors",
     "intent": "FAQ",
     "source": "https://themagictracker.com/#faq",
     "visual": "FAQ List",
     "seoTitle": "Audits & Activity Log FAQ | The Magic Tracker",
-    "metaDescription": "Field audits, discrepancy flags, and immutable change logging. Explore verified capabilities in The Magic Tracker for Auditors.",
+    "metaDescription": "Field audits, discrepancy flags, and unchangeable change logging. Explore verified capabilities in The Magic Tracker for Auditors.",
     "h1": "Audits & Activity Log FAQ",
     "relatedSlugs": [
-      "/glossary/access-security-terms",
-      "/glossary/api-integration-terms",
+      "/glossary/access-control-and-security-terms",
+      "/glossary/api-and-integration-terms",
       "/faq",
-      "/faq/getting-started"
+      "/faq/getting-started-faq"
     ]
   },
   {
     "num": 246,
-    "slug": "/faq/pricing-and-plans",
+    "slug": "/faq/pricing-and-plans-faq",
     "title": "Pricing & Plans FAQ",
     "category": "FAQs, Help & Glossary",
     "parent": "/faq",
@@ -5176,36 +5178,36 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Beginner free plan, plan limits, upgrades, downgrades, and billing cycles. Explore verified capabilities in The Magic Tracker for Buyers.",
     "h1": "Pricing & Plans FAQ",
     "relatedSlugs": [
-      "/glossary/api-integration-terms",
+      "/glossary/api-and-integration-terms",
       "/faq",
-      "/faq/getting-started",
-      "/faq/import-and-qr-codes"
+      "/faq/getting-started-faq",
+      "/faq/data-import-and-qr-codes-faq"
     ]
   },
   {
     "num": 247,
-    "slug": "/faq/security-and-privacy",
+    "slug": "/faq/security-and-data-protection-faq",
     "title": "Security & Data Protection FAQ",
     "category": "FAQs, Help & Glossary",
     "parent": "/faq",
-    "purpose": "Organization isolation, bcrypt password hashing, RBAC, and HTTPS",
+    "purpose": "Organization isolation, one-way password hashing, Role-based access, and HTTPS",
     "audience": "Security Reviewers",
     "intent": "FAQ",
     "source": "https://themagictracker.com/#faq",
     "visual": "FAQ List",
     "seoTitle": "Security & Data Protection FAQ | The Magic Tracker",
-    "metaDescription": "Organization isolation, bcrypt password hashing, RBAC, and HTTPS. Explore verified capabilities in The Magic Tracker for Security Reviewers.",
+    "metaDescription": "Organization isolation, one-way password hashing, Role-based access, and HTTPS. Explore verified capabilities in The Magic Tracker for Security Reviewers.",
     "h1": "Security & Data Protection FAQ",
     "relatedSlugs": [
       "/faq",
-      "/faq/getting-started",
-      "/faq/import-and-qr-codes",
-      "/faq/maintenance-and-repairs"
+      "/faq/getting-started-faq",
+      "/faq/data-import-and-qr-codes-faq",
+      "/faq/maintenance-and-repairs-faq"
     ]
   },
   {
     "num": 248,
-    "slug": "/faq/api-and-integrations",
+    "slug": "/faq/api-and-integrations-faq",
     "title": "API & Integrations FAQ",
     "category": "FAQs, Help & Glossary",
     "parent": "/faq",
@@ -5218,58 +5220,58 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "REST API keys, SMTP/Gmail setup, HR sync, and optional AI features. Explore verified capabilities in The Magic Tracker for Developers & IT.",
     "h1": "API & Integrations FAQ",
     "relatedSlugs": [
-      "/faq/getting-started",
-      "/faq/import-and-qr-codes",
-      "/faq/maintenance-and-repairs",
-      "/faq/audits-and-compliance"
+      "/faq/getting-started-faq",
+      "/faq/data-import-and-qr-codes-faq",
+      "/faq/maintenance-and-repairs-faq",
+      "/faq/audits-and-activity-log-faq"
     ]
   },
   {
     "num": 249,
-    "slug": "/faq/android-app-scanning",
+    "slug": "/faq/android-app-and-field-scanning-faq",
     "title": "Android App & Field Scanning FAQ",
     "category": "FAQs, Help & Glossary",
     "parent": "/faq",
     "purpose": "Installing the Android app, permissions, photo capture, and browser scanning",
     "audience": "Field Staff",
     "intent": "FAQ",
-    "source": "https://themagictracker.com/get-the-app",
+    "source": "https://themagictracker.com/get-the-android-field-app",
     "visual": "FAQ List",
     "seoTitle": "Android App & Field Scanning FAQ | The Magic Tracker",
     "metaDescription": "Installing the Android app, permissions, photo capture, and browser scanning. Explore verified capabilities in The Magic Tracker for Field Staff.",
     "h1": "Android App & Field Scanning FAQ",
     "relatedSlugs": [
-      "/faq/import-and-qr-codes",
-      "/faq/maintenance-and-repairs",
-      "/faq/audits-and-compliance",
-      "/faq/pricing-and-plans"
+      "/faq/data-import-and-qr-codes-faq",
+      "/faq/maintenance-and-repairs-faq",
+      "/faq/audits-and-activity-log-faq",
+      "/faq/pricing-and-plans-faq"
     ]
   },
   {
     "num": 250,
-    "slug": "/faq/cancellation-and-exports",
+    "slug": "/faq/cancellation-and-data-export-faq",
     "title": "Cancellation & Data Export FAQ",
     "category": "FAQs, Help & Glossary",
     "parent": "/faq",
     "purpose": "How cancellation works, billing period access, and exporting records",
     "audience": "Account Owners",
     "intent": "FAQ",
-    "source": "https://themagictracker.com/terms",
+    "source": "https://themagictracker.com/terms-of-service",
     "visual": "FAQ List",
     "seoTitle": "Cancellation & Data Export FAQ | The Magic Tracker",
     "metaDescription": "How cancellation works, billing period access, and exporting records. Explore verified capabilities in The Magic Tracker for Account Owners.",
     "h1": "Cancellation & Data Export FAQ",
     "relatedSlugs": [
-      "/faq/maintenance-and-repairs",
-      "/faq/audits-and-compliance",
-      "/faq/pricing-and-plans",
-      "/faq/security-and-privacy"
+      "/faq/maintenance-and-repairs-faq",
+      "/faq/audits-and-activity-log-faq",
+      "/faq/pricing-and-plans-faq",
+      "/faq/security-and-data-protection-faq"
     ]
   },
   {
     "num": 251,
     "slug": "/glossary",
-    "title": "Asset Management Glossary",
+    "title": "Glossary",
     "category": "FAQs, Help & Glossary",
     "parent": "/faq",
     "purpose": "Plain-English definitions of asset tracking, maintenance, audit, and API terms",
@@ -5277,19 +5279,19 @@ export const ALL_PAGES: PageEntry[] = [
     "intent": "Informational",
     "source": "https://themagictracker.com/",
     "visual": "Glossary Index",
-    "seoTitle": "Asset Management Glossary | The Magic Tracker",
+    "seoTitle": "Glossary | The Magic Tracker",
     "metaDescription": "Plain-English definitions of asset tracking, maintenance, audit, and API terms. Explore verified capabilities in The Magic Tracker for All Users.",
-    "h1": "Asset Management Glossary",
+    "h1": "Glossary",
     "relatedSlugs": [
-      "/faq/audits-and-compliance",
-      "/faq/pricing-and-plans",
-      "/faq/security-and-privacy",
-      "/faq/api-and-integrations"
+      "/faq/audits-and-activity-log-faq",
+      "/faq/pricing-and-plans-faq",
+      "/faq/security-and-data-protection-faq",
+      "/faq/api-and-integrations-faq"
     ]
   },
   {
     "num": 252,
-    "slug": "/glossary/asset-register-terms",
+    "slug": "/glossary/asset-register-and-tagging-terms",
     "title": "Asset Register & Tagging Terms",
     "category": "FAQs, Help & Glossary",
     "parent": "/faq",
@@ -5302,15 +5304,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Definitions for Asset Tag, Serial Number, Category, Custom Field, and Status. Explore verified capabilities in The Magic Tracker for New Users.",
     "h1": "Asset Register & Tagging Terms",
     "relatedSlugs": [
-      "/faq/pricing-and-plans",
-      "/faq/security-and-privacy",
-      "/faq/api-and-integrations",
-      "/faq/android-app-scanning"
+      "/faq/pricing-and-plans-faq",
+      "/faq/security-and-data-protection-faq",
+      "/faq/api-and-integrations-faq",
+      "/faq/android-app-and-field-scanning-faq"
     ]
   },
   {
     "num": 253,
-    "slug": "/glossary/lifecycle-status-terms",
+    "slug": "/glossary/lifecycle-and-status-terms",
     "title": "Lifecycle & Status Terms",
     "category": "FAQs, Help & Glossary",
     "parent": "/faq",
@@ -5323,15 +5325,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Definitions for Available, Allocated, Under Maintenance, Retired, and Dead Assets. Explore verified capabilities in The Magic Tracker for Operations.",
     "h1": "Lifecycle & Status Terms",
     "relatedSlugs": [
-      "/faq/security-and-privacy",
-      "/faq/api-and-integrations",
-      "/faq/android-app-scanning",
-      "/faq/cancellation-and-exports"
+      "/faq/security-and-data-protection-faq",
+      "/faq/api-and-integrations-faq",
+      "/faq/android-app-and-field-scanning-faq",
+      "/faq/cancellation-and-data-export-faq"
     ]
   },
   {
     "num": 254,
-    "slug": "/glossary/allocation-handover-terms",
+    "slug": "/glossary/allocation-and-handover-terms",
     "title": "Allocation & Handover Terms",
     "category": "FAQs, Help & Glossary",
     "parent": "/faq",
@@ -5344,15 +5346,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Definitions for Allocation, Handover, Acknowledgement, Transfer, and Exit Clearance. Explore verified capabilities in The Magic Tracker for HR & IT.",
     "h1": "Allocation & Handover Terms",
     "relatedSlugs": [
-      "/faq/api-and-integrations",
-      "/faq/android-app-scanning",
-      "/faq/cancellation-and-exports",
+      "/faq/api-and-integrations-faq",
+      "/faq/android-app-and-field-scanning-faq",
+      "/faq/cancellation-and-data-export-faq",
       "/glossary"
     ]
   },
   {
     "num": 255,
-    "slug": "/glossary/maintenance-repair-terms",
+    "slug": "/glossary/maintenance-and-repair-terms",
     "title": "Maintenance & Repair Terms",
     "category": "FAQs, Help & Glossary",
     "parent": "/faq",
@@ -5365,15 +5367,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Definitions for Preventive Maintenance, Overdue Alert, Repair Priority, and Estimate. Explore verified capabilities in The Magic Tracker for Maintenance.",
     "h1": "Maintenance & Repair Terms",
     "relatedSlugs": [
-      "/faq/android-app-scanning",
-      "/faq/cancellation-and-exports",
+      "/faq/android-app-and-field-scanning-faq",
+      "/faq/cancellation-and-data-export-faq",
       "/glossary",
-      "/glossary/asset-register-terms"
+      "/glossary/asset-register-and-tagging-terms"
     ]
   },
   {
     "num": 256,
-    "slug": "/glossary/audit-verification-terms",
+    "slug": "/glossary/audit-and-verification-terms",
     "title": "Audit & Verification Terms",
     "category": "FAQs, Help & Glossary",
     "parent": "/faq",
@@ -5386,15 +5388,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Definitions for Audit Cycle, Field Audit, Discrepancy, and Activity Log. Explore verified capabilities in The Magic Tracker for Auditors.",
     "h1": "Audit & Verification Terms",
     "relatedSlugs": [
-      "/faq/cancellation-and-exports",
+      "/faq/cancellation-and-data-export-faq",
       "/glossary",
-      "/glossary/asset-register-terms",
-      "/glossary/lifecycle-status-terms"
+      "/glossary/asset-register-and-tagging-terms",
+      "/glossary/lifecycle-and-status-terms"
     ]
   },
   {
     "num": 257,
-    "slug": "/glossary/depreciation-financial-terms",
+    "slug": "/glossary/depreciation-and-financial-terms",
     "title": "Depreciation & Financial Terms",
     "category": "FAQs, Help & Glossary",
     "parent": "/faq",
@@ -5408,14 +5410,14 @@ export const ALL_PAGES: PageEntry[] = [
     "h1": "Depreciation & Financial Terms",
     "relatedSlugs": [
       "/glossary",
-      "/glossary/asset-register-terms",
-      "/glossary/lifecycle-status-terms",
-      "/glossary/allocation-handover-terms"
+      "/glossary/asset-register-and-tagging-terms",
+      "/glossary/lifecycle-and-status-terms",
+      "/glossary/allocation-and-handover-terms"
     ]
   },
   {
     "num": 258,
-    "slug": "/glossary/consumables-procurement-terms",
+    "slug": "/glossary/consumables-and-procurement-terms",
     "title": "Consumables & Procurement Terms",
     "category": "FAQs, Help & Glossary",
     "parent": "/faq",
@@ -5428,36 +5430,36 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Definitions for Consumable, Stock Threshold, Reorder Level, Vendor, and Procurement. Explore verified capabilities in The Magic Tracker for Procurement.",
     "h1": "Consumables & Procurement Terms",
     "relatedSlugs": [
-      "/glossary/asset-register-terms",
-      "/glossary/lifecycle-status-terms",
-      "/glossary/allocation-handover-terms",
-      "/glossary/maintenance-repair-terms"
+      "/glossary/asset-register-and-tagging-terms",
+      "/glossary/lifecycle-and-status-terms",
+      "/glossary/allocation-and-handover-terms",
+      "/glossary/maintenance-and-repair-terms"
     ]
   },
   {
     "num": 259,
-    "slug": "/glossary/access-security-terms",
+    "slug": "/glossary/access-control-and-security-terms",
     "title": "Access Control & Security Terms",
     "category": "FAQs, Help & Glossary",
     "parent": "/faq",
-    "purpose": "Definitions for Organization Isolation, RBAC, Bcrypt Hash, and Known Devices",
+    "purpose": "Definitions for Organization Isolation, Role-based access, One-way hashing Hash, and Known Devices",
     "audience": "Security",
     "intent": "Glossary",
     "source": "https://themagictracker.com/",
     "visual": "Term Cards",
     "seoTitle": "Access Control & Security Terms | The Magic Tracker",
-    "metaDescription": "Definitions for Organization Isolation, RBAC, Bcrypt Hash, and Known Devices. Explore verified capabilities in The Magic Tracker for Security.",
+    "metaDescription": "Definitions for Organization Isolation, Role-based access, One-way hashing Hash, and Known Devices. Explore verified capabilities in The Magic Tracker for Security.",
     "h1": "Access Control & Security Terms",
     "relatedSlugs": [
-      "/glossary/lifecycle-status-terms",
-      "/glossary/allocation-handover-terms",
-      "/glossary/maintenance-repair-terms",
-      "/glossary/audit-verification-terms"
+      "/glossary/lifecycle-and-status-terms",
+      "/glossary/allocation-and-handover-terms",
+      "/glossary/maintenance-and-repair-terms",
+      "/glossary/audit-and-verification-terms"
     ]
   },
   {
     "num": 260,
-    "slug": "/glossary/api-integration-terms",
+    "slug": "/glossary/api-and-integration-terms",
     "title": "API & Integration Terms",
     "category": "FAQs, Help & Glossary",
     "parent": "/faq",
@@ -5470,16 +5472,16 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Definitions for REST API, API Key, SMTP, HR Sync, and Webhook Callback. Explore verified capabilities in The Magic Tracker for Developers.",
     "h1": "API & Integration Terms",
     "relatedSlugs": [
-      "/glossary/allocation-handover-terms",
-      "/glossary/maintenance-repair-terms",
-      "/glossary/audit-verification-terms",
-      "/glossary/depreciation-financial-terms"
+      "/glossary/allocation-and-handover-terms",
+      "/glossary/maintenance-and-repair-terms",
+      "/glossary/audit-and-verification-terms",
+      "/glossary/depreciation-and-financial-terms"
     ]
   },
   {
     "num": 261,
     "slug": "/pricing",
-    "title": "Pricing & Plans \u2014 Simple Plans That Grow With You",
+    "title": "Pricing",
     "category": "Pricing, Plans & Conversion Pages",
     "parent": "/pricing",
     "purpose": "Overview of Beginner (Free), Pro, and Premium plans with Monthly/Yearly toggle",
@@ -5487,20 +5489,20 @@ export const ALL_PAGES: PageEntry[] = [
     "intent": "Commercial",
     "source": "https://themagictracker.com/#pricing",
     "visual": "Interactive Plan Cards",
-    "seoTitle": "Pricing & Plans \u2014 Simple Plans That Grow With You | The Magic Tracker",
+    "seoTitle": "Pricing | The Magic Tracker",
     "metaDescription": "Overview of Beginner (Free), Pro, and Premium plans with Monthly/Yearly toggle. Explore verified capabilities in The Magic Tracker for Buyers & Admins.",
-    "h1": "Pricing & Plans \u2014 Simple Plans That Grow With You",
+    "h1": "Pricing",
     "relatedSlugs": [
       "/login",
-      "/login/another-way",
+      "/login/sign-in-another-way",
       "/forgot-password",
-      "/setup/import"
+      "/setup/initial-spreadsheet-import-setup"
     ]
   },
   {
     "num": 262,
-    "slug": "/pricing/beginner",
-    "title": "Beginner Plan (Free)",
+    "slug": "/pricing/free-plan",
+    "title": "Free Plan",
     "category": "Pricing, Plans & Conversion Pages",
     "parent": "/pricing",
     "purpose": "Details of the free Beginner plan for small organizations getting started",
@@ -5508,19 +5510,19 @@ export const ALL_PAGES: PageEntry[] = [
     "intent": "Commercial",
     "source": "https://themagictracker.com/signup",
     "visual": "Beginner Plan Card",
-    "seoTitle": "Beginner Plan (Free) | The Magic Tracker",
+    "seoTitle": "Free Plan | The Magic Tracker",
     "metaDescription": "Details of the free Beginner plan for small organizations getting started. Explore verified capabilities in The Magic Tracker for Small Teams.",
-    "h1": "Beginner Plan (Free)",
+    "h1": "Free Plan",
     "relatedSlugs": [
-      "/login/another-way",
+      "/login/sign-in-another-way",
       "/forgot-password",
-      "/setup/import",
-      "/compare"
+      "/setup/initial-spreadsheet-import-setup",
+      "/the-magic-tracker-vs-spreadsheets-vs-cmms"
     ]
   },
   {
     "num": 263,
-    "slug": "/pricing/pro",
+    "slug": "/pricing/pro-plan",
     "title": "Pro Plan",
     "category": "Pricing, Plans & Conversion Pages",
     "parent": "/pricing",
@@ -5534,14 +5536,14 @@ export const ALL_PAGES: PageEntry[] = [
     "h1": "Pro Plan",
     "relatedSlugs": [
       "/forgot-password",
-      "/setup/import",
-      "/compare",
+      "/setup/initial-spreadsheet-import-setup",
+      "/the-magic-tracker-vs-spreadsheets-vs-cmms",
       "/pricing"
     ]
   },
   {
     "num": 264,
-    "slug": "/pricing/premium",
+    "slug": "/pricing/premium-plan",
     "title": "Premium Plan",
     "category": "Pricing, Plans & Conversion Pages",
     "parent": "/pricing",
@@ -5554,15 +5556,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Details of the Premium plan for large operations needing every feature without limits. Explore verified capabilities in The Magic Tracker for Large Operations.",
     "h1": "Premium Plan",
     "relatedSlugs": [
-      "/setup/import",
-      "/compare",
+      "/setup/initial-spreadsheet-import-setup",
+      "/the-magic-tracker-vs-spreadsheets-vs-cmms",
       "/pricing",
-      "/pricing/beginner"
+      "/pricing/free-plan"
     ]
   },
   {
     "num": 265,
-    "slug": "/pricing/compare",
+    "slug": "/pricing/plan-feature-comparison",
     "title": "Plan Feature Comparison",
     "category": "Pricing, Plans & Conversion Pages",
     "parent": "/pricing",
@@ -5575,37 +5577,37 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Side-by-side comparison of Beginner, Pro, and Premium capabilities and limits. Explore verified capabilities in The Magic Tracker for Evaluators.",
     "h1": "Plan Feature Comparison",
     "relatedSlugs": [
-      "/compare",
+      "/the-magic-tracker-vs-spreadsheets-vs-cmms",
       "/pricing",
-      "/pricing/beginner",
-      "/pricing/pro"
+      "/pricing/free-plan",
+      "/pricing/pro-plan"
     ]
   },
   {
     "num": 266,
-    "slug": "/pricing/billing-cycles",
-    "title": "Monthly vs. Yearly Billing",
+    "slug": "/pricing/monthly-vs-yearly-billing",
+    "title": "Monthly Vs. Yearly Billing",
     "category": "Pricing, Plans & Conversion Pages",
     "parent": "/pricing",
     "purpose": "Explain monthly and yearly billing cycles, upgrades, and downgrades",
     "audience": "Finance & Buyers",
     "intent": "Commercial",
-    "source": "https://themagictracker.com/terms",
+    "source": "https://themagictracker.com/terms-of-service",
     "visual": "Billing Toggle Card",
-    "seoTitle": "Monthly vs. Yearly Billing | The Magic Tracker",
+    "seoTitle": "Monthly Vs. Yearly Billing | The Magic Tracker",
     "metaDescription": "Explain monthly and yearly billing cycles, upgrades, and downgrades. Explore verified capabilities in The Magic Tracker for Finance & Buyers.",
-    "h1": "Monthly vs. Yearly Billing",
+    "h1": "Monthly Vs. Yearly Billing",
     "relatedSlugs": [
       "/pricing",
-      "/pricing/beginner",
-      "/pricing/pro",
-      "/pricing/premium"
+      "/pricing/free-plan",
+      "/pricing/pro-plan",
+      "/pricing/premium-plan"
     ]
   },
   {
     "num": 267,
-    "slug": "/pricing/enterprise",
-    "title": "Custom Plans for Larger Organizations",
+    "slug": "/pricing/custom-plans-for-larger-organizations",
+    "title": "Custom Plans For Larger Organizations",
     "category": "Pricing, Plans & Conversion Pages",
     "parent": "/pricing",
     "purpose": "How larger organizations request tailored plans via support@1xl.com",
@@ -5613,19 +5615,19 @@ export const ALL_PAGES: PageEntry[] = [
     "intent": "Commercial",
     "source": "https://themagictracker.com/contact",
     "visual": "Enterprise CTA Card",
-    "seoTitle": "Custom Plans for Larger Organizations | The Magic Tracker",
+    "seoTitle": "Custom Plans For Larger Organizations | The Magic Tracker",
     "metaDescription": "How larger organizations request tailored plans via support@1xl.com. Explore verified capabilities in The Magic Tracker for Enterprise Buyers.",
-    "h1": "Custom Plans for Larger Organizations",
+    "h1": "Custom Plans For Larger Organizations",
     "relatedSlugs": [
-      "/pricing/beginner",
-      "/pricing/pro",
-      "/pricing/premium",
-      "/pricing/compare"
+      "/pricing/free-plan",
+      "/pricing/pro-plan",
+      "/pricing/premium-plan",
+      "/pricing/plan-feature-comparison"
     ]
   },
   {
     "num": 268,
-    "slug": "/pricing/limits",
+    "slug": "/pricing/plan-limits-and-quotas-explained",
     "title": "Plan Limits & Quotas Explained",
     "category": "Pricing, Plans & Conversion Pages",
     "parent": "/pricing",
@@ -5638,16 +5640,16 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Explain maxAssets, maxUsers, maxLocations, and qrBatchLimit across tiers. Explore verified capabilities in The Magic Tracker for Workspace Admins.",
     "h1": "Plan Limits & Quotas Explained",
     "relatedSlugs": [
-      "/pricing/pro",
-      "/pricing/premium",
-      "/pricing/compare",
-      "/pricing/billing-cycles"
+      "/pricing/pro-plan",
+      "/pricing/premium-plan",
+      "/pricing/plan-feature-comparison",
+      "/pricing/monthly-vs-yearly-billing"
     ]
   },
   {
     "num": 269,
     "slug": "/signup",
-    "title": "Get Started Free \u2014 Select Your Plan",
+    "title": "Signup",
     "category": "Pricing, Plans & Conversion Pages",
     "parent": "/pricing",
     "purpose": "Interactive plan selection entry point to start your organization workspace",
@@ -5655,41 +5657,41 @@ export const ALL_PAGES: PageEntry[] = [
     "intent": "Transactional",
     "source": "https://themagictracker.com/signup",
     "visual": "Plan Selector UI",
-    "seoTitle": "Get Started Free \u2014 Select Your Plan | The Magic Tracker",
+    "seoTitle": "Signup | The Magic Tracker",
     "metaDescription": "Interactive plan selection entry point to start your organization workspace. Explore verified capabilities in The Magic Tracker for New Customers.",
-    "h1": "Get Started Free \u2014 Select Your Plan",
+    "h1": "Signup",
     "relatedSlugs": [
-      "/pricing/premium",
-      "/pricing/compare",
-      "/pricing/billing-cycles",
-      "/pricing/enterprise"
+      "/pricing/premium-plan",
+      "/pricing/plan-feature-comparison",
+      "/pricing/monthly-vs-yearly-billing",
+      "/pricing/custom-plans-for-larger-organizations"
     ]
   },
   {
     "num": 270,
-    "slug": "/signup/create",
+    "slug": "/signup/create-your-organization",
     "title": "Create Your Organization",
     "category": "Pricing, Plans & Conversion Pages",
     "parent": "/pricing",
     "purpose": "Organization creation guide and onboarding entry point",
     "audience": "New Admins",
     "intent": "Transactional",
-    "source": "https://themagictracker.com/signup/create",
+    "source": "https://themagictracker.com/signup/create-your-organization",
     "visual": "Org Creation Preview",
     "seoTitle": "Create Your Organization | The Magic Tracker",
     "metaDescription": "Organization creation guide and onboarding entry point. Explore verified capabilities in The Magic Tracker for New Admins.",
     "h1": "Create Your Organization",
     "relatedSlugs": [
-      "/pricing/compare",
-      "/pricing/billing-cycles",
-      "/pricing/enterprise",
-      "/pricing/limits"
+      "/pricing/plan-feature-comparison",
+      "/pricing/monthly-vs-yearly-billing",
+      "/pricing/custom-plans-for-larger-organizations",
+      "/pricing/plan-limits-and-quotas-explained"
     ]
   },
   {
     "num": 271,
     "slug": "/login",
-    "title": "Sign In to The Magic Tracker",
+    "title": "Login",
     "category": "Pricing, Plans & Conversion Pages",
     "parent": "/pricing",
     "purpose": "Workspace sign-in entry point and organization switcher overview",
@@ -5697,41 +5699,41 @@ export const ALL_PAGES: PageEntry[] = [
     "intent": "Navigational",
     "source": "https://themagictracker.com/login",
     "visual": "Sign-In Card",
-    "seoTitle": "Sign In to The Magic Tracker",
+    "seoTitle": "Login | The Magic Tracker",
     "metaDescription": "Workspace sign-in entry point and organization switcher overview. Explore verified capabilities in The Magic Tracker for Existing Users.",
-    "h1": "Sign In to The Magic Tracker",
+    "h1": "Login",
     "relatedSlugs": [
-      "/pricing/billing-cycles",
-      "/pricing/enterprise",
-      "/pricing/limits",
+      "/pricing/monthly-vs-yearly-billing",
+      "/pricing/custom-plans-for-larger-organizations",
+      "/pricing/plan-limits-and-quotas-explained",
       "/signup"
     ]
   },
   {
     "num": 272,
-    "slug": "/login/another-way",
+    "slug": "/login/sign-in-another-way",
     "title": "Sign In Another Way",
     "category": "Pricing, Plans & Conversion Pages",
     "parent": "/pricing",
     "purpose": "Email verification code and alternate sign-in methods",
     "audience": "Existing Users",
     "intent": "Navigational",
-    "source": "https://themagictracker.com/login/another-way",
+    "source": "https://themagictracker.com/login/sign-in-another-way",
     "visual": "Alternate Auth Card",
     "seoTitle": "Sign In Another Way | The Magic Tracker",
     "metaDescription": "Email verification code and alternate sign-in methods. Explore verified capabilities in The Magic Tracker for Existing Users.",
     "h1": "Sign In Another Way",
     "relatedSlugs": [
-      "/pricing/enterprise",
-      "/pricing/limits",
+      "/pricing/custom-plans-for-larger-organizations",
+      "/pricing/plan-limits-and-quotas-explained",
       "/signup",
-      "/signup/create"
+      "/signup/create-your-organization"
     ]
   },
   {
     "num": 273,
     "slug": "/forgot-password",
-    "title": "Reset Your Password",
+    "title": "Forgot Password",
     "category": "Pricing, Plans & Conversion Pages",
     "parent": "/pricing",
     "purpose": "Password recovery instructions and security notice",
@@ -5739,41 +5741,41 @@ export const ALL_PAGES: PageEntry[] = [
     "intent": "Support",
     "source": "https://themagictracker.com/forgot-password",
     "visual": "Reset Card",
-    "seoTitle": "Reset Your Password | The Magic Tracker",
+    "seoTitle": "Forgot Password | The Magic Tracker",
     "metaDescription": "Password recovery instructions and security notice. Explore verified capabilities in The Magic Tracker for Existing Users.",
-    "h1": "Reset Your Password",
+    "h1": "Forgot Password",
     "relatedSlugs": [
-      "/pricing/limits",
+      "/pricing/plan-limits-and-quotas-explained",
       "/signup",
-      "/signup/create",
+      "/signup/create-your-organization",
       "/login"
     ]
   },
   {
     "num": 274,
-    "slug": "/setup/import",
+    "slug": "/setup/initial-spreadsheet-import-setup",
     "title": "Initial Spreadsheet Import Setup",
     "category": "Pricing, Plans & Conversion Pages",
     "parent": "/pricing",
     "purpose": "Guided first-time import step after creating an organization",
     "audience": "New Admins",
     "intent": "Onboarding",
-    "source": "https://themagictracker.com/setup/import",
+    "source": "https://themagictracker.com/setup/initial-spreadsheet-import-setup",
     "visual": "Import Setup Card",
     "seoTitle": "Initial Spreadsheet Import Setup | The Magic Tracker",
     "metaDescription": "Guided first-time import step after creating an organization. Explore verified capabilities in The Magic Tracker for New Admins.",
     "h1": "Initial Spreadsheet Import Setup",
     "relatedSlugs": [
       "/signup",
-      "/signup/create",
+      "/signup/create-your-organization",
       "/login",
-      "/login/another-way"
+      "/login/sign-in-another-way"
     ]
   },
   {
     "num": 275,
-    "slug": "/compare",
-    "title": "The Magic Tracker vs. Spreadsheets vs. CMMS",
+    "slug": "/the-magic-tracker-vs-spreadsheets-vs-cmms",
+    "title": "The Magic Tracker Vs. Spreadsheets Vs. CMMS",
     "category": "Pricing, Plans & Conversion Pages",
     "parent": "/pricing",
     "purpose": "Full capability comparison showing where The Magic Tracker sits in between",
@@ -5781,20 +5783,20 @@ export const ALL_PAGES: PageEntry[] = [
     "intent": "Commercial",
     "source": "https://themagictracker.com/",
     "visual": "10-Row Comparison",
-    "seoTitle": "The Magic Tracker vs. Spreadsheets vs. CMMS",
+    "seoTitle": "The Magic Tracker Vs. Spreadsheets Vs. CMMS | The Magic Tracker",
     "metaDescription": "Full capability comparison showing where The Magic Tracker sits in between. Explore verified capabilities in The Magic Tracker for Evaluators.",
-    "h1": "The Magic Tracker vs. Spreadsheets vs. CMMS",
+    "h1": "The Magic Tracker Vs. Spreadsheets Vs. CMMS",
     "relatedSlugs": [
-      "/signup/create",
+      "/signup/create-your-organization",
       "/login",
-      "/login/another-way",
+      "/login/sign-in-another-way",
       "/forgot-password"
     ]
   },
   {
     "num": 276,
     "slug": "/contact",
-    "title": "Contact & Support",
+    "title": "Contact",
     "category": "Support, Contact & Legal Pages",
     "parent": "/contact",
     "purpose": "Send a support request to our team through a guided form",
@@ -5802,19 +5804,19 @@ export const ALL_PAGES: PageEntry[] = [
     "intent": "Transactional / Support",
     "source": "https://themagictracker.com/contact",
     "visual": "Contact Form & Card",
-    "seoTitle": "Contact & Support | The Magic Tracker",
+    "seoTitle": "Contact | The Magic Tracker",
     "metaDescription": "Send a support request to our team through a guided form. Explore verified capabilities in The Magic Tracker for All Visitors.",
-    "h1": "Contact & Support",
+    "h1": "Contact",
     "relatedSlugs": [
-      "/legal/data-isolation",
-      "/legal/ai-disclosure",
-      "/legal/security-reporting",
-      "/support/tickets"
+      "/legal-centre/organization-data-isolation-policy",
+      "/legal-centre/ai-assisted-features-disclosure",
+      "/legal-centre/security-and-vulnerability-reporting",
+      "/support/support-categories-and-ticketing"
     ]
   },
   {
     "num": 277,
-    "slug": "/support/tickets",
+    "slug": "/support/support-categories-and-ticketing",
     "title": "Support Categories & Ticketing",
     "category": "Support, Contact & Legal Pages",
     "parent": "/contact",
@@ -5827,36 +5829,36 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Overview of General, Technical Issue, Billing, Feature Request, and Account support. Explore verified capabilities in The Magic Tracker for Customers.",
     "h1": "Support Categories & Ticketing",
     "relatedSlugs": [
-      "/legal/ai-disclosure",
-      "/legal/security-reporting",
+      "/legal-centre/ai-assisted-features-disclosure",
+      "/legal-centre/security-and-vulnerability-reporting",
       "/contact",
-      "/support/android-install"
+      "/support/android-app-installation-help"
     ]
   },
   {
     "num": 278,
-    "slug": "/support/android-install",
+    "slug": "/support/android-app-installation-help",
     "title": "Android App Installation Help",
     "category": "Support, Contact & Legal Pages",
     "parent": "/contact",
     "purpose": "Step-by-step help for enabling browser installs and updating the Android app",
     "audience": "Field Staff",
     "intent": "Support",
-    "source": "https://themagictracker.com/get-the-app",
+    "source": "https://themagictracker.com/get-the-android-field-app",
     "visual": "Install Steps",
     "seoTitle": "Android App Installation Help | The Magic Tracker",
     "metaDescription": "Step-by-step help for enabling browser installs and updating the Android app. Explore verified capabilities in The Magic Tracker for Field Staff.",
     "h1": "Android App Installation Help",
     "relatedSlugs": [
-      "/legal/security-reporting",
+      "/legal-centre/security-and-vulnerability-reporting",
       "/contact",
-      "/support/tickets",
-      "/support/browser-scanning"
+      "/support/support-categories-and-ticketing",
+      "/support/browser-qr-scanning-compatibility"
     ]
   },
   {
     "num": 279,
-    "slug": "/support/browser-scanning",
+    "slug": "/support/browser-qr-scanning-compatibility",
     "title": "Browser QR Scanning Compatibility",
     "category": "Support, Contact & Legal Pages",
     "parent": "/contact",
@@ -5870,119 +5872,119 @@ export const ALL_PAGES: PageEntry[] = [
     "h1": "Browser QR Scanning Compatibility",
     "relatedSlugs": [
       "/contact",
-      "/support/tickets",
-      "/support/android-install",
-      "/privacy"
+      "/support/support-categories-and-ticketing",
+      "/support/android-app-installation-help",
+      "/privacy-policy"
     ]
   },
   {
     "num": 280,
-    "slug": "/privacy",
+    "slug": "/privacy-policy",
     "title": "Privacy Policy",
     "category": "Support, Contact & Legal Pages",
     "parent": "/contact",
     "purpose": "Verified Privacy Policy effective 15 October 2026",
     "audience": "All Visitors",
     "intent": "Legal",
-    "source": "https://themagictracker.com/privacy",
+    "source": "https://themagictracker.com/privacy-policy",
     "visual": "Legal Document Layout",
     "seoTitle": "Privacy Policy | The Magic Tracker",
     "metaDescription": "Verified Privacy Policy effective 15 October 2026. Explore verified capabilities in The Magic Tracker for All Visitors.",
     "h1": "Privacy Policy",
     "relatedSlugs": [
-      "/support/tickets",
-      "/support/android-install",
-      "/support/browser-scanning",
-      "/terms"
+      "/support/support-categories-and-ticketing",
+      "/support/android-app-installation-help",
+      "/support/browser-qr-scanning-compatibility",
+      "/terms-of-service"
     ]
   },
   {
     "num": 281,
-    "slug": "/terms",
-    "title": "Terms of Service",
+    "slug": "/terms-of-service",
+    "title": "Terms Of Service",
     "category": "Support, Contact & Legal Pages",
     "parent": "/contact",
     "purpose": "Verified Terms of Service effective 15 October 2026",
     "audience": "All Visitors",
     "intent": "Legal",
-    "source": "https://themagictracker.com/terms",
+    "source": "https://themagictracker.com/terms-of-service",
     "visual": "Legal Document Layout",
-    "seoTitle": "Terms of Service | The Magic Tracker",
+    "seoTitle": "Terms Of Service | The Magic Tracker",
     "metaDescription": "Verified Terms of Service effective 15 October 2026. Explore verified capabilities in The Magic Tracker for All Visitors.",
-    "h1": "Terms of Service",
+    "h1": "Terms Of Service",
     "relatedSlugs": [
-      "/support/android-install",
-      "/support/browser-scanning",
-      "/privacy",
-      "/cookies"
+      "/support/android-app-installation-help",
+      "/support/browser-qr-scanning-compatibility",
+      "/privacy-policy",
+      "/cookie-and-storage-policy"
     ]
   },
   {
     "num": 282,
-    "slug": "/cookies",
+    "slug": "/cookie-and-storage-policy",
     "title": "Cookie & Storage Policy",
     "category": "Support, Contact & Legal Pages",
     "parent": "/contact",
     "purpose": "Verified Cookie Policy explaining mt_files and local browser storage",
     "audience": "All Visitors",
     "intent": "Legal",
-    "source": "https://themagictracker.com/cookies",
+    "source": "https://themagictracker.com/cookie-and-storage-policy",
     "visual": "Storage Table",
     "seoTitle": "Cookie & Storage Policy | The Magic Tracker",
     "metaDescription": "Verified Cookie Policy explaining mt_files and local browser storage. Explore verified capabilities in The Magic Tracker for All Visitors.",
     "h1": "Cookie & Storage Policy",
     "relatedSlugs": [
-      "/support/browser-scanning",
-      "/privacy",
-      "/terms",
-      "/legal/data-isolation"
+      "/support/browser-qr-scanning-compatibility",
+      "/privacy-policy",
+      "/terms-of-service",
+      "/legal-centre/organization-data-isolation-policy"
     ]
   },
   {
     "num": 283,
-    "slug": "/legal/data-isolation",
+    "slug": "/legal-centre/organization-data-isolation-policy",
     "title": "Organization Data Isolation Policy",
     "category": "Support, Contact & Legal Pages",
     "parent": "/contact",
     "purpose": "How server-side tenant checks isolate every organization's records",
     "audience": "Security & Legal",
     "intent": "Legal / Trust",
-    "source": "https://themagictracker.com/privacy",
+    "source": "https://themagictracker.com/privacy-policy",
     "visual": "Isolation Diagram",
     "seoTitle": "Organization Data Isolation Policy | The Magic Tracker",
     "metaDescription": "How server-side tenant checks isolate every organization's records. Explore verified capabilities in The Magic Tracker for Security & Legal.",
     "h1": "Organization Data Isolation Policy",
     "relatedSlugs": [
-      "/privacy",
-      "/terms",
-      "/cookies",
-      "/legal/ai-disclosure"
+      "/privacy-policy",
+      "/terms-of-service",
+      "/cookie-and-storage-policy",
+      "/legal-centre/ai-assisted-features-disclosure"
     ]
   },
   {
     "num": 284,
-    "slug": "/legal/ai-disclosure",
+    "slug": "/legal-centre/ai-assisted-features-disclosure",
     "title": "AI-Assisted Features Disclosure",
     "category": "Support, Contact & Legal Pages",
     "parent": "/contact",
     "purpose": "Disclosure of optional OpenAI-assisted invoice suggestions and human review",
     "audience": "Legal & Admins",
     "intent": "Legal",
-    "source": "https://themagictracker.com/terms",
+    "source": "https://themagictracker.com/terms-of-service",
     "visual": "AI Notice Card",
     "seoTitle": "AI-Assisted Features Disclosure | The Magic Tracker",
     "metaDescription": "Disclosure of optional OpenAI-assisted invoice suggestions and human review. Explore verified capabilities in The Magic Tracker for Legal & Admins.",
     "h1": "AI-Assisted Features Disclosure",
     "relatedSlugs": [
-      "/terms",
-      "/cookies",
-      "/legal/data-isolation",
-      "/legal/security-reporting"
+      "/terms-of-service",
+      "/cookie-and-storage-policy",
+      "/legal-centre/organization-data-isolation-policy",
+      "/legal-centre/security-and-vulnerability-reporting"
     ]
   },
   {
     "num": 285,
-    "slug": "/legal/security-reporting",
+    "slug": "/legal-centre/security-and-vulnerability-reporting",
     "title": "Security & Vulnerability Reporting",
     "category": "Support, Contact & Legal Pages",
     "parent": "/contact",
@@ -5995,16 +5997,16 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "How to report security concerns to support@1xl.com responsibly. Explore verified capabilities in The Magic Tracker for Security Researchers.",
     "h1": "Security & Vulnerability Reporting",
     "relatedSlugs": [
-      "/cookies",
-      "/legal/data-isolation",
-      "/legal/ai-disclosure",
+      "/cookie-and-storage-policy",
+      "/legal-centre/organization-data-isolation-policy",
+      "/legal-centre/ai-assisted-features-disclosure",
       "/contact"
     ]
   },
   {
     "num": 286,
     "slug": "/roles",
-    "title": "User Roles & Workspace Settings",
+    "title": "Roles",
     "category": "Additional Verified Business & Role Pages",
     "parent": "/roles",
     "purpose": "Overview of verified user roles and organization administration settings",
@@ -6012,19 +6014,19 @@ export const ALL_PAGES: PageEntry[] = [
     "intent": "Informational",
     "source": "https://themagictracker.com/",
     "visual": "Roles Overview Grid",
-    "seoTitle": "User Roles & Workspace Settings | The Magic Tracker",
+    "seoTitle": "Roles | The Magic Tracker",
     "metaDescription": "Overview of verified user roles and organization administration settings. Explore verified capabilities in The Magic Tracker for Workspace Admins.",
-    "h1": "User Roles & Workspace Settings",
+    "h1": "Roles",
     "relatedSlugs": [
-      "/admin-guide/branding-appearance",
-      "/admin-guide/login-security",
+      "/admin-guide/branding-and-appearance-settings",
+      "/admin-guide/login-and-security-settings",
       "/admin-guide/notification-settings",
       "/admin-guide/cost-approval-settings"
     ]
   },
   {
     "num": 287,
-    "slug": "/roles/admin",
+    "slug": "/roles/organization-admin-role",
     "title": "Organization Admin Role",
     "category": "Additional Verified Business & Role Pages",
     "parent": "/roles",
@@ -6037,15 +6039,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Full control over organization settings, users, roles, billing, and data. Explore verified capabilities in The Magic Tracker for Admins.",
     "h1": "Organization Admin Role",
     "relatedSlugs": [
-      "/admin-guide/login-security",
+      "/admin-guide/login-and-security-settings",
       "/admin-guide/notification-settings",
       "/admin-guide/cost-approval-settings",
-      "/admin-guide/approval-limits"
+      "/admin-guide/approval-limit-settings"
     ]
   },
   {
     "num": 288,
-    "slug": "/roles/manager",
+    "slug": "/roles/manager-role",
     "title": "Manager Role",
     "category": "Additional Verified Business & Role Pages",
     "parent": "/roles",
@@ -6060,13 +6062,13 @@ export const ALL_PAGES: PageEntry[] = [
     "relatedSlugs": [
       "/admin-guide/notification-settings",
       "/admin-guide/cost-approval-settings",
-      "/admin-guide/approval-limits",
+      "/admin-guide/approval-limit-settings",
       "/admin-guide/depreciation-settings"
     ]
   },
   {
     "num": 289,
-    "slug": "/roles/staff",
+    "slug": "/roles/staff-and-employee-role",
     "title": "Staff & Employee Role",
     "category": "Additional Verified Business & Role Pages",
     "parent": "/roles",
@@ -6080,14 +6082,14 @@ export const ALL_PAGES: PageEntry[] = [
     "h1": "Staff & Employee Role",
     "relatedSlugs": [
       "/admin-guide/cost-approval-settings",
-      "/admin-guide/approval-limits",
+      "/admin-guide/approval-limit-settings",
       "/admin-guide/depreciation-settings",
-      "/admin-guide/backup-export"
+      "/admin-guide/backup-and-export-settings"
     ]
   },
   {
     "num": 290,
-    "slug": "/roles/technician",
+    "slug": "/roles/technician-role",
     "title": "Technician Role",
     "category": "Additional Verified Business & Role Pages",
     "parent": "/roles",
@@ -6100,15 +6102,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Execute preventive maintenance, update repair progress, and log checklists. Explore verified capabilities in The Magic Tracker for Technicians.",
     "h1": "Technician Role",
     "relatedSlugs": [
-      "/admin-guide/approval-limits",
+      "/admin-guide/approval-limit-settings",
       "/admin-guide/depreciation-settings",
-      "/admin-guide/backup-export",
-      "/admin-guide/system-info"
+      "/admin-guide/backup-and-export-settings",
+      "/admin-guide/system-info-and-diagnostics"
     ]
   },
   {
     "num": 291,
-    "slug": "/roles/auditor",
+    "slug": "/roles/auditor-role",
     "title": "Auditor Role",
     "category": "Additional Verified Business & Role Pages",
     "parent": "/roles",
@@ -6122,14 +6124,14 @@ export const ALL_PAGES: PageEntry[] = [
     "h1": "Auditor Role",
     "relatedSlugs": [
       "/admin-guide/depreciation-settings",
-      "/admin-guide/backup-export",
-      "/admin-guide/system-info",
+      "/admin-guide/backup-and-export-settings",
+      "/admin-guide/system-info-and-diagnostics",
       "/roles"
     ]
   },
   {
     "num": 292,
-    "slug": "/admin-guide/general-settings",
+    "slug": "/admin-guide/general-organization-settings",
     "title": "General Organization Settings",
     "category": "Additional Verified Business & Role Pages",
     "parent": "/roles",
@@ -6142,15 +6144,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Configure organization name, currency, locale, and date formatting. Explore verified capabilities in The Magic Tracker for Admins.",
     "h1": "General Organization Settings",
     "relatedSlugs": [
-      "/admin-guide/backup-export",
-      "/admin-guide/system-info",
+      "/admin-guide/backup-and-export-settings",
+      "/admin-guide/system-info-and-diagnostics",
       "/roles",
-      "/roles/admin"
+      "/roles/organization-admin-role"
     ]
   },
   {
     "num": 293,
-    "slug": "/admin-guide/branding-appearance",
+    "slug": "/admin-guide/branding-and-appearance-settings",
     "title": "Branding & Appearance Settings",
     "category": "Additional Verified Business & Role Pages",
     "parent": "/roles",
@@ -6163,15 +6165,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Configure light/dark themes, 13 accent presets, custom hex, and density. Explore verified capabilities in The Magic Tracker for Admins.",
     "h1": "Branding & Appearance Settings",
     "relatedSlugs": [
-      "/admin-guide/system-info",
+      "/admin-guide/system-info-and-diagnostics",
       "/roles",
-      "/roles/admin",
-      "/roles/manager"
+      "/roles/organization-admin-role",
+      "/roles/manager-role"
     ]
   },
   {
     "num": 294,
-    "slug": "/admin-guide/login-security",
+    "slug": "/admin-guide/login-and-security-settings",
     "title": "Login & Security Settings",
     "category": "Additional Verified Business & Role Pages",
     "parent": "/roles",
@@ -6185,9 +6187,9 @@ export const ALL_PAGES: PageEntry[] = [
     "h1": "Login & Security Settings",
     "relatedSlugs": [
       "/roles",
-      "/roles/admin",
-      "/roles/manager",
-      "/roles/staff"
+      "/roles/organization-admin-role",
+      "/roles/manager-role",
+      "/roles/staff-and-employee-role"
     ]
   },
   {
@@ -6205,10 +6207,10 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Configure email and in-app alerts for assignments, maintenance, and approvals. Explore verified capabilities in The Magic Tracker for Admins.",
     "h1": "Notification Settings",
     "relatedSlugs": [
-      "/roles/admin",
-      "/roles/manager",
-      "/roles/staff",
-      "/roles/technician"
+      "/roles/organization-admin-role",
+      "/roles/manager-role",
+      "/roles/staff-and-employee-role",
+      "/roles/technician-role"
     ]
   },
   {
@@ -6226,15 +6228,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Configure when repair estimates and procurement require cost sign-off. Explore verified capabilities in The Magic Tracker for Finance & Admins.",
     "h1": "Cost Approval Settings",
     "relatedSlugs": [
-      "/roles/manager",
-      "/roles/staff",
-      "/roles/technician",
-      "/roles/auditor"
+      "/roles/manager-role",
+      "/roles/staff-and-employee-role",
+      "/roles/technician-role",
+      "/roles/auditor-role"
     ]
   },
   {
     "num": 297,
-    "slug": "/admin-guide/approval-limits",
+    "slug": "/admin-guide/approval-limit-settings",
     "title": "Approval Limit Settings",
     "category": "Additional Verified Business & Role Pages",
     "parent": "/roles",
@@ -6247,10 +6249,10 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Define monetary thresholds per role and company for multi-step approvals. Explore verified capabilities in The Magic Tracker for Finance & Admins.",
     "h1": "Approval Limit Settings",
     "relatedSlugs": [
-      "/roles/staff",
-      "/roles/technician",
-      "/roles/auditor",
-      "/admin-guide/general-settings"
+      "/roles/staff-and-employee-role",
+      "/roles/technician-role",
+      "/roles/auditor-role",
+      "/admin-guide/general-organization-settings"
     ]
   },
   {
@@ -6268,15 +6270,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Configure organization-wide depreciation rules and category useful life. Explore verified capabilities in The Magic Tracker for Finance & Admins.",
     "h1": "Depreciation Settings",
     "relatedSlugs": [
-      "/roles/technician",
-      "/roles/auditor",
-      "/admin-guide/general-settings",
-      "/admin-guide/branding-appearance"
+      "/roles/technician-role",
+      "/roles/auditor-role",
+      "/admin-guide/general-organization-settings",
+      "/admin-guide/branding-and-appearance-settings"
     ]
   },
   {
     "num": 299,
-    "slug": "/admin-guide/backup-export",
+    "slug": "/admin-guide/backup-and-export-settings",
     "title": "Backup & Export Settings",
     "category": "Additional Verified Business & Role Pages",
     "parent": "/roles",
@@ -6289,15 +6291,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Generate full CSV and Excel exports for compliance and offline archival. Explore verified capabilities in The Magic Tracker for Admins.",
     "h1": "Backup & Export Settings",
     "relatedSlugs": [
-      "/roles/auditor",
-      "/admin-guide/general-settings",
-      "/admin-guide/branding-appearance",
-      "/admin-guide/login-security"
+      "/roles/auditor-role",
+      "/admin-guide/general-organization-settings",
+      "/admin-guide/branding-and-appearance-settings",
+      "/admin-guide/login-and-security-settings"
     ]
   },
   {
     "num": 300,
-    "slug": "/admin-guide/system-info",
+    "slug": "/admin-guide/system-info-and-diagnostics",
     "title": "System Info & Diagnostics",
     "category": "Additional Verified Business & Role Pages",
     "parent": "/roles",
@@ -6310,13 +6312,15 @@ export const ALL_PAGES: PageEntry[] = [
     "metaDescription": "Inspect workspace plan status, usage limits, and platform diagnostics. Explore verified capabilities in The Magic Tracker for Admins.",
     "h1": "System Info & Diagnostics",
     "relatedSlugs": [
-      "/admin-guide/general-settings",
-      "/admin-guide/branding-appearance",
-      "/admin-guide/login-security",
+      "/admin-guide/general-organization-settings",
+      "/admin-guide/branding-and-appearance-settings",
+      "/admin-guide/login-and-security-settings",
       "/admin-guide/notification-settings"
     ]
   }
 ];
+
+export const ALL_PAGES: PageEntry[] = [...BASE_PAGES, ...EXTENDED_PAGES];
 
 export const PAGE_BY_SLUG: Record<string, PageEntry> = Object.fromEntries(
   ALL_PAGES.map((p) => [p.slug, p])

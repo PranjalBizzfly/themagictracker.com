@@ -18,7 +18,7 @@ interface Panel {
 const PANELS: Record<IllustrationName, Panel> = {
   office: {
     label: "an example register of office equipment",
-    title: "Office equipment",
+    title: "Office Equipment",
     rows: [
       ["LT-0142 · Laptop", "Finance", "Assigned", "ok"],
       ["MN-0310 · Monitor", "Floor 2", "Available", "idle"],
@@ -28,7 +28,7 @@ const PANELS: Record<IllustrationName, Panel> = {
   },
   warehouse: {
     label: "an example of consumable stock levels",
-    title: "Consumable stock",
+    title: "Consumable Stock",
     rows: [
       ["Toner cartridges", "Reorder level 10", "6 left", "due"],
       ["Label rolls", "Reorder level 5", "18 left", "ok"],
@@ -38,7 +38,7 @@ const PANELS: Record<IllustrationName, Panel> = {
   },
   plant: {
     label: "an example service history for production equipment",
-    title: "Equipment service record",
+    title: "Equipment Service Record",
     rows: [
       ["Compressor", "Filter replacement", "Completed", "ok"],
       ["Conveyor", "Belt inspection", "Due Friday", "due"],
@@ -48,7 +48,7 @@ const PANELS: Record<IllustrationName, Panel> = {
   },
   clinic: {
     label: "an example calibration schedule for medical devices",
-    title: "Calibration schedule",
+    title: "Calibration Schedule",
     rows: [
       ["Infusion pump 04", "Ward B", "Due in 5 days", "due"],
       ["Patient monitor 02", "Ward A", "Up to date", "ok"],
@@ -58,7 +58,7 @@ const PANELS: Record<IllustrationName, Panel> = {
   },
   classroom: {
     label: "an example list of equipment allocated across a campus",
-    title: "Campus allocations",
+    title: "Campus Allocations",
     rows: [
       ["Tablet set A", "Science department", "Assigned", "ok"],
       ["Projector 12", "Room 204", "In use", "ok"],
@@ -68,7 +68,7 @@ const PANELS: Record<IllustrationName, Panel> = {
   },
   it: {
     label: "an example register of IT hardware",
-    title: "IT hardware",
+    title: "IT Hardware",
     rows: [
       ["LT-0207 · Laptop", "New starter", "Allocated", "ok"],
       ["LT-0198 · Laptop", "IT store", "Available", "idle"],
@@ -78,7 +78,7 @@ const PANELS: Record<IllustrationName, Panel> = {
   },
   scan: {
     label: "an example asset record opened from a QR label",
-    title: "Asset record · LT-0142",
+    title: "Asset Record · LT-0142",
     rows: [
       ["Assigned to", "Finance", "Assigned", "ok"],
       ["Location", "Head office, floor 2", "Recorded", "idle"],
@@ -88,7 +88,7 @@ const PANELS: Record<IllustrationName, Panel> = {
   },
   lifecycle: {
     label: "the stages of the asset lifecycle, from register to write off",
-    title: "Asset lifecycle",
+    title: "Asset Lifecycle",
     rows: [
       ["1 · Register and label", "Tag, serial, category", "Done", "ok"],
       ["2 · Allocate", "Person or department", "Done", "ok"],
@@ -98,7 +98,7 @@ const PANELS: Record<IllustrationName, Panel> = {
   },
   maintenance: {
     label: "an example preventive maintenance schedule",
-    title: "Maintenance schedule",
+    title: "Maintenance Schedule",
     rows: [
       ["Printer service", "Monthly", "In 2 days", "due"],
       ["HVAC filters", "Every 3 months", "In 5 days", "due"],
@@ -118,7 +118,7 @@ const PANELS: Record<IllustrationName, Panel> = {
   },
   audit: {
     label: "an example audit cycle with one item flagged for follow-up",
-    title: "Audit cycle",
+    title: "Audit Cycle",
     rows: [
       ["LT-0142 · Laptop", "Scanned on site", "Verified", "ok"],
       ["PR-0031 · Printer", "Scanned on site", "Verified", "ok"],
@@ -128,7 +128,7 @@ const PANELS: Record<IllustrationName, Panel> = {
   },
   network: {
     label: "the ways information moves in and out of the asset register",
-    title: "Data in and out",
+    title: "Data In And Out",
     rows: [
       ["Excel and CSV", "Import and export", "In · Out", "ok"],
       ["QR labels", "Print and scan", "In", "idle"],
@@ -174,7 +174,7 @@ export function Illustration({ name, compact = false }: { name: IllustrationName
 
 /* Chooses the picture for a content page; null means the page stays text-only. */
 export function illustrationFor(slug: string): IllustrationName | null {
-  if (/^\/(privacy|terms|cookies|contact|login|signup|register|forgot-password|pricing|sitemap)/.test(slug)) return null;
+  if (/^\/(privacy-policy|terms-of-service|cookie-and-storage-policy|contact|login|signup|register|forgot-password|pricing|sitemap)/.test(slug)) return null;
   const rules: [RegExp, IllustrationName][] = [
     [/qr|scan|label|android|get-the-app/, "scan"],
     [/health|clinic|hospital|medical|lab/, "clinic"],

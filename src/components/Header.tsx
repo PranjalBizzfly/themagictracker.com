@@ -2,15 +2,17 @@
 
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import { usePathname } from "next/navigation";
+import { ThemedLogo } from "@/components/ThemedLogo";
 import { ChevronDown, Menu, X, Search, ArrowRight } from "lucide-react";
-import { NAV_ITEMS } from "@/data/site";
+import { NAV_ITEMS, pageName } from "@/data/site";
+import { activeMenuId } from "@/data/navigation";
 import { SearchModal } from "./SearchModal";
 import { ThemeToggle } from "./ThemeToggle";
 
-/* Desktop navigation appears at xl (1280px). Below that the hamburger drawer
+/* Desktop navigation appears at 2xl (1536px). Below that the hamburger drawer
    is used, because the full nav plus the action cluster does not fit. */
-const DESKTOP_QUERY = "(min-width: 1280px)";
+const DESKTOP_QUERY = "(min-width: 1536px)";
 
 const focusRing =
   "outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-main)]";
@@ -22,10 +24,13 @@ const pillPrimary = `${pillBase} bg-[var(--acc-fill)] text-[var(--acc-fill-fg)] 
 
 const pillSecondary = `${pillBase} border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-primary)] hover:bg-[var(--bg-muted)] hover:border-[var(--border-strong)] hover:shadow-md hover:-translate-y-0.5 motion-reduce:hover:translate-y-0`;
 
-const navLink = `inline-flex items-center gap-1 px-2.5 py-2 rounded-full text-[15px] font-medium whitespace-nowrap transition-colors motion-reduce:transition-none ${focusRing}`;
+const navLink = `inline-flex items-center gap-1 px-2 py-2 rounded-full text-[14.5px] font-medium whitespace-nowrap transition-colors motion-reduce:transition-none ${focusRing}`;
 
 /* Hover background comes from the sliding pill, not each link. */
 const navIdle = "text-[var(--text-secondary)] hover:text-[var(--text-primary)]";
+/* The one menu that holds the page being read. */
+const navActive =
+  "relative text-[var(--accent-deep)] bg-[var(--accent-soft)] font-semibold after:absolute after:inset-x-2.5 after:bottom-0.5 after:h-0.5 after:rounded-full after:bg-[var(--accent)]";
 
 /* Mega menus stay open briefly after the pointer leaves, so diagonal moves
    toward a panel don't close it. */
@@ -34,6 +39,9 @@ const CLOSE_DELAY_MS = 140;
 const iconButton = `items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-primary)] hover:bg-[var(--bg-muted)] hover:border-[var(--border-strong)] transition-colors motion-reduce:transition-none shrink-0 ${focusRing}`;
 
 export function Header() {
+  const pathname = usePathname();
+  const activeId = activeMenuId(pathname);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -127,6 +135,11 @@ export function Header() {
     return () => mq.removeEventListener("change", onChange);
   }, []);
 
+  // Move focus into the drawer when it opens.
+  useEffect(() => {
+    if (mobileOpen) closeButtonRef.current?.focus();
+  }, [mobileOpen]);
+
   // Stop the page behind the open drawer from scrolling.
   useEffect(() => {
     if (!mobileOpen) return;
@@ -165,11 +178,8 @@ export function Header() {
             className={`flex min-h-11 items-center gap-1.5 min-[375px]:gap-2 shrink-0 min-w-0 rounded-lg group whitespace-nowrap ${focusRing}`}
             aria-label="The Magic Tracker Home"
           >
-            <Image
-              src="/logo.svg"
+            <ThemedLogo
               alt="The Magic Tracker logo"
-              width={38}
-              height={28}
               className="h-6 min-[375px]:h-7 w-auto transition-transform duration-200 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
               priority
             />
@@ -181,7 +191,7 @@ export function Header() {
           {/* Desktop Nav (≥1280px) */}
           <nav
             ref={navRef}
-            className="relative hidden xl:flex items-center gap-0.5 min-w-0"
+            className="relative hidden 2xl:flex items-center gap-0.5 min-w-0"
             aria-label="Primary navigation"
             onMouseLeave={() => setPill((p) => ({ ...p, visible: false }))}
             onBlur={(e) => {
@@ -197,19 +207,21 @@ export function Header() {
             />
             <Link
               href="/"
-              className={`${navLink} ${navIdle} relative`}
+              aria-current={activeId === "home" ? "page" : undefined}
+              data-nav-active={activeId === "home" ? "true" : undefined}
+              className={`${navLink} ${activeId === "home" ? navActive : navIdle} relative`}
               {...pillHandlers}
               onMouseEnter={(e) => {
                 pillHandlers.onMouseEnter(e);
                 openNow(null);
               }}
             >
-              Home
+              {pageName("/")}
             </Link>
             {NAV_ITEMS.map((item, index) => {
               const isOpen = openMenu === item.id;
               // Later menus open toward the left so the panel stays on screen.
-              const alignRight = index >= NAV_ITEMS.length - 2;
+              const alignRight = index >= NAV_ITEMS.length - 3;
               return (
                 <div
                   key={item.id}
@@ -222,10 +234,9 @@ export function Header() {
                     aria-expanded={isOpen}
                     aria-controls={`mega-${item.id}`}
                     {...pillHandlers}
+                    data-nav-active={activeId === item.id ? "true" : undefined}
                     className={`relative ${navLink} ${
-                      isOpen
-                        ? "text-[var(--accent-deep)] bg-[var(--accent-soft)]"
-                        : navIdle
+                      isOpen || activeId === item.id ? navActive : navIdle
                     }`}
                   >
                     {item.label}
@@ -264,7 +275,7 @@ export function Header() {
                                     onClick={() => setOpenMenu(null)}
                                     className={`block px-2.5 py-2 rounded-lg hover:bg-[var(--bg-muted)] transition-colors motion-reduce:transition-none group ${focusRing}`}
                                   >
-                                    <div className="text-sm font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-deep)] transition-colors motion-reduce:transition-none">
+                                    <div data-label="" className="text-sm font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-deep)] transition-colors motion-reduce:transition-none">
                                       {link.label}
                                     </div>
                                     {link.desc && (
@@ -280,7 +291,7 @@ export function Header() {
                               href={col.hubHref}
                               tabIndex={isOpen ? undefined : -1}
                               onClick={() => setOpenMenu(null)}
-                              className={`mt-3 pt-2.5 border-t border-[var(--border-subtle)] px-2 text-xs font-semibold text-[var(--accent-deep)] hover:text-[var(--accent)] inline-flex items-center gap-1 rounded-sm ${focusRing}`}
+                              className={`mt-3 pt-2.5 border-t border-[var(--border-subtle)] px-2 text-xs font-semibold text-[var(--accent-deep)] hover:text-[var(--accent-deep)] inline-flex items-center gap-1 rounded-sm ${focusRing}`}
                             >
                               {col.hubLabel}
                               <ArrowRight className="w-3.5 h-3.5" />
@@ -292,18 +303,6 @@ export function Header() {
                 </div>
               );
             })}
-
-            <Link
-              href="/pricing"
-              className={`${navLink} ${navIdle} relative`}
-              {...pillHandlers}
-              onMouseEnter={(e) => {
-                pillHandlers.onMouseEnter(e);
-                openNow(null);
-              }}
-            >
-              Pricing
-            </Link>
           </nav>
 
           {/* Right actions */}
@@ -311,32 +310,37 @@ export function Header() {
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              aria-label="Search all 300 pages"
-              className={`${iconButton} inline-flex size-10 md:size-auto md:h-9 md:gap-1.5 md:px-3 md:border-[var(--accent)]/45 text-[0.92rem] font-medium md:text-[var(--text-secondary)]`}
+              aria-label="Search all pages"
+              className={`${iconButton} inline-flex size-10 md:size-auto md:h-10 md:gap-2 md:pl-4 md:pr-2 text-[0.92rem] font-semibold md:text-[var(--text-primary)]`}
             >
-              <Search className="w-4 h-4 md:w-3.5 md:h-3.5 text-[var(--accent)]" />
+              <Search className="w-4 h-4 text-[var(--text-primary)]" />
               <span className="hidden md:inline">Search</span>
-              <kbd className="hidden lg:max-xl:inline-flex min-[1440px]:inline-flex items-center justify-center w-5 h-5 text-[11px] font-mono bg-[var(--bg-muted)] border border-[var(--border-subtle)] rounded-full text-[var(--text-muted)]">
+              <kbd className="hidden md:inline-flex items-center justify-center h-6 min-w-8 px-2 text-xs font-mono bg-[var(--bg-muted)] border border-[var(--border-subtle)] rounded-md text-[var(--text-muted)]">
                 /
               </kbd>
             </button>
 
-            <ThemeToggle className="hidden sm:inline-flex size-9" />
+            <ThemeToggle className="hidden sm:inline-flex size-10" />
 
             <Link
               href="/contact"
-              className={`hidden min-[1440px]:inline-flex items-center px-2.5 py-2 rounded-full text-[0.92rem] font-medium ${navIdle} transition-colors motion-reduce:transition-none ${focusRing}`}
+              className={`hidden 2xl:inline-flex items-center rounded-full px-3 py-2 text-[14.5px] font-semibold text-[var(--text-primary)] hover:text-[var(--accent-deep)] transition-colors motion-reduce:transition-none ${focusRing}`}
             >
               Contact
             </Link>
 
-            <Link href="/login" className={`${pillSecondary} hidden md:inline-flex h-9 px-3.5 text-[14.5px]`}>
-              Sign in
+            <Link href="/login" className={`${pillSecondary} hidden md:inline-flex h-10 px-5 text-[14.5px]`}>
+              {pageName("/login")}
             </Link>
 
-            <Link href="/signup" className={`${pillPrimary} hidden sm:inline-flex h-9 px-3.5 text-[14.5px] group`}>
-              Get started
-              <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0" />
+            <Link
+              href="/contact/contact-sales"
+              className={`${pillPrimary} hidden sm:inline-flex h-10 pl-5 pr-1.5 text-[14.5px] group shadow-[0_8px_24px_-8px_var(--accent)]`}
+            >
+              Talk To Sales
+              <span className="grid size-7 place-items-center rounded-full bg-[var(--acc-fill-fg)]/15">
+                <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0" />
+              </span>
             </Link>
 
             <button
@@ -345,7 +349,7 @@ export function Header() {
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileOpen}
               aria-controls="mobile-navigation"
-              className={`${iconButton} inline-flex xl:hidden size-10 min-[375px]:size-11 rounded-xl`}
+              className={`${iconButton} inline-flex 2xl:hidden size-10 min-[375px]:size-11 rounded-xl`}
             >
               {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -354,91 +358,108 @@ export function Header() {
 
         </div>
 
-        {/* Mobile / tablet drawer (<1280px) */}
+        {/* Mobile / tablet side drawer (<1280px): about 85% wide, never full screen. */}
         {mobileOpen && (
-          <div
-            id="mobile-navigation"
-            className="pointer-events-auto animate-slide-down xl:hidden border-b border-[var(--border-subtle)] bg-[var(--bg-card)] max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain"
-          >
-            <nav aria-label="Mobile navigation" className="container-x py-3 sm:py-5">
-              <div className="grid gap-2 md:grid-cols-2 md:gap-x-8">
+          <>
+            <div
+              aria-hidden="true"
+              onClick={() => setMobileOpen(false)}
+              className="pointer-events-auto fixed inset-0 z-40 bg-black/50 2xl:hidden animate-fade"
+            />
+            <div
+              id="mobile-navigation"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Menu"
+              className="pointer-events-auto animate-drawer-in fixed inset-y-0 right-0 z-50 flex w-[85vw] max-w-[360px] flex-col border-l border-[var(--border-subtle)] bg-[var(--bg-card)] shadow-2xl 2xl:hidden"
+            >
+              <div className="flex h-14 shrink-0 items-center justify-between border-b border-[var(--border-subtle)] px-4">
+                <span className="font-display text-base font-extrabold text-[var(--brand-ink)]">Menu</span>
+                <button
+                  ref={closeButtonRef}
+                  type="button"
+                  onClick={() => setMobileOpen(false)}
+                  aria-label="Close menu"
+                  className={`${iconButton} inline-flex size-10 rounded-xl`}
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+              <nav aria-label="Mobile navigation" className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-3">
+                <Link
+                  href="/"
+                  onClick={() => setMobileOpen(false)}
+                  aria-current={activeId === "home" ? "page" : undefined}
+                  className={`flex min-h-11 items-center rounded-xl px-3 font-display text-base font-bold ${activeId === "home" ? navActive : "text-[var(--text-primary)] hover:bg-[var(--bg-muted)]"} ${focusRing}`}
+                >
+                  {pageName("/")}
+                </Link>
                 {NAV_ITEMS.map((item) => (
-                  <div
-                    key={item.id}
-                    className="border-b border-[var(--border-subtle)] pb-3 md:border-b-0"
-                  >
+                  <div key={item.id} className="mt-2 border-t border-[var(--border-subtle)] pt-2">
                     <Link
                       href={item.href}
                       onClick={() => setMobileOpen(false)}
-                      className={`flex items-center justify-between min-h-12 px-3 rounded-xl font-display font-bold text-base text-[var(--text-primary)] hover:bg-[var(--bg-muted)] transition-colors motion-reduce:transition-none ${focusRing}`}
+                      aria-current={activeId === item.id ? "page" : undefined}
+                      className={`flex min-h-11 items-center justify-between rounded-xl px-3 font-display text-base font-bold ${activeId === item.id ? navActive : "text-[var(--text-primary)] hover:bg-[var(--bg-muted)]"} ${focusRing}`}
                     >
                       {item.label}
-                      <ArrowRight className="w-4 h-4 text-[var(--accent)]" />
+                      <ArrowRight className="w-4 h-4 text-[var(--accent-deep)]" />
                     </Link>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2 gap-x-2">
-                      {item.columns
-                        .flatMap((c) => c.links)
-                        .map((link) => (
-                          <Link
-                            key={link.href}
-                            href={link.href}
-                            onClick={() => setMobileOpen(false)}
-                            className={`flex items-center min-h-11 px-3 rounded-lg text-[15px] text-[var(--text-secondary)] hover:text-[var(--accent-deep)] hover:bg-[var(--bg-muted)] transition-colors motion-reduce:transition-none ${focusRing}`}
-                          >
-                            {link.label}
-                          </Link>
-                        ))}
-                      {/* The same section indexes the desktop menu links to. */}
-                      {item.columns
-                        .filter((col) => col.hubHref !== item.href)
-                        .map((col) => (
-                          <Link
-                            key={col.hubHref}
-                            href={col.hubHref}
-                            onClick={() => setMobileOpen(false)}
-                            className={`flex items-center gap-1 min-h-11 px-3 rounded-lg text-[15px] font-semibold text-[var(--accent-deep)] hover:bg-[var(--bg-muted)] transition-colors motion-reduce:transition-none ${focusRing}`}
-                          >
-                            {col.hubLabel}
-                            <ArrowRight className="w-4 h-4 shrink-0" />
-                          </Link>
-                        ))}
-                    </div>
+                    {item.columns
+                      .flatMap((c) => c.links)
+                      .map((link) => (
+                        <Link
+                          key={link.href}
+                          href={link.href}
+                          onClick={() => setMobileOpen(false)}
+                          className={`flex min-h-10 items-center rounded-lg px-3 text-[15px] text-[var(--text-secondary)] hover:bg-[var(--bg-muted)] hover:text-[var(--accent-deep)] ${focusRing}`}
+                        >
+                          {link.label}
+                        </Link>
+                      ))}
+                    {item.columns
+                      .filter((col) => col.hubHref !== item.href)
+                      .map((col) => (
+                        <Link
+                          key={col.hubHref}
+                          href={col.hubHref}
+                          onClick={() => setMobileOpen(false)}
+                          className={`flex min-h-10 items-center gap-1 rounded-lg px-3 text-[15px] font-semibold text-[var(--accent-deep)] hover:bg-[var(--bg-muted)] ${focusRing}`}
+                        >
+                          {col.hubLabel}
+                          <ArrowRight className="w-4 h-4 shrink-0" />
+                        </Link>
+                      ))}
                   </div>
                 ))}
+                {(["/pricing", "/contact"] as const).map((href) => (
+                  <Link
+                    key={href}
+                    href={href}
+                    onClick={() => setMobileOpen(false)}
+                    aria-current={activeId === href.slice(1) ? "page" : undefined}
+                    className={`mt-2 flex min-h-11 items-center rounded-xl px-3 font-display text-base font-bold ${activeId === href.slice(1) ? navActive : "text-[var(--text-primary)] hover:bg-[var(--bg-muted)]"} ${focusRing}`}
+                  >
+                    {pageName(href)}
+                  </Link>
+                ))}
+              </nav>
+              <div className="shrink-0 space-y-2 border-t border-[var(--border-subtle)] p-3">
+                <div className="flex min-h-11 items-center justify-between rounded-xl bg-[var(--bg-muted)] px-3 sm:hidden">
+                  <span className="text-[15px] font-medium text-[var(--text-primary)]">Appearance</span>
+                  <ThemeToggle className="inline-flex size-10" />
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <Link href="/login" onClick={() => setMobileOpen(false)} className={`${pillSecondary} flex min-h-11 px-3 text-[15px]`}>
+                    {pageName("/login")}
+                  </Link>
+                  <Link href="/signup" onClick={() => setMobileOpen(false)} className={`${pillPrimary} flex min-h-11 px-3 text-[15px]`}>
+                    {pageName("/signup")}
+                  </Link>
+                </div>
               </div>
-
-              {/* Theme toggle lives here on phones, where the bar has no room. */}
-              <div className="sm:hidden flex items-center justify-between min-h-12 px-3 mt-2 rounded-xl bg-[var(--bg-muted)]">
-                <span className="text-[15px] font-medium text-[var(--text-primary)]">Appearance</span>
-                <ThemeToggle className="inline-flex size-11" />
-              </div>
-
-              <div className="grid grid-cols-1 min-[420px]:grid-cols-3 gap-2 pt-4">
-                <Link
-                  href="/pricing"
-                  onClick={() => setMobileOpen(false)}
-                  className={`${pillSecondary} flex min-h-12 px-4 text-[15px]`}
-                >
-                  Pricing
-                </Link>
-                <Link
-                  href="/login"
-                  onClick={() => setMobileOpen(false)}
-                  className={`${pillSecondary} flex min-h-12 px-4 text-[15px]`}
-                >
-                  Sign in
-                </Link>
-                <Link
-                  href="/signup"
-                  onClick={() => setMobileOpen(false)}
-                  className={`${pillPrimary} flex min-h-12 px-4 text-[15px]`}
-                >
-                  Get started
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
-            </nav>
-          </div>
+            </div>
+          </>
         )}
         {/* Fills the 8px the compact bar gives up, keeping layout stable. */}
         <div

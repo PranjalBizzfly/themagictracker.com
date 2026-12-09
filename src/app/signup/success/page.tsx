@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { CheckCircle2, ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "You're All Set!",
+  title: "Success",
   description: "Your organization has been created in The Magic Tracker.",
   alternates: { canonical: "/signup/success" },
 };
@@ -20,7 +20,7 @@ export default function SignupSuccessPage() {
 
           <div className="space-y-2">
             <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)]">
-              You&apos;re all set!
+              You&apos;re All Set!
             </h1>
             <p className="text-sm text-[var(--text-secondary)]">
               Your organization has been created. We&apos;ve sent your login details to your email
@@ -42,7 +42,7 @@ export default function SignupSuccessPage() {
             href="/login"
             className="btn-primary w-full"
           >
-            Go to Sign In
+            Go To Sign In
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>

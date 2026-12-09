@@ -3,9 +3,10 @@
 import React, { Suspense, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Building2, Check, ExternalLink, Hash, Lock, Mail, Phone, Sparkles, User, X } from "lucide-react";
+import { Building2, Check, ExternalLink, Hash, Lock, Mail, Sparkles, User, X } from "lucide-react";
 import { PRICING_PLANS } from "@/data/site";
-import { COUNTRIES, DEFAULT_COUNTRY, PHONE_DIGITS_ONLY, formatPhone, phoneMaxLength, sanitizePhoneInput, validatePhone } from "@/lib/phone";
+import { PhoneField } from "@/components/forms/PhoneField";
+import { DEFAULT_COUNTRY, PHONE_DIGITS_ONLY, formatPhone, validatePhone } from "@/lib/phone";
 import {
   PASSWORD_RULES,
   passwordStrength,
@@ -24,6 +25,10 @@ export interface RegisterDetails {
   email: string;
   /** International format, e.g. "+91 9876543210". */
   phone: string;
+  /** ISO country code of the phone number. */
+  country: string;
+  /** National number, digits only. */
+  phoneNumber: string;
   organization: string;
   shortName: string;
   password: string;
@@ -31,17 +36,39 @@ export interface RegisterDetails {
   cycle: "monthly" | "yearly";
 }
 
-export type RegisterResult = { ok: true; message: string; continueUrl?: string } | { ok: false; message: string };
+export type RegisterResult =
+  | { ok: true; message: string; continueUrl?: string }
+  | { ok: false; message: string; fieldErrors?: Record<string, string> };
 
 /**
  * Default handler. This site has no account-creation API, so (as before) the
  * validated signup is completed in the workspace app for the chosen plan.
  */
 export async function handOffRegistration(d: RegisterDetails): Promise<RegisterResult> {
+  try {
+    const res = await fetch("/api/auth/register", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        fullName: d.fullName,
+        email: d.email,
+        country: d.country,
+        phone: d.phoneNumber,
+        organization: d.organization,
+        shortName: d.shortName,
+      }),
+    });
+    if (res.status === 400) {
+      const data = (await res.json().catch(() => null)) as { errors?: Record<string, string> } | null;
+      return { ok: false, message: "Please fix the highlighted fields.", fieldErrors: data?.errors };
+    }
+  } catch {
+    // The workspace app repeats these checks, so a failed pre-check should not block signup.
+  }
   return {
     ok: true,
     message: "Your details look good. Finish creating your workspace in the app; it opens in a new tab.",
-    continueUrl: `${WORKSPACE_URL}/signup/create?plan=${encodeURIComponent(d.plan)}&cycle=${d.cycle}`,
+    continueUrl: `${WORKSPACE_URL}/signup/create-your-organization?plan=${encodeURIComponent(d.plan)}&cycle=${d.cycle}`,
   };
 }
 
@@ -115,21 +142,13 @@ function RegisterFormInner({ onRegister = handOffRegistration }: { onRegister?: 
   };
 
   const set = (field: Field) => (e: React.ChangeEvent<HTMLInputElement>) => {
-    let raw = e.target.value;
-    let phoneRejected = false;
-    if (field === "phone") {
-      const clean = sanitizePhoneInput(raw, country);
-      raw = clean.value;
-      phoneRejected = clean.rejected;
-    }
+    const raw = e.target.value;
     const next = { ...values, [field]: raw };
     if (field === "organization" && !shortTouched) next.shortName = suggestShortName(raw);
     if (field === "shortName") setShortTouched(true);
     setValues(next);
     setTouched((p) => ({ ...p, [field]: true }));
     recheck(next, field);
-    // Typed letters/symbols are dropped from the digits-only field, but never silently.
-    if (phoneRejected) setErrors((p) => ({ ...p, phone: PHONE_DIGITS_ONLY }));
   };
 
   const blur = (field: Field) => () => {
@@ -156,12 +175,20 @@ function RegisterFormInner({ onRegister = handOffRegistration }: { onRegister?: 
       fullName: values.fullName.trim(),
       email: values.email.trim(),
       phone: formatPhone(country, values.phone),
+      country,
+      phoneNumber: values.phone,
       organization: values.organization.trim(),
       shortName: values.shortName.trim(),
       password: values.password,
       plan: plan.id,
       cycle,
     });
+    if (!r.ok && r.fieldErrors) {
+      const fe = r.fieldErrors as Partial<Record<Field, string>>;
+      setErrors((p) => ({ ...p, ...fe }));
+      const bad = ORDER.find((f) => fe[f]);
+      if (bad) refs.current[bad]?.focus();
+    }
     setResult(r);
     setSubmitting(false);
     submittingRef.current = false;
@@ -173,8 +200,8 @@ function RegisterFormInner({ onRegister = handOffRegistration }: { onRegister?: 
 
   return (
     <AuthCard
-      badge={<CardBadge icon={<Sparkles />}>Create account</CardBadge>}
-      title="Create your account"
+      badge={<CardBadge icon={<Sparkles />}>Create Account</CardBadge>}
+      title="Create Your Account"
       subtitle={
         isFree ? (
           <>Get started with The Magic Tracker for free.</>
@@ -234,51 +261,26 @@ function RegisterFormInner({ onRegister = handOffRegistration }: { onRegister?: 
           error={shown("email")}
           valid={ok("email")}
         />
-        <div className="grid grid-cols-[minmax(0,9.5rem)_minmax(0,1fr)] gap-3">
-          <div>
-            <label htmlFor="register-country" className="mb-1.5 block text-[13px] font-semibold text-[var(--text-primary)]">
-              Country
-            </label>
-            <select
-              id="register-country"
-              value={country}
-              onChange={(e) => {
-                const nextCountry = e.target.value;
-                const phone = values.phone.slice(0, phoneMaxLength(nextCountry));
-                setCountry(nextCountry);
-                setValues((p) => ({ ...p, phone }));
-                if (touched.phone) setErrors((p) => ({ ...p, phone: validatePhone(nextCountry, phone) }));
-              }}
-              className="auth-input w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-input)] px-2.5 py-2.5 text-[15px] text-[var(--text-primary)] shadow-[var(--shadow-card)] hover:border-[var(--border-strong)] focus:border-[var(--accent)] focus:outline-none focus:ring-4 focus:ring-[var(--accent)]/15"
-            >
-              {COUNTRIES.map((c) => (
-                <option key={c.code} value={c.code}>
-                  {c.code === "OTHER" ? c.name : `${c.name} (${c.dial})`}
-                </option>
-              ))}
-            </select>
-          </div>
-          <AuthInput
-            inputRef={(el) => {
-              refs.current.phone = el;
-            }}
-            label="Phone Number"
-            name="tel-national"
-            type="tel"
-            inputMode="numeric"
-            required
-            icon={Phone}
-            maxLength={phoneMaxLength(country)}
-            autoComplete="tel-national"
-            pattern="[0-9]*"
-            placeholder="Enter phone number"
-            value={values.phone}
-            onChange={set("phone")}
-            onBlur={blur("phone")}
-            error={shown("phone")}
-          valid={ok("phone")}
-          />
-        </div>
+        <PhoneField
+          id="register-phone"
+          label="Phone Number"
+          country={country}
+          value={values.phone}
+          inputRef={(el) => {
+            refs.current.phone = el;
+          }}
+          onCountryChange={(c) => {
+            setCountry(c);
+            if (touched.phone) setErrors((p) => ({ ...p, phone: validatePhone(c, values.phone) }));
+          }}
+          onValueChange={(v, rejected) => {
+            setValues((p) => ({ ...p, phone: v }));
+            setTouched((p) => ({ ...p, phone: true }));
+            setErrors((p) => ({ ...p, phone: rejected ? PHONE_DIGITS_ONLY : validatePhone(country, v) }));
+          }}
+          onBlur={() => blur("phone")()}
+          error={shown("phone")}
+        />
         <AuthInput
           inputRef={(el) => {
             refs.current.organization = el;
@@ -315,7 +317,7 @@ function RegisterFormInner({ onRegister = handOffRegistration }: { onRegister?: 
           onBlur={blur("shortName")}
           error={shown("shortName")}
           valid={ok("shortName")}
-          hint="2–10 letters, numbers or hyphens. Suggested from your organization name."
+          hint="2-10 letters, numbers or hyphens. Suggested from your organization name."
         />
         <AuthInput
           inputRef={(el) => {
@@ -400,11 +402,11 @@ function RegisterFormInner({ onRegister = handOffRegistration }: { onRegister?: 
 
         <p className="pt-1 text-xs leading-relaxed text-[var(--text-muted)]">
           By creating an account, you agree to our{" "}
-          <Link href="/terms" className={accentLink}>
+          <Link href="/terms-of-service" className={accentLink}>
             Terms of Service
           </Link>{" "}
           and{" "}
-          <Link href="/privacy" className={accentLink}>
+          <Link href="/privacy-policy" className={accentLink}>
             Privacy Policy
           </Link>
           .
@@ -420,14 +422,14 @@ function RegisterFormInner({ onRegister = handOffRegistration }: { onRegister?: 
                 rel="noopener noreferrer"
                 className={`mt-2 flex w-fit items-center gap-1 ${accentLink}`}
               >
-                Continue to workspace setup
+                Continue To Workspace Setup
                 <ExternalLink className="size-3.5" aria-hidden="true" />
               </a>
             )}
           </FormAlert>
         )}
 
-        <PrimaryButton type="submit" loading={submitting} loadingText="Checking details…">
+        <PrimaryButton type="submit" loading={submitting} loadingText="Checking Details…">
           Create Account
         </PrimaryButton>
       </form>

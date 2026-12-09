@@ -5,9 +5,9 @@ export default function NotFound() {
   return (
     <section className="py-24">
       <div className="container-x max-w-xl text-center space-y-5">
-        <span className="eyebrow-pill">404 · Page not found</span>
+        <span className="eyebrow-pill">404 · Page Not Found</span>
         <h1 className="font-display text-4xl font-extrabold text-[var(--text-primary)]">
-          We couldn&apos;t find that page
+          We Couldn&apos;t Find That Page
         </h1>
         <p className="text-base text-[var(--text-secondary)]">
           The URL may have moved or does not exist. Use the full 300-page directory or return to
@@ -19,14 +19,14 @@ export default function NotFound() {
             className="btn-primary"
           >
             <ArrowLeft className="w-4 h-4" />
-            Back to homepage
+            Back To Homepage
           </Link>
           <Link
             href="/sitemap-directory"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-[var(--border-subtle)] hover:bg-[var(--bg-section)] text-[var(--text-primary)] text-sm font-semibold transition-colors"
           >
             <Search className="w-4 h-4" />
-            Browse 300-page directory
+            Browse 300-Page Directory
           </Link>
         </div>
       </div>

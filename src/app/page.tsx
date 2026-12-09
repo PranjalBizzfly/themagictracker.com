@@ -8,6 +8,7 @@ import {
   TrendingDown,
   ShieldCheck,
   Lock,
+  MessageCircleQuestion,
 } from "lucide-react";
 import { OverviewMockup } from "@/components/OverviewMockup";
 import { LifecycleStackSection } from "@/components/LifecycleStackSection";
@@ -16,6 +17,7 @@ import { BuiltForMovementSection } from "@/components/BuiltForMovementSection";
 import { PricingSection } from "@/components/PricingSection";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { CtaSection } from "@/components/CtaSection";
+import { AmaHomeSection } from "@/components/ama/AmaHomeSection";
 import { DemoVideo } from "@/components/DemoVideo";
 import { JsonLd } from "@/components/JsonLd";
 import { IndustryShowcase, OperationsShowcase } from "@/components/HomeShowcases";
@@ -28,15 +30,17 @@ import { AssetRecordSection, EverydayQuestionsSection } from "@/components/HomeE
 import { CountUp, Reveal } from "@/components/MotionPrimitives";
 import { HeroScene } from "@/components/HeroScene";
 import { HeroAmbient } from "@/components/HeroAmbient";
+import { Hero3D } from "@/components/Hero3D";
 import { Photo } from "@/components/Photo";
+import { HomeProgress } from "@/components/HomeProgress";
 import { ModuleTicker } from "@/components/ModuleTicker";
 import { Magnetic, TimelineConnector } from "@/components/Interactive";
 import { HOMEPAGE_FAQS, SITE_CONFIG } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "The Magic Tracker — Asset Tracking, Maintenance & Reporting",
+  title: "The Magic Tracker | Asset Tracking, Maintenance & Reporting",
   description:
-    "Track equipment from purchase to write-off, schedule maintenance before it is due, and know who has what — with QR labels anyone can scan.",
+    "Track equipment from purchase to write-off, schedule maintenance before it is due, and know who has what, with QR labels anyone can scan.",
   alternates: {
     canonical: "/",
   },
@@ -45,25 +49,25 @@ export const metadata: Metadata = {
 const HOW_IT_WORKS = [
   {
     step: "01",
-    title: "Create your organization",
+    title: "Create Your Organization",
     desc: "Sign up, then add your departments and locations.",
-    href: "/guides/create-organization",
+    href: "/guides/creating-your-organization",
   },
   {
     step: "02",
-    title: "Add your assets",
+    title: "Add Your Assets",
     desc: "Import a spreadsheet or add assets one by one, and print QR labels.",
-    href: "/guides/import-spreadsheet",
+    href: "/guides/importing-your-first-spreadsheet",
   },
   {
     step: "03",
-    title: "Assign and track",
+    title: "Assign And Track",
     desc: "Allocate assets to people and follow them through their lifecycle.",
-    href: "/platform/allocations",
+    href: "/platform/asset-allocations",
   },
   {
     step: "04",
-    title: "Maintain and report",
+    title: "Maintain And Report",
     desc: "Schedule maintenance, handle repairs and export reports.",
     href: "/platform/preventive-maintenance",
   },
@@ -71,27 +75,27 @@ const HOW_IT_WORKS = [
 
 const SECURITY_PILLARS = [
   {
-    title: "Separated by organization",
-    desc: "Every request is checked on our server against your organization — nobody sees another company's data.",
+    title: "Separated By Organization",
+    desc: "Every request is checked on our server against your organization, nobody sees another company's data.",
   },
   {
-    title: "Hashed passwords",
-    desc: "Passwords are stored as bcrypt hashes, never in plain text.",
+    title: "Hashed Passwords",
+    desc: "Passwords are stored as one-way hashes, never in plain text.",
   },
   {
-    title: "Role-based access",
+    title: "Role-Based Access",
     desc: "Admins, managers, staff, technicians and auditors each see what their role allows.",
   },
   {
-    title: "Full audit trail",
+    title: "Full Audit Trail",
     desc: "Every change is recorded with who made it and when.",
   },
   {
-    title: "Encrypted connections",
+    title: "Encrypted Connections",
     desc: "The app and the API are served over HTTPS.",
   },
   {
-    title: "Your data, exportable",
+    title: "Your Data, Exportable",
     desc: "Export your records to CSV or Excel whenever you need them.",
   },
 ];
@@ -105,7 +109,7 @@ export default function HomePage() {
     operatingSystem: "Web, Android",
     url: SITE_CONFIG.domain,
     description:
-      "Every asset your organization owns, in one place. Track equipment from purchase to write-off, schedule maintenance before it is due, and know who has what — with QR labels anyone can scan.",
+      "Every asset your organization owns, in one place. Track equipment from purchase to write-off, schedule maintenance before it is due, and know who has what, with QR labels anyone can scan.",
     provider: {
       "@type": "Organization",
       name: SITE_CONFIG.name,
@@ -131,19 +135,21 @@ export default function HomePage() {
     <>
       <JsonLd data={orgSchema} />
       <JsonLd data={faqSchema} />
+      <HomeProgress />
       {/* 1. HERO SECTION */}
       <section className="relative isolate overflow-hidden pt-8 pb-14 lg:pt-10 lg:pb-20 hero-surface">
         <div className="aurora" aria-hidden="true" />
         <HeroAmbient />
+        <Hero3D />
         <div className="relative z-10 container-x">
           <div className="mx-auto max-w-[82rem] space-y-5 text-center">
             <span className="eyebrow-pill stagger-rise" style={{ "--i": 0 } as React.CSSProperties}>
               <span className="eyebrow-dot" />
-              Asset tracking, maintenance &amp; reporting
+              Asset Tracking, Maintenance &amp; Reporting
             </span>
 
             <h1 className="font-display hero-h1 text-balance text-[var(--text-primary)]">
-              {["Every", "asset", "your", "organization", "owns,"].map((word, i) => (
+              {["Every", "Asset", "Your", "Organization", "Owns,"].map((word, i) => (
                 <React.Fragment key={word}>
                   <span className="word-mask">
                     <span className="word-rise" style={{ "--i": i } as React.CSSProperties}>{word}</span>
@@ -152,34 +158,43 @@ export default function HomePage() {
               ))}
               <span className="word-mask">
                 <span className="word-rise" style={{ "--i": 5 } as React.CSSProperties}>
-                  <span className="text-gradient">in one place.</span>
+                  <span className="text-gradient">In One Place.</span>
                 </span>
               </span>
             </h1>
 
             <p className="hero-lead mx-auto text-[var(--text-secondary)] stagger-rise" style={{ "--i": 4 } as React.CSSProperties}>
               Track equipment from purchase to write-off, schedule maintenance before it is due, and
-              know who has what — with QR labels anyone can scan.
+              know who has what, with QR labels anyone can scan.
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-3.5 stagger-rise" style={{ "--i": 5 } as React.CSSProperties}>
               <Magnetic>
                 <Link href="/signup" className="btn-primary btn-shine group">
-                  Get started free
+                  Get Started Free
                   <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
                 </Link>
               </Magnetic>
               <a href="#pricing" className="btn-secondary">
-                See pricing
+                See Pricing
               </a>
+              <Magnetic>
+                <Link href="/ama" className="btn-ask group">
+                  <span className="btn-ask-icon" aria-hidden="true">
+                    <MessageCircleQuestion className="size-4" />
+                  </span>
+                  Ask Me Anything
+                  <ArrowRight aria-hidden="true" className="btn-ask-arrow size-4" />
+                </Link>
+              </Magnetic>
             </div>
 
             <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2 stagger-rise" style={{ "--i": 6 } as React.CSSProperties}>
               {[
-                { icon: QrCode, label: "QR labels" },
+                { icon: QrCode, label: "QR Labels" },
                 { icon: Wrench, label: "Maintenance" },
                 { icon: TrendingDown, label: "Depreciation" },
-                { icon: ShieldCheck, label: "Role-based access" },
+                { icon: ShieldCheck, label: "Role-Based Access" },
               ].map((chip) => (
                 <li key={chip.label} className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--text-primary)]">
                   <chip.icon className="w-4 h-4 text-[var(--accent-deep)]" />
@@ -212,12 +227,12 @@ export default function HomePage() {
       {/* 2. CAPABILITY WASH */}
       <section className="stat-dock">
         <div className="container-x">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 text-center shadow-[var(--shadow-elevated)] sm:p-7 sm:text-left">
+        <div className="depth-card grid grid-cols-2 lg:grid-cols-4 gap-6 rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 text-center shadow-[var(--shadow-elevated)] sm:p-7 sm:text-left">
           {[
-            { label: "Setup time", value: "Same afternoon", sub: "Import CSV or Excel and start" },
-            { label: "QR scanning", value: "Any phone camera", sub: "Plus dedicated Android field app" },
-            { label: "Platform scope", value: "26+ modules", count: 26, countSuffix: "+ modules", sub: "Register to depreciation & audits" },
-            { label: "Beginner plan", value: "Free forever", sub: "No contract or credit card" },
+            { label: "Setup Time", value: "Same afternoon", sub: "Import CSV or Excel and start" },
+            { label: "QR Scanning", value: "Any phone camera", sub: "Plus dedicated Android field app" },
+            { label: "Platform Scope", value: "26+ modules", count: 26, countSuffix: "+ modules", sub: "Register to depreciation & audits" },
+            { label: "Beginner Plan", value: "Free forever", sub: "No contract or credit card" },
           ].map((stat, idx) => (
             <Reveal key={stat.label} delayMs={idx * 60} className="space-y-1">
               <div className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
@@ -260,10 +275,10 @@ export default function HomePage() {
           <Reveal variant="group" className="text-center max-w-[760px] mx-auto mb-8 space-y-3">
             <span className="eyebrow-pill">
               <span className="eyebrow-dot" />
-              QR scanning
+              QR Scanning
             </span>
             <h2 className="font-display section-h2 text-balance text-[var(--text-primary)]">
-              From a printed label to the asset record
+              From A Printed Label To The Asset Record
             </h2>
             <p className="section-lead text-[var(--text-secondary)]">
               Try the walkthrough, or point your own camera at the label.
@@ -279,10 +294,10 @@ export default function HomePage() {
           <Reveal variant="group" className="text-center max-w-[720px] mx-auto mb-8 space-y-3">
             <span className="eyebrow-pill">
               <span className="eyebrow-dot" />
-              How it works
+              How It Works
             </span>
             <h2 className="font-display section-h2 text-[var(--text-primary)]">
-              Set up in an afternoon
+              Set Up In An Afternoon
             </h2>
             <p className="section-lead text-[var(--text-secondary)]">
               Most organizations are tracking assets the same day.
@@ -337,7 +352,7 @@ export default function HomePage() {
               Connectivity
             </span>
             <h2 className="font-display section-h2 text-balance text-[var(--text-primary)]">
-              QR scanning, spreadsheets, email &amp; REST API
+              QR Scanning, Spreadsheets, Email &amp; REST API
             </h2>
           </Reveal>
 
@@ -349,7 +364,7 @@ export default function HomePage() {
 
           <div className="mt-2 text-center">
             <Link href="/integrations" className="text-sm font-semibold text-[var(--accent-deep)] link-underline inline-flex items-center gap-1 py-2">
-              Explore all 25 integration pages <ArrowRight className="w-4 h-4" />
+              Explore All 25 Integration Pages <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </div>
@@ -365,7 +380,7 @@ export default function HomePage() {
                 Security &amp; Privacy
               </span>
               <h2 className="font-display section-h2 text-[var(--text-primary)]">
-                Organization-isolated by design
+                Organization-Isolated By Design
               </h2>
               <p className="section-lead max-w-[720px] mx-auto text-[var(--text-secondary)]">
                 Your organization&apos;s data is only ever served to members of your organization,
@@ -392,7 +407,7 @@ export default function HomePage() {
                 href="/security"
                 className="inline-flex items-center gap-1.5 py-2 text-sm font-semibold text-[var(--accent-deep)] link-underline"
               >
-                Read security architecture <ArrowRight className="w-4 h-4" />
+                Read Security Architecture <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
           </div>
@@ -408,7 +423,7 @@ export default function HomePage() {
               Comparison
             </span>
             <h2 className="font-display section-h2 text-[var(--text-primary)]">
-              Better than a spreadsheet, lighter than a CMMS
+              Better Than A Spreadsheet, Lighter Than A CMMS
             </h2>
             <p className="section-lead text-[var(--text-secondary)]">
               Spreadsheets cost nothing but remember nothing. Maintenance suites do everything but
@@ -431,7 +446,7 @@ export default function HomePage() {
               Pricing
             </span>
             <h2 className="font-display section-h2 text-[var(--text-primary)]">
-              Simple plans that grow with you
+              Simple Plans That Grow With You
             </h2>
             <p className="section-lead text-[var(--text-secondary)]">
               Start free. Upgrade when you need more assets, more people or more features.
@@ -452,7 +467,7 @@ export default function HomePage() {
                 FAQ
               </span>
               <h2 className="font-display section-h2 text-[var(--text-primary)]">
-                Frequently asked questions
+                Frequently Asked Questions
               </h2>
               <p className="section-lead text-[var(--text-secondary)]">
                 Can&apos;t find what you&apos;re looking for?{" "}
@@ -469,6 +484,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <AmaHomeSection />
 
       {/* 12. FINAL CTA */}
       <CtaSection />

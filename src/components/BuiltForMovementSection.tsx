@@ -16,10 +16,10 @@ export function BuiltForMovementSection() {
         <Reveal variant="group" className="text-center max-w-[720px] mx-auto mb-8 space-y-3">
           <span className="eyebrow-pill">
             <span className="eyebrow-dot" />
-            Built for movement
+            Built For Movement
           </span>
           <h2 className="font-display section-h2 text-balance text-[var(--text-primary)]">
-            Built for the way assets actually move
+            Built For The Way Assets Actually Move
           </h2>
           <p className="text-[13px] text-[var(--text-muted)]">Previews show example data</p>
         </Reveal>
@@ -27,14 +27,14 @@ export function BuiltForMovementSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Card 1: Every change, on record */}
           <Reveal delayMs={0} className="h-full lg:col-span-5 lg:row-span-3">
-          <Link href="/analytics/activity-log-monitoring" className="card-enterprise p-6 sm:p-7 group flex flex-col gap-8 h-full">
+          <Link href="/analytics/unchangeable-activity-log" className="card-enterprise p-6 sm:p-7 group flex flex-col gap-8 h-full">
             <div className="flex items-center gap-3">
               <span className="w-10 h-10 rounded-xl bg-[var(--accent-soft)] text-[var(--accent-deep)] flex items-center justify-center">
                 <History className="w-5 h-5" />
               </span>
               <div>
                 <h3 className="font-display card-h3 text-[var(--text-primary)] group-hover:text-[var(--accent-deep)]">
-                  Every change, on record
+                  Every Change, On Record
                 </h3>
                 <p className="text-sm sm:text-[15px] text-[var(--text-muted)]">
                   Full history of edits, assignments, and QR scans
@@ -63,14 +63,14 @@ export function BuiltForMovementSection() {
 
           {/* Card 2: Scan any label */}
           <Reveal delayMs={60} className="h-full lg:col-span-7">
-          <Link href="/features/browser-qr-scanning" className="card-enterprise p-6 sm:p-7 grid gap-5 md:grid-cols-2 md:items-center group h-full">
+          <Link href="/features/browser-qr-camera-scanning" className="card-enterprise p-6 sm:p-7 grid gap-5 md:grid-cols-2 md:items-center group h-full">
             <div className="flex items-start gap-3">
               <span className="shrink-0 w-10 h-10 rounded-xl bg-[var(--accent-soft)] text-[var(--accent-deep)] flex items-center justify-center">
                 <QrCode className="w-5 h-5" />
               </span>
               <div>
                 <h3 className="font-display card-h3 text-[var(--text-primary)] group-hover:text-[var(--accent-deep)]">
-                  Scan any label
+                  Scan Any Label
                 </h3>
                 <p className="text-sm sm:text-[15px] text-[var(--text-muted)]">
                   Any phone camera in the browser, or faster in the Android app
@@ -103,14 +103,14 @@ export function BuiltForMovementSection() {
 
           {/* Card 3: Value over time */}
           <Reveal delayMs={120} className="h-full lg:col-span-7">
-          <Link href="/platform/depreciation" className="card-enterprise p-6 sm:p-7 grid gap-5 md:grid-cols-2 md:items-center group h-full">
+          <Link href="/platform/depreciation-and-gst-credit" className="card-enterprise p-6 sm:p-7 grid gap-5 md:grid-cols-2 md:items-center group h-full">
             <div className="flex items-start gap-3">
               <span className="shrink-0 w-10 h-10 rounded-xl bg-[var(--accent-soft)] text-[var(--accent-deep)] flex items-center justify-center">
                 <TrendingDown className="w-5 h-5" />
               </span>
               <div>
                 <h3 className="font-display card-h3 text-[var(--text-primary)] group-hover:text-[var(--accent-deep)]">
-                  Value over time
+                  Value Over Time
                 </h3>
                 <p className="text-sm sm:text-[15px] text-[var(--text-muted)]">
                   Book values and depreciation without a formula
@@ -125,14 +125,14 @@ export function BuiltForMovementSection() {
 
           {/* Card 4: Audits that finish */}
           <Reveal delayMs={180} className="h-full lg:col-span-7">
-          <Link href="/platform/field-audits" className="card-enterprise p-6 sm:p-7 grid gap-5 md:grid-cols-2 md:items-center group h-full">
+          <Link href="/platform/field-audits-and-audit-cycles" className="card-enterprise p-6 sm:p-7 grid gap-5 md:grid-cols-2 md:items-center group h-full">
             <div className="flex items-start gap-3">
               <span className="shrink-0 w-10 h-10 rounded-xl bg-[var(--accent-soft)] text-[var(--accent-deep)] flex items-center justify-center">
                 <ClipboardCheck className="w-5 h-5" />
               </span>
               <div>
                 <h3 className="font-display card-h3 text-[var(--text-primary)] group-hover:text-[var(--accent-deep)]">
-                  Audits that finish
+                  Audits That Finish
                 </h3>
                 <p className="text-sm sm:text-[15px] text-[var(--text-muted)]">
                   Track verified equipment and flag discrepancies in the field

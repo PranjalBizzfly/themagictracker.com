@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useId, useState } from "react";
+import { ThemedLogo } from "@/components/ThemedLogo";
 import Link from "next/link";
-import Image from "next/image";
 import { AlertCircle, Check, Eye, EyeOff, Loader2, type LucideIcon } from "lucide-react";
 import { SITE_CONFIG } from "@/data/site";
 
@@ -23,11 +23,8 @@ export function BrandLogo({ className = "" }: { className?: string }) {
       aria-label={`${SITE_CONFIG.name} Home`}
       className={`group flex min-h-11 w-fit items-center gap-1.5 min-[375px]:gap-2 shrink-0 whitespace-nowrap rounded-lg ${focusRing} ${className}`}
     >
-      <Image
-        src="/logo.svg"
+      <ThemedLogo
         alt={`${SITE_CONFIG.name} logo`}
-        width={38}
-        height={28}
         priority
         className="h-6 min-[375px]:h-7 w-auto transition-transform duration-200 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
       />
@@ -153,7 +150,7 @@ export function AuthInput({
             className={`pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 transition-colors motion-reduce:transition-none ${
               error
                 ? "text-red-500 dark:text-red-400"
-                : "text-[var(--text-muted)] group-focus-within/input:text-[var(--accent)]"
+                : "text-[var(--text-muted)] group-focus-within/input:text-[var(--accent-deep)]"
             }`}
           />
         )}
@@ -266,7 +263,7 @@ export function GoogleButton({ href = GOOGLE_AUTH_URL }: { href?: string }) {
           <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2c-2 1.5-4.5 2.4-7.2 2.4-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z" />
           <path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z" />
         </svg>
-        Continue with Google
+        Continue With Google
       </a>
     </>
   );

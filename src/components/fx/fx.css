@@ -1,0 +1,9 @@
+/* Shared effects for the Recognition, Fair Price and landing pages. Transform and opacity only. */
+.fx-tilt { --rx: 0deg; --ry: 0deg; --gx: 50%; --gy: 50%; position: relative; transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .35s cubic-bezier(.22,1,.36,1), border-color .25s, box-shadow .25s; will-change: transform; }
+.fx-glow { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s; background: radial-gradient(240px circle at var(--gx) var(--gy), color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%); }
+.fx-tilt:hover > .fx-glow { opacity: 1; }
+.fx-par { position: absolute; inset: 0; pointer-events: none; transition: transform .5s cubic-bezier(.22,1,.36,1); will-change: transform; }
+@media (prefers-reduced-motion: reduce) {
+  .fx-tilt { transform: none !important; transition: none; }
+  .fx-par { transform: none !important; transition: none; }
+}

@@ -7,16 +7,16 @@ type Item = { icon: React.ComponentType<{ className?: string }>; name: string; m
 
 const CAPTURE: Item[] = [
   { icon: QrCode, name: "QR labels", meta: "Print and scan, built in", href: "/features/qr-label-generation" },
-  { icon: ScanLine, name: "Browser scanning", meta: "Any phone, nothing to install", href: "/features/browser-qr-scanning" },
-  { icon: Smartphone, name: "Android app", meta: "Faster scanning and photos", href: "/get-the-app" },
-  { icon: MapPin, name: "Multiple locations", meta: "Sites, floors, rooms", href: "/features/locations-hierarchy" },
+  { icon: ScanLine, name: "Browser scanning", meta: "Any phone, nothing to install", href: "/features/browser-qr-camera-scanning" },
+  { icon: Smartphone, name: "Android app", meta: "Faster scanning and photos", href: "/get-the-android-field-app" },
+  { icon: MapPin, name: "Multiple locations", meta: "Sites, floors, rooms", href: "/features/sites-floors-and-rooms-hierarchy" },
 ];
 
 const SHARE: Item[] = [
-  { icon: FileSpreadsheet, name: "Excel & CSV", meta: "Import and export", href: "/integrations/excel-csv" },
-  { icon: Mail, name: "Email", meta: "Gmail or your own SMTP", href: "/integrations/custom-smtp" },
-  { icon: FileText, name: "PDF reports", meta: "Monthly reports by email", href: "/analytics/scheduled-pdf-excel-reports" },
-  { icon: Code2, name: "REST API", meta: "With API keys", href: "/integrations/rest-api" },
+  { icon: FileSpreadsheet, name: "Excel & CSV", meta: "Import and export", href: "/integrations/excel-and-csv-import-export" },
+  { icon: Mail, name: "Email", meta: "Gmail or your own SMTP", href: "/integrations/custom-smtp-server-setup" },
+  { icon: FileText, name: "PDF reports", meta: "Monthly reports by email", href: "/analytics/scheduled-pdf-and-excel-reports" },
+  { icon: Code2, name: "REST API", meta: "With API keys", href: "/integrations/rest-api-overview" },
 ];
 
 function Column({ title, items, side }: { title: string; items: Item[]; side: "hub-in" | "hub-out" }) {
@@ -53,7 +53,7 @@ export function IntegrationHub() {
           <p className="text-[13px] leading-relaxed text-[var(--text-secondary)]">One record per asset, whichever way the information comes in or goes out.</p>
         </div>
       </Reveal>
-      <Column title="Share & connect" items={SHARE} side="hub-out" />
+      <Column title="Share & Connect" items={SHARE} side="hub-out" />
     </div>
   );
 }

@@ -56,7 +56,7 @@ export function ThemeToggle({ className = "inline-flex size-9" }: { className?: 
       title={isDark ? "Switch to light mode" : "Switch to dark mode"}
       className={`${className} rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] hover:bg-[var(--bg-muted)] hover:border-[var(--border-strong)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] items-center justify-center transition-colors motion-reduce:transition-none shrink-0 outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-main)]`}
     >
-      {isDark ? <Sun className="w-4 h-4 text-[var(--accent)]" /> : <Moon className="w-4 h-4" />}
+      {isDark ? <Sun className="w-4 h-4 text-[var(--accent-deep)]" /> : <Moon className="w-4 h-4" />}
     </button>
   );
 }

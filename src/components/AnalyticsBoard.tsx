@@ -19,9 +19,9 @@ export function AnalyticsBoard() {
     <Reveal variant="media" className="w-full">
       <figure className="space-y-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-4 shadow-[var(--shadow-elevated)] sm:p-5">
         <figcaption className="flex items-center justify-between gap-3">
-          <span className="text-sm font-bold text-[var(--text-primary)]">Reporting overview</span>
+          <span className="text-sm font-bold text-[var(--text-primary)]">Reporting Overview</span>
           <span className="rounded-full border border-dashed border-[var(--border-strong)] px-2 py-0.5 text-[11px] font-semibold text-[var(--text-muted)]">
-            Illustrative data
+            Illustrative Data
           </span>
         </figcaption>
         <dl className="grid grid-cols-3 gap-2">

@@ -63,7 +63,7 @@ export interface ProductDemo {
 }
 
 export const productDemo: ProductDemo = {
-  title: "From spreadsheet to first scan",
+  title: "From Spreadsheet To First Scan",
   files: {
     webm: "product-demo.webm",
     mp4: "product-demo.mp4",

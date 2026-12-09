@@ -10,7 +10,6 @@ import {
   LifeBuoy,
   MailOpen,
   PenLine,
-  Plus,
   Send,
 } from "lucide-react";
 import { Breadcrumbs } from "./Breadcrumbs";
@@ -18,45 +17,46 @@ import { ContactDesk } from "./ContactDesk";
 import { JsonLd } from "./JsonLd";
 import { Reveal } from "./MotionPrimitives";
 import { SectionHeading } from "./SectionHeading";
+import { FaqAccordion } from "./FaqAccordion";
 import { ALL_PAGES } from "@/data/pages";
 
 const STEPS = [
-  { Icon: PenLine, title: "You fill in the form", text: "Choose a category, add a subject and describe what you need." },
-  { Icon: ClipboardCheck, title: "Details are checked", text: "The form validates your entries in the browser as you type." },
-  { Icon: MailOpen, title: "Your email app opens", text: "Select the button that appears to get a ready-written message." },
-  { Icon: Send, title: "You press send", text: "Nothing is sent until you send it, so you can review or edit first." },
+  { Icon: PenLine, title: "You Fill In The Form", text: "Choose a category, add a subject and describe what you need." },
+  { Icon: ClipboardCheck, title: "Details Are Checked", text: "The form validates your entries in the browser as you type." },
+  { Icon: MailOpen, title: "Your Email App Opens", text: "Select the button that appears to get a ready-written message." },
+  { Icon: Send, title: "You Press Send", text: "Nothing is sent until you send it, so you can review or edit first." },
 ];
 
 const FAQS: { q: string; a: string; link?: { href: string; label: string } }[] = [
   {
-    q: "Do I need an account to contact you?",
-    a: "No. The form is open to everyone, whether you already use The Magic Tracker or are still looking.",
+    q: "Do I Need An Account To Contact You?",
+    a: "No. The form is open to everyone, including people who do not use The Magic Tracker yet.",
   },
   {
-    q: "Why does the form open my email app?",
+    q: "Why Does The Form Open My Email App?",
     a: "The form prepares your message and your own email app sends it. You keep a copy in your sent items, and nothing leaves until you press send.",
   },
   {
-    q: "I can't sign in. What should I do?",
+    q: "I Can't Sign In. What Should I Do?",
     a: "Start with password recovery. If that doesn't solve it, choose the Account category and tell us what happens when you try.",
-    link: { href: "/forgot-password", label: "Reset your password" },
+    link: { href: "/forgot-password", label: "Reset Your Password" },
   },
   {
-    q: "Can a larger organization get a tailored plan?",
+    q: "Can A Larger Organization Get A Tailored Plan?",
     a: "Yes. Choose the Billing category and describe your organization so we can put together a plan that fits.",
-    link: { href: "/pricing", label: "Compare plans" },
+    link: { href: "/pricing", label: "Compare Plans" },
   },
   {
-    q: "Is there a free plan?",
+    q: "Is There A Free Plan?",
     a: "Yes. The Beginner plan is free and needs no credit card.",
-    link: { href: "/signup", label: "See sign-up options" },
+    link: { href: "/signup", label: "See Sign-Up Options" },
   },
 ];
 
 const SELF_HELP: Record<string, typeof LifeBuoy> = {
-  "/support/tickets": LifeBuoy,
-  "/support/android-install": Download,
-  "/support/browser-scanning": Camera,
+  "/support/support-categories-and-ticketing": LifeBuoy,
+  "/support/android-app-installation-help": Download,
+  "/support/browser-qr-scanning-compatibility": Camera,
 };
 
 const focusRing = "outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]";
@@ -92,7 +92,7 @@ export function ContactView({ breadcrumbs }: { breadcrumbs: React.ComponentProps
                 className="font-display stagger-rise text-balance text-4xl font-extrabold leading-[1.06] tracking-tight text-[var(--text-primary)] sm:text-5xl xl:text-6xl"
                 style={{ "--i": 1 } as React.CSSProperties}
               >
-                Tell us what you need. <span className="text-gradient inline-block pb-1.5">We&apos;re listening.</span>
+                Tell Us What You Need. <span className="text-gradient inline-block pb-1.5">We&apos;re Listening.</span>
               </h1>
               <p
                 className="stagger-rise max-w-xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg"
@@ -102,11 +102,11 @@ export function ContactView({ breadcrumbs }: { breadcrumbs: React.ComponentProps
               </p>
               <div className="stagger-rise flex flex-col gap-3 sm:flex-row" style={{ "--i": 3 } as React.CSSProperties}>
                 <a href="#contact-form" className={`btn-primary btn-shine group justify-center ${focusRing}`}>
-                  Write your message
+                  Write Your Message
                   <ArrowDown className="size-4 transition-transform group-hover:translate-y-0.5 motion-reduce:transition-none" aria-hidden="true" />
                 </a>
                 <a href="#faq" className={`btn-secondary justify-center ${focusRing}`}>
-                  Read common questions
+                  Read Common Questions
                 </a>
               </div>
             </div>
@@ -149,7 +149,7 @@ export function ContactView({ breadcrumbs }: { breadcrumbs: React.ComponentProps
                   className="float-card absolute -left-2 top-0 flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] px-3 py-2 text-xs font-semibold text-[var(--text-primary)] shadow-[var(--shadow-elevated)]"
                   style={{ "--float-dur": "7s" } as React.CSSProperties}
                 >
-                  <CheckCircle2 className="size-4 text-[var(--accent)]" />
+                  <CheckCircle2 className="size-4 text-[var(--accent-deep)]" />
                   Details checked
                 </div>
                 <div
@@ -170,7 +170,7 @@ export function ContactView({ breadcrumbs }: { breadcrumbs: React.ComponentProps
       {/* What happens when you submit */}
       <section className="section-y">
         <div className="container-x">
-          <SectionHeading eyebrow="The process" title="What happens when you submit">
+          <SectionHeading eyebrow="The Process" title="What Happens When You Submit">
             Four short steps, with you in control of the last one.
           </SectionHeading>
           <ol className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -178,9 +178,6 @@ export function ContactView({ breadcrumbs }: { breadcrumbs: React.ComponentProps
               <li key={title}>
                 <Reveal delayMs={i * 90} className="h-full">
                   <div className="relative h-full overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 shadow-[var(--shadow-card)]">
-                    <span aria-hidden="true" className="font-display absolute right-4 top-2 text-5xl font-extrabold text-[var(--accent)]/15">
-                      0{i + 1}
-                    </span>
                     <span className="grid size-11 place-items-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent-deep)]">
                       <Icon className="size-5" aria-hidden="true" />
                     </span>
@@ -197,29 +194,9 @@ export function ContactView({ breadcrumbs }: { breadcrumbs: React.ComponentProps
       {/* FAQ */}
       <section id="faq" className="scroll-mt-20 border-y border-[var(--border-subtle)] bg-[var(--bg-section)]/60 section-y">
         <div className="container-x">
-          <SectionHeading eyebrow="FAQ" title="Common questions" />
-          <div className="mx-auto mt-10 max-w-3xl space-y-3">
-            {FAQS.map((f) => (
-              <details
-                key={f.q}
-                name="contact-faq"
-                className="group rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] shadow-[var(--shadow-card)] transition-colors open:border-[var(--accent)]/60 hover:border-[var(--accent)]/60"
-              >
-                <summary className={`flex cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-5 py-4 text-[15px] font-semibold text-[var(--text-primary)] [&::-webkit-details-marker]:hidden ${focusRing}`}>
-                  {f.q}
-                  <Plus className="size-4 shrink-0 text-[var(--accent)] transition-transform duration-200 group-open:rotate-45 motion-reduce:transition-none" aria-hidden="true" />
-                </summary>
-                <div className="animate-swap px-5 pb-5 text-sm leading-relaxed text-[var(--text-secondary)]">
-                  <p>{f.a}</p>
-                  {f.link && (
-                    <Link href={f.link.href} className={`mt-1 inline-flex items-center gap-1 rounded py-1 font-semibold text-[var(--accent-deep)] link-underline ${focusRing}`}>
-                      {f.link.label}
-                      <ArrowRight className="size-3.5" aria-hidden="true" />
-                    </Link>
-                  )}
-                </div>
-              </details>
-            ))}
+          <SectionHeading eyebrow="FAQ" title="Common Questions" />
+          <div className="mt-10">
+            <FaqAccordion items={FAQS} />
           </div>
         </div>
       </section>
@@ -227,7 +204,7 @@ export function ContactView({ breadcrumbs }: { breadcrumbs: React.ComponentProps
       {/* Self-help and policies */}
       <section className="section-y">
         <div className="container-x">
-          <SectionHeading eyebrow="Self-help" title="Find an answer yourself" />
+          <SectionHeading eyebrow="Self-Help" title="Find An Answer Yourself" />
           <ul className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
             {guides.map((p) => {
               const Icon = SELF_HELP[p.slug] ?? LifeBuoy;
@@ -237,7 +214,7 @@ export function ContactView({ breadcrumbs }: { breadcrumbs: React.ComponentProps
                     href={p.slug}
                     className={`tile-hover group flex h-full flex-col rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 shadow-[var(--shadow-card)] ${focusRing}`}
                   >
-                    <Icon className="size-6 text-[var(--accent)]" aria-hidden="true" />
+                    <Icon className="size-6 text-[var(--accent-deep)]" aria-hidden="true" />
                     <span className="mt-4 text-base font-bold text-[var(--text-primary)]">{p.title}</span>
                     <span className="mt-1.5 flex-1 text-sm leading-relaxed text-[var(--text-secondary)]">{p.purpose}</span>
                     <span className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[var(--accent-deep)]">
@@ -267,20 +244,20 @@ export function ContactView({ breadcrumbs }: { breadcrumbs: React.ComponentProps
       <section className="pb-10 lg:pb-16">
         <div className="container-x">
           <div className="relative isolate overflow-hidden page-hero rounded-3xl border border-[var(--border-subtle)] px-6 py-12 text-center sm:px-12 lg:py-16">
-            <h2 className="font-display text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl">Rather try it first?</h2>
+            <h2 className="font-display text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl">Rather Try It First?</h2>
             <p className="mx-auto mt-3 max-w-xl text-base leading-relaxed text-[var(--text-secondary)]">
               Start on the free Beginner plan, import your spreadsheet and print your first QR labels.
             </p>
             <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
               <Link href="/signup" className={`btn-primary btn-shine group justify-center ${focusRing}`}>
-                Get started free
+                Get Started Free
                 <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" aria-hidden="true" />
               </Link>
               <Link
                 href="/pricing"
                 className={`inline-flex items-center justify-center rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] px-5 py-2.5 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-muted)] motion-reduce:transition-none ${focusRing}`}
               >
-                View pricing
+                View Pricing
               </Link>
             </div>
           </div>

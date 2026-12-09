@@ -94,14 +94,14 @@ export function LoginForm({ onLogin = verifyLogin }: { onLogin?: (c: LoginCreden
 
   return (
     <AuthCard
-      badge={<CardBadge icon={<Lock />}>Secure sign-in</CardBadge>}
-      title="Welcome back"
+      badge={<CardBadge icon={<Lock />}>Secure Sign-In</CardBadge>}
+      title="Welcome Back"
       subtitle="Sign in to access your workspace and pick up where you left off."
     >
       <form noValidate onSubmit={onSubmit} className="space-y-4">
         <AuthInput
           inputRef={idRef}
-          label="Email ID or Username"
+          label="Email ID Or Username"
           name="identifier"
           required
           icon={Mail}
@@ -144,10 +144,10 @@ export function LoginForm({ onLogin = verifyLogin }: { onLogin?: (c: LoginCreden
           />
           <div className="mt-2 flex items-center justify-between gap-3 text-xs">
             <Link href="/forgot-password" className={`tap rounded font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] ${focusRing}`}>
-              Forgot password?
+              Forgot Password?
             </Link>
-            <Link href="/login/another-way" className={accentLink}>
-              Try another way
+            <Link href="/login/sign-in-another-way" className={accentLink}>
+              Try Another Way
             </Link>
           </div>
         </div>
@@ -162,14 +162,14 @@ export function LoginForm({ onLogin = verifyLogin }: { onLogin?: (c: LoginCreden
                 rel="noopener noreferrer"
                 className={`mt-2 flex w-fit items-center gap-1 ${accentLink}`}
               >
-                Continue to workspace
+                Continue To Workspace
                 <ExternalLink className="size-3.5" aria-hidden="true" />
               </a>
             )}
           </FormAlert>
         )}
 
-        <PrimaryButton type="submit" loading={submitting} loadingText="Signing in…">
+        <PrimaryButton type="submit" loading={submitting} loadingText="Signing In…">
           Sign In
           <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" aria-hidden="true" />
         </PrimaryButton>

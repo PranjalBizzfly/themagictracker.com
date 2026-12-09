@@ -19,14 +19,13 @@ import { FaqAccordion } from "@/components/FaqAccordion";
 import { ContactView } from "@/components/ContactView";
 import { AndroidReleaseCard } from "@/components/AndroidReleaseCard";
 import { AuthExperience } from "@/components/AuthExperience";
-import { Photo, PHOTO_FOR } from "@/components/Photo";
+import { HeroMockup } from "@/components/hero-mockups";
 import { LoginView, RegisterView } from "@/components/auth/AuthViews";
 import { SignupPlanSelector } from "@/components/SignupPlanSelector";
 import { JsonLd } from "@/components/JsonLd";
 import { Reveal } from "@/components/MotionPrimitives";
 import { ComparisonTable } from "@/components/ComparisonTable";
 import { OnThisPage } from "@/components/OnThisPage";
-import { Illustration, illustrationFor } from "@/components/illustrations";
 
 export const dynamicParams = false;
 
@@ -86,12 +85,11 @@ export default async function DynamicMagicTrackerPage({
   const isHub = page.slug === page.parent;
 
   const breadcrumbItems = breadcrumbsFor(page);
-  const art = illustrationFor(fullSlug);
   const sections = [
     { id: "overview", label: "Overview" },
     { id: "capabilities", label: "Capabilities" },
-    ...(rich.example ? [{ id: "example", label: "Example" }] : [{ id: "process", label: "How it works" }]),
-    ...(rich.prepare ? [{ id: "prepare", label: "What to prepare" }] : []),
+    ...(rich.example ? [{ id: "example", label: "Example" }] : [{ id: "process", label: "How It Works" }]),
+    ...(rich.prepare ? [{ id: "prepare", label: "What To Prepare" }] : []),
     { id: "questions", label: "Questions" },
     ...(relatedPages.length ? [{ id: "related", label: "Related" }] : []),
   ];
@@ -147,19 +145,19 @@ export default async function DynamicMagicTrackerPage({
   }
 
   // Account creation now lives at /register; this URL keeps working for old links.
-  if (fullSlug === "/signup/create") {
+  if (fullSlug === "/signup/create-your-organization") {
     return <RegisterView />;
   }
 
   if (
     fullSlug === "/login" ||
-    fullSlug === "/login/another-way" ||
+    fullSlug === "/login/sign-in-another-way" ||
     fullSlug === "/forgot-password"
   ) {
     const authMode =
       fullSlug === "/login"
         ? "login"
-        : fullSlug === "/login/another-way"
+        : fullSlug === "/login/sign-in-another-way"
         ? "another-way"
         : "forgot-password";
 
@@ -184,7 +182,7 @@ export default async function DynamicMagicTrackerPage({
     );
   }
 
-  const subtle = ["/privacy", "/terms", "/cookies", "/pricing", "/compare"].includes(fullSlug);
+  const subtle = ["/privacy-policy", "/terms-of-service", "/cookie-and-storage-policy", "/pricing", "/the-magic-tracker-vs-spreadsheets-vs-cmms"].includes(fullSlug);
 
   return (
     <div className={subtle ? "motion-subtle" : undefined}>
@@ -196,7 +194,7 @@ export default async function DynamicMagicTrackerPage({
         <div className="relative z-10 container-x">
           <Breadcrumbs items={breadcrumbItems} />
 
-          <div className={art ? "grid grid-cols-1 items-center gap-6 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-12" : ""}>
+          <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-12">
           <div className="max-w-3xl space-y-4">
             <span className="eyebrow-pill stagger-rise" style={{ "--i": 0 } as React.CSSProperties}>
               <span className="eyebrow-dot" />
@@ -213,25 +211,20 @@ export default async function DynamicMagicTrackerPage({
                 href="/signup"
                 className="btn-primary btn-shine group"
               >
-                Get started free
+                Get Started Free
                 <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0" />
               </Link>
               <Link
                 href="/contact"
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] hover:bg-[var(--bg-section)] text-[var(--text-primary)] text-sm font-semibold transition-[background-color,translate,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0"
               >
-                Ask a question
+                Ask A Question
               </Link>
             </div>
           </div>
-          {art && (
-            <div className="relative mx-auto w-full max-w-md pb-6 md:max-w-none">
-              <Photo name={PHOTO_FOR[art]} priority sizes="(min-width: 768px) 42vw, 100vw" className="aspect-[4/3] w-full" />
-              <div className="drift-up relative z-10 mx-auto -mt-14 w-[86%] max-w-[18rem] md:absolute md:-left-6 md:bottom-0 md:mt-0">
-                <Illustration name={art} compact />
-              </div>
-            </div>
-          )}
+          <div className="min-w-0">
+            <HeroMockup page={page} content={rich} />
+          </div>
           </div>
         </div>
       </section>
@@ -243,21 +236,33 @@ export default async function DynamicMagicTrackerPage({
         <section className="section-y border-b border-[var(--border-subtle)]">
           <div className="container-x">
             <PricingSection />
+            <Link
+              href="/pricing/fair-price-guarantee"
+              className="card-enterprise mt-8 flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between"
+            >
+              <span>
+                <span className="block font-display text-lg font-bold text-[var(--text-primary)]">Fair Price Guarantee</span>
+                <span className="block text-sm text-[var(--text-secondary)]">Paid plan pricing by country, using GDP per capita. Find your country and its tier.</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--accent-deep)]">
+                See country pricing <ArrowRight className="size-4" />
+              </span>
+            </Link>
           </div>
         </section>
       )}
 
       {(fullSlug === "/login" ||
-        fullSlug === "/login/another-way" ||
+        fullSlug === "/login/sign-in-another-way" ||
         fullSlug === "/forgot-password" ||
-        fullSlug === "/signup/create") && (
+        fullSlug === "/signup/create-your-organization") && (
         <section className="section-y border-b border-[var(--border-subtle)]">
           <div className="container-x">
             <AuthExperience
               mode={
                 fullSlug === "/login"
                   ? "login"
-                  : fullSlug === "/login/another-way"
+                  : fullSlug === "/login/sign-in-another-way"
                   ? "another-way"
                   : fullSlug === "/forgot-password"
                   ? "forgot-password"
@@ -268,7 +273,7 @@ export default async function DynamicMagicTrackerPage({
         </section>
       )}
 
-      {fullSlug === "/compare" && (
+      {fullSlug === "/the-magic-tracker-vs-spreadsheets-vs-cmms" && (
         <section className="section-y border-b border-[var(--border-subtle)]">
           <div className="container-x">
             <ComparisonTable />
@@ -276,13 +281,13 @@ export default async function DynamicMagicTrackerPage({
         </section>
       )}
 
-      {fullSlug === "/get-the-app" && (
+      {fullSlug === "/get-the-android-field-app" && (
         <section className="section-y border-b border-[var(--border-subtle)]">
           <div className="container-x grid grid-cols-1 md:grid-cols-2 gap-6">
             <AndroidReleaseCard />
             <div className="p-6 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-section)] space-y-3">
               <h2 className="font-display text-xl font-bold text-[var(--text-primary)]">
-                Browser installation note
+                Browser Installation Note
               </h2>
               <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
                 Android will ask you to allow installs from your browser the first time. Turn on{" "}
@@ -301,7 +306,7 @@ export default async function DynamicMagicTrackerPage({
             <div className="flex items-center justify-between gap-4 mb-8">
               <div>
                 <h2 className="font-display text-2xl font-extrabold text-[var(--text-primary)]">
-                  All pages in {categoryLabel(page.category)} ({categoryPages.length})
+                  All Pages In {categoryLabel(page.category)} ({categoryPages.length})
                 </h2>
                 <p className="text-sm text-[var(--text-secondary)] mt-1">
                   Explore every topic in this section.
@@ -344,7 +349,7 @@ export default async function DynamicMagicTrackerPage({
           <div className="container-x">
             <Reveal variant="group" className="mb-8">
               <h2 className="font-display text-2xl font-extrabold text-[var(--text-primary)]">
-                Browse glossary terms
+                Browse Glossary Terms
               </h2>
             </Reveal>
             <Reveal as="ul" variant="stagger" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -401,7 +406,7 @@ export default async function DynamicMagicTrackerPage({
         <div className="container-x">
           <Reveal variant="group" className="mb-8">
             <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)]">
-              Verified capabilities included
+              Verified Capabilities Included
             </h2>
           </Reveal>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -453,7 +458,7 @@ export default async function DynamicMagicTrackerPage({
             {rich.benefits && (
               <div className="self-start rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-section)] p-6 lg:col-span-5">
                 <h2 className="font-display text-xl font-extrabold text-[var(--text-primary)]">
-                  What this changes day to day
+                  What This Changes Day To Day
                 </h2>
                 <Reveal as="ul" variant="stagger" className="mt-4 space-y-3">
                   {rich.benefits.map((benefit) => (
@@ -474,15 +479,15 @@ export default async function DynamicMagicTrackerPage({
           <div className="container-x max-w-4xl">
             <Reveal variant="group" className="mb-6">
               <h2 className="font-display text-2xl font-extrabold text-[var(--text-primary)] sm:text-3xl">
-                What to prepare
+                What To Prepare
               </h2>
             </Reveal>
             <div className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)]">
               <table className="w-full border-collapse text-left text-sm">
                 <thead className="bg-[var(--bg-section)] text-xs uppercase tracking-wider text-[var(--text-muted)]">
                   <tr>
-                    <th scope="col" className="w-2/5 px-4 py-3 font-bold sm:px-6">Have ready</th>
-                    <th scope="col" className="px-4 py-3 font-bold sm:px-6">Why it matters</th>
+                    <th scope="col" className="w-2/5 px-4 py-3 font-bold sm:px-6">Have Ready</th>
+                    <th scope="col" className="px-4 py-3 font-bold sm:px-6">Why It Matters</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[var(--border-subtle)]">
@@ -505,7 +510,7 @@ export default async function DynamicMagicTrackerPage({
           <div className="container-x">
             <Reveal variant="group" className="mb-8">
               <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)]">
-                How it works in practice
+                How It Works In Practice
               </h2>
             </Reveal>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -543,7 +548,7 @@ export default async function DynamicMagicTrackerPage({
           <div className="container-x">
             <Reveal variant="group" className="mb-6">
               <h2 className="font-display text-2xl font-extrabold text-[var(--text-primary)]">
-                Related pages
+                Related Pages
               </h2>
             </Reveal>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">

@@ -12,9 +12,9 @@ type Phase = "ready" | "scanning" | "found";
 type View = "details" | "report";
 
 const STEPS: { id: Phase; title: string; detail: string }[] = [
-  { id: "ready", title: "Stick a label on the asset", detail: "Generate QR labels one at a time or in batches and print them." },
-  { id: "scanning", title: "Point any phone camera at it", detail: "The scan opens in the browser, so there is nothing to install." },
-  { id: "found", title: "See the asset or report a problem", detail: "Field staff can also use the Android app for faster scanning and photos." },
+  { id: "ready", title: "Stick A Label On The Asset", detail: "Generate QR labels one at a time or in batches and print them." },
+  { id: "scanning", title: "Point Any Phone Camera At It", detail: "The scan opens in the browser, so there is nothing to install." },
+  { id: "found", title: "See The Asset Or Report A Problem", detail: "Field staff can also use the Android app for faster scanning and photos." },
 ];
 
 const DETAILS = [
@@ -62,8 +62,8 @@ export function ScanExperience() {
             </li>
           ))}
         </Reveal>
-        <Link href="/features/browser-qr-scanning" className="link-underline inline-flex items-center gap-1.5 py-2 text-sm font-semibold text-[var(--accent-deep)]">
-          How browser scanning works <ArrowRight className="size-4" />
+        <Link href="/features/browser-qr-camera-scanning" className="link-underline inline-flex items-center gap-1.5 py-2 text-sm font-semibold text-[var(--accent-deep)]">
+          How Browser Scanning Works <ArrowRight className="size-4" />
         </Link>
       </div>
 
@@ -74,11 +74,11 @@ export function ScanExperience() {
             {/* Printed label */}
             <div className="scan-label relative w-full max-w-[15rem] rounded-2xl border border-slate-200 bg-[#ffffff] p-5 text-center text-[#0a1d3c] shadow-[var(--shadow-elevated)]">
               <QRCodeSVG
-                value={`${SITE_CONFIG.domain}/features/browser-qr-scanning`}
+                value={`${SITE_CONFIG.domain}/features/browser-qr-camera-scanning`}
                 size={150}
                 fgColor="#0a1d3c"
                 className="mx-auto h-auto w-32 sm:w-[150px]"
-                title="Example asset label. Scanning it opens our browser scanning page."
+                title="Example Asset Label. Scanning It Opens Our Browser Scanning Page."
               />
               <p className="mt-3 font-mono text-sm font-bold !text-[#0a1d3c]">LAP-0412</p>
               <p className="text-xs text-[#475569]">ThinkPad T14</p>
@@ -110,7 +110,7 @@ export function ScanExperience() {
                           onClick={() => setView(v)}
                           className={`min-h-9 rounded-md text-xs font-semibold ${view === v ? "bg-[var(--bg-card)] text-[var(--text-primary)] shadow-sm" : "text-[var(--text-secondary)]"}`}
                         >
-                          {v === "details" ? "Asset" : "Report problem"}
+                          {v === "details" ? "Asset" : "Report Problem"}
                         </button>
                       ))}
                     </div>
@@ -133,7 +133,7 @@ export function ScanExperience() {
                 )}
               </div>
               <button type="button" onClick={scan} disabled={phase === "scanning"} className="btn-primary mt-3 w-full justify-center disabled:opacity-60">
-                {phase === "found" ? "Scan again" : "Scan the label"}
+                {phase === "found" ? "Scan Again" : "Scan The Label"}
               </button>
             </div>
           </div>

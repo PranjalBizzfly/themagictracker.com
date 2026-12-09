@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Inter, Manrope, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import "./depth3d.css";
+import "./luxe.css";
+import "./lifecycle3d.css";
 import { LayoutShell } from "@/components/LayoutShell";
 import { SITE_CONFIG } from "@/data/site";
 
@@ -25,11 +28,11 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.domain),
   title: {
-    default: "The Magic Tracker — Asset Tracking, Maintenance & Reporting",
+    default: "The Magic Tracker | Asset Tracking, Maintenance & Reporting",
     template: "%s | The Magic Tracker",
   },
   description:
-    "Every asset your organization owns, in one place. Track equipment from purchase to write-off, schedule maintenance before it is due, and know who has what — with QR labels anyone can scan.",
+    "Every asset your organization owns, in one place. Track equipment from purchase to write-off, schedule maintenance before it is due, and know who has what, with QR labels anyone can scan.",
   icons: {
     icon: "/favicon.svg",
   },
@@ -49,6 +52,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
+      data-scroll-behavior="smooth"
       className={`${inter.variable} ${manrope.variable} ${jetbrainsMono.variable}`}
     >
       <head>

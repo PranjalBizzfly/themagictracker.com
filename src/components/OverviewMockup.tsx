@@ -88,7 +88,7 @@ export function OverviewMockup() {
       onBlurCapture={() => setPaused(false)}
     >
       {/* Gradient rim and deep shadow lift the window off the page. */}
-      <div className="hero-enter rounded-[1.4rem] bg-[linear-gradient(160deg,rgba(29,78,216,0.35),rgba(16,168,116,0.12)_40%,rgba(16,168,116,0.4))] p-px shadow-[0_40px_80px_-32px_rgba(10,29,60,0.35),0_12px_28px_-18px_rgba(10,29,60,0.25)] dark:shadow-[0_40px_90px_-30px_rgba(0,0,0,0.8),0_0_60px_-30px_rgba(61,213,152,0.35)]">
+      <div className="hero-enter rounded-[1.4rem] bg-[linear-gradient(160deg,rgba(29,78,216,0.35),rgba(17,173,165,0.12)_40%,rgba(17,173,165,0.4))] p-px shadow-[0_40px_80px_-32px_rgba(10,29,60,0.35),0_12px_28px_-18px_rgba(10,29,60,0.25)] dark:shadow-[0_40px_90px_-30px_rgba(0,0,0,0.8),0_0_60px_-30px_rgba(45,212,200,0.35)]">
       <div className="overflow-hidden rounded-[calc(1.4rem-1px)] bg-[var(--bg-card)]">
       {/* Top Window Chrome */}
       <div className="px-4 py-3 bg-[var(--bg-section)] border-b border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-2">
@@ -196,7 +196,7 @@ export function OverviewMockup() {
                       <div
                         className={`w-full rounded-t-md ${seenOverview ? "" : "animate-bar"} ${
                           idx === 6
-                            ? "bg-[linear-gradient(180deg,#3dd598,#10a874)]"
+                            ? "bg-[linear-gradient(180deg,#2dd4c8,#11ada5)]"
                             : "bg-[linear-gradient(180deg,rgba(29,78,216,0.55),rgba(29,78,216,0.2))] dark:bg-[linear-gradient(180deg,rgba(96,165,250,0.6),rgba(96,165,250,0.18))]"
                         }`}
                         style={{ height: `${val}%`, animationDelay: `${300 + idx * 90}ms` }}
@@ -292,9 +292,9 @@ export function OverviewMockup() {
             <div className="p-3.5 rounded-xl border border-[var(--border-subtle)] space-y-2.5">
               <div className="text-xs font-semibold text-[var(--text-primary)]">Repair queue</div>
               {[
-                { title: "Cracked screen", priority: "High", state: "Awaiting approval", tone: "bg-[#fbe9e1] text-[#c2410c] dark:bg-[#f97316]/15 dark:text-[#fb923c]" },
-                { title: "Fan noise", priority: "Medium", state: "In progress", tone: "bg-[#fbf1dc] text-[#a86a06]" },
-                { title: "Loose hinge", priority: "Low", state: "Completed", tone: "bg-[var(--accent-soft)] text-[var(--accent-deep)]" },
+                { title: "Cracked Screen", priority: "High", state: "Awaiting approval", tone: "bg-[#fbe9e1] text-[#c2410c] dark:bg-[#f97316]/15 dark:text-[#fb923c]" },
+                { title: "Fan Noise", priority: "Medium", state: "In progress", tone: "bg-[#fbf1dc] text-[#a86a06]" },
+                { title: "Loose Hinge", priority: "Low", state: "Completed", tone: "bg-[var(--accent-soft)] text-[var(--accent-deep)]" },
               ].map((r) => (
                 <div key={r.title} className="flex items-center justify-between text-xs">
                   <div>

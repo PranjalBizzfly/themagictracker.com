@@ -63,7 +63,7 @@ export function SignOutButton({ onSignOut, redirectTo = "/signed-out", className
       ) : (
         <LogOut className="size-4" aria-hidden="true" />
       )}
-      {busy ? "Signing out…" : children ?? "Sign out"}
+      {busy ? "Signing Out…" : children ?? "Sign Out"}
     </button>
   );
 }

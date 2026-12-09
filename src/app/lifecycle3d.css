@@ -1,0 +1,78 @@
+/* ============ Lifecycle coverflow (LifecycleStackSection) ============ */
+.cf-section { overflow-x: clip; }
+.cf-tab { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 0.6rem 0.25rem; border-radius: 0.9rem; color: var(--text-secondary); background: var(--bg-card); border: 1px solid var(--border-subtle); box-shadow: 0 1px 0 var(--depth-light) inset, 0 8px 16px -12px var(--depth-edge); transition: translate 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease; }
+.cf-tab:hover { translate: 0 -3px; }
+.cf-tab-on { color: #fff; background: linear-gradient(145deg, #0a1d3c, #0b5a5e); border-color: transparent; box-shadow: 0 16px 28px -14px rgba(10, 29, 60, 0.7); translate: 0 -3px; }
+.cf-stage { perspective: 1800px; perspective-origin: 50% 40%; padding: 1rem 0 2rem; touch-action: pan-y; user-select: none; }
+.cf-track { display: grid; transform-style: preserve-3d; }
+.cf-card {
+  grid-area: 1 / 1;
+  width: min(100%, 58rem);
+  margin-inline: auto;
+  align-self: start;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease, filter 0.6s ease, visibility 0s;
+  transform: translateX(calc(var(--o) * 64%)) translateZ(calc(var(--a) * -260px)) rotateY(calc(var(--o) * -42deg)) scale(calc(1 - var(--a) * 0.06));
+  opacity: calc(1 - var(--a) * 0.55);
+  filter: blur(calc(var(--a) * 1.5px));
+  z-index: calc(10 - var(--a));
+}
+.cf-card:not([data-active]) { cursor: pointer; }
+.cf-card:not([data-active]):hover { filter: blur(0.5px); }
+/* Cards more than one step away are hidden. */
+.cf-card[style*="--a: 2"], .cf-card[style*="--a: 3"], .cf-card[style*="--a: 4"], .cf-card[style*="--a: 5"] { opacity: 0; visibility: hidden; }
+.cf-face { padding: 1.5rem; border-radius: 1.75rem; color: #fff; background: linear-gradient(155deg, #0a1d3c 0%, #0c3550 60%, #0b5a5e 135%); border: 1px solid rgba(45, 212, 200, 0.28); box-shadow: 0 50px 90px -40px rgba(10, 29, 60, 0.75), 0 1px 0 rgba(255, 255, 255, 0.1) inset; position: relative; overflow: hidden; }
+.cf-face::before { content: ""; position: absolute; width: 22rem; height: 22rem; right: -8rem; top: -10rem; border-radius: 50%; background: radial-gradient(circle, rgba(45, 212, 200, 0.3), transparent 65%); pointer-events: none; }
+.cf-face > * { position: relative; }
+@media (min-width: 640px) { .cf-face { padding: 2rem; } }
+.cf-icon { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 0.8rem; color: #7ee8e0; background: rgba(45, 212, 200, 0.12); border: 1px solid rgba(45, 212, 200, 0.35); }
+.cf-arrow { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 999px; color: var(--text-primary); background: var(--bg-card); border: 1px solid var(--border-subtle); box-shadow: 0 10px 20px -12px var(--depth-edge); transition: translate 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease; }
+.cf-arrow:hover:not(:disabled) { translate: 0 -2px; box-shadow: 0 16px 26px -12px rgba(17, 173, 165, 0.5); }
+.cf-arrow:disabled { opacity: 0.35; cursor: not-allowed; }
+.cf-dot { width: 0.5rem; height: 0.5rem; border-radius: 999px; background: var(--border-strong); transition: width 0.3s ease, background 0.3s ease; }
+.cf-dot-on { width: 1.75rem; background: var(--accent); }
+@media (max-width: 767px) {
+  .cf-card { transform: translateX(calc(var(--o) * 40%)) rotateY(calc(var(--o) * -25deg)) scale(0.94); }
+  .cf-card:not([data-active]) { opacity: 0; visibility: hidden; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cf-card { transition: opacity 0.2s ease; transform: none; filter: none; }
+  .cf-card:not([data-active]) { opacity: 0; visibility: hidden; }
+  .cf-tab, .cf-arrow, .cf-dot { transition: none; }
+}
+
+/* ============ Story flip card (LifecycleStorySection) ============ */
+.story-switch { position: relative; padding: 0.3rem; border-radius: 999px; background: var(--bg-card); border: 1px solid var(--border-subtle); box-shadow: 0 1px 0 var(--depth-light) inset, 0 14px 26px -16px var(--depth-edge); }
+.story-switch-thumb { position: absolute; top: 0.3rem; bottom: 0.3rem; left: 0.3rem; width: calc((100% - 0.6rem) / 3); border-radius: 999px; background: linear-gradient(135deg, #0a1d3c, #0b5a5e); box-shadow: 0 10px 20px -8px rgba(10, 29, 60, 0.6); transition: transform 0.55s cubic-bezier(0.34, 1.4, 0.64, 1); }
+.story-switch-btn { position: relative; z-index: 1; padding: 0.7rem 0.5rem; border-radius: 999px; font-size: 13px; font-weight: 700; color: var(--text-secondary); transition: color 0.3s ease; }
+.story-switch-btn-on { color: #fff; }
+.story-flip { display: grid; perspective: 2000px; perspective-origin: 50% 30%; }
+.story-flip-card { grid-area: 1 / 1; transform-style: preserve-3d; transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease, visibility 0s linear 0.9s; }
+.story-flip-card[data-pos="front"] { transform: rotateY(0deg); opacity: 1; visibility: visible; transition-delay: 0s; z-index: 2; }
+.story-flip-card[data-pos="left"] { transform: translateX(-12%) rotateY(70deg) scale(0.92); opacity: 0; visibility: hidden; }
+.story-flip-card[data-pos="right"] { transform: translateX(12%) rotateY(-70deg) scale(0.92); opacity: 0; visibility: hidden; }
+.story-flip-face { padding: 1.5rem; border-radius: 2rem; background: linear-gradient(155deg, #0a1d3c 0%, #0c3550 60%, #0b5a5e 135%); border: 1px solid rgba(45, 212, 200, 0.28); box-shadow: 0 50px 90px -42px rgba(10, 29, 60, 0.75), 0 1px 0 rgba(255, 255, 255, 0.1) inset; position: relative; overflow: hidden; }
+.story-flip-face::before { content: ""; position: absolute; width: 26rem; height: 26rem; left: -9rem; bottom: -12rem; border-radius: 50%; background: radial-gradient(circle, rgba(37, 99, 235, 0.28), transparent 65%); pointer-events: none; }
+.story-flip-face > * { position: relative; }
+@media (min-width: 640px) { .story-flip-face { padding: 2.5rem; } }
+@media (min-width: 1024px) { .story-flip-face { padding: 3rem; } }
+.story-point { transition: translate 0.25s ease; }
+.story-point:hover { translate: 4px 0; }
+@media (prefers-reduced-motion: reduce) {
+  .story-flip-card { transition: opacity 0.2s ease; transform: none !important; }
+  .story-switch-thumb, .story-switch-btn { transition: none; }
+}
+
+/* ---- Coverflow refinements ---- */
+.cf-face { min-height: 25rem; }
+.cf-ghost { position: absolute !important; right: 1.25rem; bottom: -1.5rem; font: 800 9rem/1 var(--font-display, inherit); letter-spacing: -0.05em; color: transparent; -webkit-text-stroke: 1px rgba(126, 232, 224, 0.16); pointer-events: none; user-select: none; }
+.cf-sub { display: inline-flex; gap: 0.25rem; padding: 0.25rem; border-radius: 999px; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.12); }
+.cf-sub-btn { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.45rem 0.95rem; border-radius: 999px; font-size: 13px; font-weight: 700; color: rgba(255, 255, 255, 0.7); transition: background 0.3s ease, color 0.3s ease; }
+.cf-sub-btn:hover { color: #fff; }
+.cf-sub-on { color: #0a1d3c; background: linear-gradient(135deg, #bff3ee, #7ee8e0); }
+.cf-module { animation: cf-in 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes cf-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.cf-card { transform: translateX(calc(var(--o) * 58%)) translateZ(calc(var(--a) * -200px)) rotateY(calc(var(--o) * -32deg)) scale(calc(1 - var(--a) * 0.05)); opacity: calc(1 - var(--a) * 0.5); filter: blur(calc(var(--a) * 0.8px)) saturate(calc(1 - var(--a) * 0.3)); }
+.cf-card:not([data-active]) .cf-face { box-shadow: 0 30px 60px -36px rgba(10, 29, 60, 0.6); }
+.lc-row:hover { translate: none; }
+@media (prefers-reduced-motion: reduce) { .cf-module { animation: none; } }

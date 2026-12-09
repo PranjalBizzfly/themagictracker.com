@@ -5,3 +5,11 @@ build
 next-env.d.ts
 *.tsbuildinfo
 .env*.local
+
+# AMA data (local JSON store)
+.data
+
+# Temporary build output
+.next-test
+.scratch
+.startlog.txt

@@ -19,9 +19,9 @@ interface AuthShellProps {
 }
 
 const TRUST = [
-  { Icon: Users, label: "Role-based access" },
-  { Icon: History, label: "Audit-logged" },
-  { Icon: ShieldCheck, label: "Secure by design" },
+  { Icon: Users, label: "Role-Based Access" },
+  { Icon: History, label: "Audit-Logged" },
+  { Icon: ShieldCheck, label: "Secure By Design" },
 ];
 
 /**
@@ -79,7 +79,7 @@ export function AuthShell({ badge, headline, highlight, subtitle, features, chil
         <ul className="hidden flex-wrap gap-x-6 gap-y-2 border-t border-[var(--border-subtle)] pt-4 text-xs font-medium text-[var(--text-muted)] sm:flex">
           {TRUST.map(({ Icon, label }) => (
             <li key={label} className="inline-flex items-center gap-1.5">
-              <Icon className="size-3.5 text-[var(--accent)]" aria-hidden="true" />
+              <Icon className="size-3.5 text-[var(--accent-deep)]" aria-hidden="true" />
               {label}
             </li>
           ))}
@@ -95,7 +95,7 @@ export function AuthShell({ badge, headline, highlight, subtitle, features, chil
             className={`inline-flex h-9 items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3.5 text-[13px] font-semibold text-[var(--text-primary)] transition-[background-color,border-color,translate] duration-200 hover:-translate-y-0.5 hover:border-[var(--border-strong)] hover:bg-[var(--bg-muted)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${focusRing}`}
           >
             <ArrowLeft className="size-3.5" aria-hidden="true" />
-            Back to website
+            Back To Website
           </Link>
         </div>
 

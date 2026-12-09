@@ -1,3 +1,22 @@
+import { PAGE_BY_SLUG } from "./pages";
+
+/** Page name for an internal link. Menus and footers show this, so link text always matches the page. */
+const APP_ROUTE_NAMES: Record<string, string> = {
+  "/sitemap-directory": "Explore All Pages",
+  "/register": "Register",
+  "/signed-out": "Signed Out",
+  "/signup/check-email": "Check Email",
+  "/signup/success": "Success",
+};
+
+export const pageName = (href: string): string => {
+  if (href === "/") return "Home";
+  if (APP_ROUTE_NAMES[href]) return APP_ROUTE_NAMES[href];
+  const page = PAGE_BY_SLUG[href];
+  if (!page) throw new Error(`No page at ${href}`);
+  return page.title;
+};
+
 export const SITE_CONFIG = {
   name: "The Magic Tracker",
   domain: "https://themagictracker.com",
@@ -6,7 +25,7 @@ export const SITE_CONFIG = {
   positioning: "Better than a spreadsheet, lighter than a CMMS.",
   supportEmail: "support@1xl.com",
   phones: [
-    { label: "Toll-free", display: "800 1234 1234", href: "tel:80012341234" },
+    { label: "Toll-Free", display: "800 1234 1234", href: "tel:80012341234" },
     { label: "Mobile", display: "+971 56 360 1234", href: "tel:+971563601234" },
   ],
   address: {
@@ -30,7 +49,7 @@ export interface NavItem {
   columns: MegaMenuColumn[];
 }
 
-export const NAV_ITEMS: NavItem[] = [
+const NAV_SOURCE: NavItem[] = [
   {
     id: "platform",
     label: "Platform",
@@ -39,92 +58,120 @@ export const NAV_ITEMS: NavItem[] = [
       {
         heading: "Core Modules",
         hubHref: "/platform",
-        hubLabel: "All 25 platform pages",
+        hubLabel: "All 25 Platform Pages",
         links: [
-          { label: "Operations Dashboard", href: "/platform/dashboard", desc: "Live KPIs, allocations & portfolio value" },
+          { label: "Operations Dashboard", href: "/platform/operations-dashboard", desc: "Live KPIs, allocations & portfolio value" },
           { label: "Asset Register", href: "/platform/asset-register", desc: "Tags, serials, categories & live status" },
-          { label: "Allocations", href: "/platform/allocations", desc: "Handover records, returns & custody" },
+          { label: "Allocations", href: "/platform/asset-allocations", desc: "Handover records, returns & custody" },
           { label: "Preventive Maintenance", href: "/platform/preventive-maintenance", desc: "Recurring schedules & overdue alerts" },
-          { label: "Repairs Management", href: "/platform/repairs", desc: "Priority queues, estimates & vendors" },
-          { label: "Consumables & Thresholds", href: "/platform/consumables", desc: "Stock levels & low-stock alerts" },
+          { label: "Repairs Management", href: "/platform/repairs-management", desc: "Priority queues, estimates & vendors" },
+          { label: "Consumables & Thresholds", href: "/platform/consumables-tracking", desc: "Stock levels & low-stock alerts" },
         ],
       },
       {
         heading: "Lifecycle & Compliance",
         hubHref: "/features",
-        hubLabel: "All 40 feature pages",
+        hubLabel: "All 40 Feature Pages",
         links: [
           { label: "QR Label Generation", href: "/features/qr-label-generation", desc: "Single & batch printable QR labels" },
-          { label: "Browser & Android Scanning", href: "/features/browser-qr-scanning", desc: "Scan with any phone camera" },
-          { label: "Field Audits & Cycles", href: "/platform/field-audits", desc: "Physical verification & discrepancies" },
-          { label: "Depreciation & GST Credit", href: "/platform/depreciation", desc: "Book values without formulas" },
-          { label: "Loss & Damage Recovery", href: "/platform/recovery", desc: "Incidents, investigations & claims" },
-          { label: "Dead Assets & Write-Offs", href: "/platform/dead-assets", desc: "Retirements, disposals & reinstatements" },
+          { label: "Browser & Android Scanning", href: "/features/browser-qr-camera-scanning", desc: "Scan with any phone camera" },
+          { label: "Field Audits & Cycles", href: "/platform/field-audits-and-audit-cycles", desc: "Physical verification & discrepancies" },
+          { label: "Depreciation & GST Credit", href: "/platform/depreciation-and-gst-credit", desc: "Book values without formulas" },
+          { label: "Loss & Damage Recovery", href: "/platform/loss-and-damage-recovery", desc: "Incidents, investigations & claims" },
+          { label: "Dead Assets & Write-Offs", href: "/platform/dead-assets-and-write-offs", desc: "Retirements, disposals & reinstatements" },
         ],
       },
     ],
   },
   {
-    id: "workflows",
-    label: "Workflows",
+    id: "learn",
+    label: "Learn",
     href: "/workflows",
     columns: [
       {
-        heading: "Operational Workflows",
+        heading: "Workflows",
         hubHref: "/workflows",
-        hubLabel: "All 30 workflow pages",
+        hubLabel: "All Workflows",
         links: [
-          { label: "Request, Approve & Allocate", href: "/workflows/request-approve-allocate", desc: "One-click approvals & instant custody" },
-          { label: "Employee Onboarding", href: "/workflows/employee-onboarding", desc: "Provision gear for new joiners" },
-          { label: "Offboarding & Exit Clearance", href: "/workflows/employee-offboarding", desc: "Reclaim assets before departure" },
-          { label: "Bulk QR Rollout", href: "/workflows/bulk-qr-rollout", desc: "Tag offices and campuses fast" },
-          { label: "End-to-End Repair Workflow", href: "/workflows/repair-approval-workflow", desc: "Triage, estimate approval & vendor billing" },
-          { label: "Physical Audit Cycle", href: "/workflows/annual-audit-cycle", desc: "Verify assets across every site" },
+          { label: "", href: "/workflows/request-approve-and-allocate-flow", desc: "One-click approvals & instant custody" },
+          { label: "", href: "/workflows/new-joiner-equipment-provisioning", desc: "Provision gear for new joiners" },
+          { label: "", href: "/workflows/employee-offboarding-and-exit-clearance", desc: "Reclaim assets before departure" },
+          { label: "", href: "/workflows/bulk-qr-tagging-and-rollout", desc: "Tag offices and campuses fast" },
+          { label: "", href: "/workflows/physical-audit-cycle-execution", desc: "Verify assets across every site" },
         ],
       },
       {
-        heading: "Analytics & Connectivity",
-        hubHref: "/analytics",
-        hubLabel: "All 30 analytics pages",
+        heading: "Guides & Reference",
+        hubHref: "/guides",
+        hubLabel: "All Guides",
         links: [
-          { label: "Scheduled PDF & Excel Reports", href: "/analytics/scheduled-pdf-excel-reports", desc: "Daily, weekly & monthly email delivery" },
-          { label: "Immutable Activity Log", href: "/analytics/activity-log-monitoring", desc: "Every change and QR scan recorded" },
-          { label: "REST API & API Keys", href: "/integrations/rest-api", desc: "Connect internal systems securely" },
-          { label: "HR & Recruitment Sync", href: "/integrations/hr-systems", desc: "Joiners, leavers & sync logs" },
-          { label: "Gmail & Custom SMTP", href: "/integrations/custom-smtp", desc: "Send notifications from your domain" },
-          { label: "Android Field App", href: "/get-the-app", desc: "Faster scanning & photo capture" },
+          { label: "", href: "/guides/quickstart-set-up-in-an-afternoon", desc: "Launch live tracking the same day" },
+          { label: "", href: "/guides/importing-your-first-spreadsheet", desc: "CSV & Excel column mapping" },
+          { label: "", href: "/guides/printing-and-applying-qr-labels", desc: "Single & batch label workflows" },
+          { label: "", href: "/faq", desc: "Answers by topic" },
+          { label: "", href: "/glossary", desc: "Plain-English terminology" },
         ],
       },
     ],
   },
   {
-    id: "solutions",
-    label: "Solutions",
-    href: "/solutions",
+    id: "about",
+    label: "About",
+    href: "/about",
     columns: [
       {
-        heading: "By Industry",
-        hubHref: "/solutions",
-        hubLabel: "All 30 solution pages",
+        heading: "Company",
+        hubHref: "/about",
+        hubLabel: "About Us",
         links: [
-          { label: "IT Departments", href: "/solutions/it-departments", desc: "Laptops, monitors, warranties & onboarding" },
-          { label: "Facilities Management", href: "/solutions/facilities", desc: "Furniture, HVAC, electrical & vendors" },
-          { label: "Manufacturing", href: "/solutions/manufacturing", desc: "Machinery, service history & spare parts" },
-          { label: "Healthcare", href: "/solutions/healthcare", desc: "Medical devices, calibration & serial tracing" },
-          { label: "Education & Campuses", href: "/solutions/education", desc: "Multi-campus classroom & lab gear" },
-          { label: "Finance & Audit", href: "/solutions/finance-audit", desc: "Valuations, depreciation & exports" },
+          { label: "", href: "/about/our-story", desc: "How the product came about" },
+          { label: "", href: "/about/mission-and-vision", desc: "Purpose and direction" },
+          { label: "", href: "/about/our-values", desc: "Principles you can see in the product" },
+          { label: "", href: "/about/leadership", desc: "How leadership is introduced" },
+          { label: "", href: "/about/our-team", desc: "Teams and capabilities" },
         ],
       },
       {
-        heading: "Governance & Roles",
-        hubHref: "/roles",
-        hubLabel: "All 15 role & admin pages",
+        heading: "Proof & Presence",
+        hubHref: "/customers",
+        hubLabel: "Customers",
         links: [
-          { label: "Security & Data Isolation", href: "/security", desc: "Server-checked org separation & bcrypt" },
-          { label: "Role-Based Access Control", href: "/security/role-based-access", desc: "Admins, Managers, Staff, Techs & Auditors" },
-          { label: "Multi-Company Groups", href: "/features/multi-company-groups", desc: "Separate ownership across subsidiaries" },
-          { label: "Sites, Floors & Rooms", href: "/features/locations-hierarchy", desc: "Model every physical location" },
-          { label: "Compare vs. Sheets & CMMS", href: "/compare", desc: "See where The Magic Tracker sits" },
+          { label: "", href: "/customers/case-studies", desc: "Documented rollouts" },
+          { label: "", href: "/about/locations", desc: "Where to find us" },
+          { label: "", href: "/about/awards-and-recognition", desc: "Recognition, stated carefully" },
+          { label: "", href: "/corporate-information/careers", desc: "Working with us" },
+          { label: "", href: "/corporate-information/news", desc: "Announcements" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "products",
+    label: "Products",
+    href: "/our-product-family",
+    columns: [
+      {
+        heading: "Product & Plans",
+        hubHref: "/our-product-family",
+        hubLabel: "Our Products",
+        links: [
+          { label: "", href: "/pricing", desc: "Beginner, Pro and Premium" },
+          { label: "", href: "/pricing/plan-feature-comparison", desc: "Side-by-side plan comparison" },
+          { label: "", href: "/get-the-android-field-app", desc: "Faster scanning & photo capture" },
+          { label: "", href: "/integrations", desc: "API, email, HR sync and more" },
+          { label: "", href: "/the-magic-tracker-vs-spreadsheets-vs-cmms", desc: "Where The Magic Tracker sits" },
+        ],
+      },
+      {
+        heading: "By Industry",
+        hubHref: "/solutions",
+        hubLabel: "All Solutions",
+        links: [
+          { label: "", href: "/industries-we-serve/it-departments", desc: "Laptops, monitors, warranties & onboarding" },
+          { label: "", href: "/industries-we-serve/facilities-management", desc: "Furniture, HVAC, electrical & vendors" },
+          { label: "", href: "/industries-we-serve/manufacturing-operations", desc: "Machinery, service history & spare parts" },
+          { label: "", href: "/industries-we-serve/healthcare-organizations", desc: "Medical devices & calibration" },
+          { label: "", href: "/industries-we-serve/education-and-campuses", desc: "Multi-campus classroom & lab gear" },
         ],
       },
     ],
@@ -132,47 +179,148 @@ export const NAV_ITEMS: NavItem[] = [
   {
     id: "resources",
     label: "Resources",
-    href: "/guides",
+    href: "/resources",
     columns: [
       {
-        heading: "Guides & Documentation",
-        hubHref: "/guides",
-        hubLabel: "All 30 guide pages",
+        heading: "Library",
+        hubHref: "/resources",
+        hubLabel: "All Resources",
         links: [
-          { label: "Quickstart: Set Up in an Afternoon", href: "/guides/quickstart-same-day", desc: "Launch live tracking the same day" },
-          { label: "Importing Your First Spreadsheet", href: "/guides/import-spreadsheet", desc: "CSV & Excel column mapping" },
-          { label: "Printing & Applying QR Labels", href: "/guides/print-qr-labels", desc: "Single & batch label workflows" },
-          { label: "Running Your First Field Audit", href: "/guides/running-field-audit", desc: "Verify assets with QR scans" },
-          { label: "Configuring Approval Workflows", href: "/guides/approval-workflows", desc: "Company & amount-threshold rules" },
-          { label: "Generating & Using API Keys", href: "/guides/api-keys-usage", desc: "REST API authentication guide" },
+          { label: "", href: "/insights/blog", desc: "Articles and updates" },
+          { label: "", href: "/insights", desc: "Perspectives on asset management" },
+          { label: "", href: "/insights/reports", desc: "Research and studies" },
+          { label: "", href: "/insights/whitepapers", desc: "In-depth papers" },
+          { label: "", href: "/insights/webinars", desc: "Sessions and demos" },
+          { label: "", href: "/insights/events", desc: "Meet the team" },
         ],
       },
       {
-        heading: "Playbooks, FAQ & Glossary",
+        heading: "Playbooks",
         hubHref: "/resources",
-        hubLabel: "Playbooks, FAQs & Glossary",
+        hubLabel: "All Playbooks",
         links: [
-          { label: "Why Spreadsheets Fail at Scale", href: "/resources/why-spreadsheets-fail", desc: "Move beyond static trackers" },
-          { label: "Building an Audit-Ready Register", href: "/resources/audit-ready-register", desc: "Data hygiene & mandatory fields" },
-          { label: "Frequently Asked Questions", href: "/faq", desc: "9 FAQ topic pages" },
-          { label: "Asset Management Glossary", href: "/glossary", desc: "Plain-English terminology" },
-          { label: "Contact & Support", href: "/contact", desc: "Send our team a support request" },
+          { label: "", href: "/resources/why-spreadsheets-fail-at-asset-tracking", desc: "Move beyond static trackers" },
+          { label: "", href: "/resources/building-an-audit-ready-asset-register", desc: "Data hygiene & mandatory fields" },
+          { label: "", href: "/customers/case-studies", desc: "Documented rollouts" },
+          { label: "", href: "/customers/success-stories", desc: "Customer outcomes" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "partners",
+    label: "Partners",
+    href: "/partners",
+    columns: [
+      {
+        heading: "Programs",
+        hubHref: "/partners",
+        hubLabel: "Partner Program",
+        links: [
+          { label: "", href: "/partners/become-a-partner", desc: "Apply to partner with us" },
+          { label: "", href: "/partners/find-a-partner", desc: "Find a partner near you" },
+          { label: "", href: "/affiliates", desc: "Referral opportunities" },
+          { label: "", href: "/affiliates/join-the-affiliate-program", desc: "Join as an affiliate" },
+        ],
+      },
+      {
+        heading: "Vendors",
+        hubHref: "/vendors",
+        hubLabel: "Vendor Program",
+        links: [
+          { label: "", href: "/vendors/become-a-vendor", desc: "Register as a supplier" },
+          { label: "", href: "/vendors/vendor-requirements", desc: "Eligibility and documents" },
+          { label: "", href: "/vendors/vendor-policies", desc: "Supplier standards" },
+          { label: "", href: "/contact/partnership-enquiries", desc: "Send a partnership enquiry" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "trust",
+    label: "Trust",
+    href: "/trust-centre",
+    columns: [
+      {
+        heading: "Trust Centre",
+        hubHref: "/trust-centre",
+        hubLabel: "Trust Centre",
+        links: [
+          { label: "", href: "/security", desc: "Server-checked org separation & one-way hashing" },
+          { label: "", href: "/trust-centre/compliance", desc: "Compliance, stated carefully" },
+          { label: "", href: "/trust-centre/certifications", desc: "Certifications" },
+          { label: "", href: "/trust-centre/responsible-disclosure", desc: "Report a vulnerability" },
+          { label: "", href: "/speak-up", desc: "Raise a concern" },
+        ],
+      },
+      {
+        heading: "Legal & Data",
+        hubHref: "/legal-centre",
+        hubLabel: "Legal Centre",
+        links: [
+          { label: "", href: "/privacy-policy", desc: "How data is handled" },
+          { label: "", href: "/terms-of-service", desc: "Terms of use" },
+          { label: "", href: "/cookie-and-storage-policy", desc: "Cookies and storage" },
+          { label: "", href: "/legal-centre/organization-data-isolation-policy", desc: "Organization data isolation" },
+          { label: "", href: "/legal-centre/data-processing-agreement", desc: "Data processing" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "support",
+    label: "Support",
+    href: "/support",
+    columns: [
+      {
+        heading: "Get Help",
+        hubHref: "/support",
+        hubLabel: "Support Centre",
+        links: [
+          { label: "", href: "/support/help-centre", desc: "Self-service help" },
+          { label: "", href: "/support/support-categories-and-ticketing", desc: "Raise a support ticket" },
+          { label: "", href: "/support/android-app-installation-help", desc: "Install the Android app" },
+          { label: "", href: "/support/browser-qr-scanning-compatibility", desc: "Scan from a browser" },
+          { label: "", href: "/faq", desc: "Frequently asked questions" },
+        ],
+      },
+      {
+        heading: "Contact",
+        hubHref: "/contact",
+        hubLabel: "Contact Us",
+        links: [
+          { label: "", href: "/contact/contact-sales", desc: "Talk to sales" },
+          { label: "", href: "/contact/media-enquiries", desc: "Press and media" },
+          { label: "", href: "/contact/offices-and-locations", desc: "Offices and hours" },
+          { label: "", href: "/feedback", desc: "Tell us what to improve" },
+          { label: "", href: "/feedback/complaints", desc: "Formal complaints" },
         ],
       },
     ],
   },
 ];
 
+
+/** Every label comes from the page it points to. */
+export const NAV_ITEMS: NavItem[] = NAV_SOURCE.map((item) => ({
+  ...item,
+  columns: item.columns.map((col) => ({
+    ...col,
+    hubLabel: pageName(col.hubHref),
+    links: col.links.map((l) => ({ ...l, label: pageName(l.href) })),
+  })),
+}));
+
 export const PRICING_PLANS = [
   {
     id: "beginner",
     name: "Beginner",
-    badge: "Free forever",
+    badge: "Free Forever",
     summary: "For small organizations getting started with asset tracking.",
     monthlyLabel: "Free",
     yearlyLabel: "Free",
     note: "Start without a contract or a credit card.",
-    ctaLabel: "Start for free",
+    ctaLabel: "Start For Free",
     ctaHref: "/signup?plan=beginner",
     featured: false,
     features: [
@@ -189,7 +337,7 @@ export const PRICING_PLANS = [
   {
     id: "pro",
     name: "Pro",
-    badge: "Most popular",
+    badge: "Most Popular",
     summary: "For growing organizations that need audits, reports and depreciation.",
     monthlyLabel: "Pro Monthly",
     yearlyLabel: "Pro Yearly",
@@ -211,7 +359,7 @@ export const PRICING_PLANS = [
   {
     id: "premium",
     name: "Premium",
-    badge: "Full platform",
+    badge: "Full Platform",
     summary: "For large operations that need every feature, with no limits.",
     monthlyLabel: "Premium Monthly",
     yearlyLabel: "Premium Yearly",
@@ -246,35 +394,35 @@ export const COMPARISON_ROWS = [
 
 export const HOMEPAGE_FAQS = [
   {
-    q: "How quickly can my organization get started?",
+    q: "How Quickly Can My Organization Get Started?",
     a: "Most organizations are tracking assets the same day. Create your organization, import your existing list from a spreadsheet or add assets by hand, invite your colleagues and print QR labels.",
   },
   {
-    q: "Can I import my existing asset data?",
+    q: "Can I Import My Existing Asset Data?",
     a: "Yes. Upload a CSV or Excel file and map its columns to asset tag, name, category, brand, location, purchase date, cost and your own custom fields.",
   },
   {
-    q: "Does it support QR codes?",
-    a: "Yes. Generate QR labels for single assets or in batches. Anyone can scan a label with their phone camera to see the asset or report a problem - nothing to install. For staff in the field there is also an Android app with faster scanning and photo capture.",
+    q: "Does It Support QR Codes?",
+    a: "Yes. Generate QR labels for single assets or in batches. Anyone can scan a label with their phone camera to see the asset or report a problem, nothing to install. For staff in the field there is also an Android app with faster scanning and photo capture.",
   },
   {
-    q: "How does pricing work?",
+    q: "How Does Pricing Work?",
     a: "Each plan sets how many assets, users and locations you can have, and which features are included. The Beginner plan is free. You can change plans at any time from your account.",
   },
   {
-    q: "How is my data protected?",
+    q: "How Is My Data Protected?",
     a: "Your organization's data is only ever served to members of your organization, checked on our server for every request. Passwords are stored as hashes, access follows each person's role, and every change is logged.",
   },
   {
-    q: "Do you offer plans for larger organizations?",
-    a: "Yes - contact us at support@1xl.com and we will put together a plan that fits.",
+    q: "Do You Offer Plans For Larger Organizations?",
+    a: "Yes, contact us at support@1xl.com and we will put together a plan that fits.",
   },
   {
-    q: "What happens if I cancel?",
+    q: "What Happens If I Cancel?",
     a: "You can cancel from your account settings. Your data stays available until the end of the billing period, and you can export your records before you leave.",
   },
   {
-    q: "Is there an API?",
+    q: "Is There An API?",
     a: "Yes. Organizations can create API keys and connect their own systems through our REST API.",
   },
 ] as const;
@@ -283,50 +431,50 @@ export const FOOTER_COLUMNS = [
   {
     title: "Platform",
     links: [
-      { label: "Platform Overview", href: "/platform" },
-      { label: "Asset Register", href: "/platform/asset-register" },
-      { label: "Allocations", href: "/platform/allocations" },
-      { label: "Preventive Maintenance", href: "/platform/preventive-maintenance" },
-      { label: "Repairs Management", href: "/platform/repairs" },
-      { label: "Field Audits", href: "/platform/field-audits" },
-      { label: "Depreciation & GST", href: "/platform/depreciation" },
+      { label: pageName("/platform"), href: "/platform" },
+      { label: pageName("/platform/asset-register"), href: "/platform/asset-register" },
+      { label: pageName("/platform/asset-allocations"), href: "/platform/asset-allocations" },
+      { label: pageName("/platform/preventive-maintenance"), href: "/platform/preventive-maintenance" },
+      { label: pageName("/platform/repairs-management"), href: "/platform/repairs-management" },
+      { label: pageName("/platform/field-audits-and-audit-cycles"), href: "/platform/field-audits-and-audit-cycles" },
+      { label: pageName("/platform/depreciation-and-gst-credit"), href: "/platform/depreciation-and-gst-credit" },
     ],
   },
   {
     title: "Capabilities",
     links: [
-      { label: "All 40 Features", href: "/features" },
-      { label: "QR Label Generation", href: "/features/qr-label-generation" },
-      { label: "CSV & Excel Import", href: "/features/csv-excel-import" },
-      { label: "Approval Workflows", href: "/features/approval-workflows" },
-      { label: "Workflows Directory", href: "/workflows" },
-      { label: "Analytics & Reports", href: "/analytics" },
-      { label: "Integrations & API", href: "/integrations" },
+      { label: pageName("/features"), href: "/features" },
+      { label: pageName("/features/qr-label-generation"), href: "/features/qr-label-generation" },
+      { label: pageName("/features/csv-and-excel-bulk-import"), href: "/features/csv-and-excel-bulk-import" },
+      { label: pageName("/features/multi-step-approval-workflows"), href: "/features/multi-step-approval-workflows" },
+      { label: pageName("/workflows"), href: "/workflows" },
+      { label: pageName("/analytics"), href: "/analytics" },
+      { label: pageName("/integrations"), href: "/integrations" },
     ],
   },
   {
     title: "Solutions & Guides",
     links: [
-      { label: "IT Departments", href: "/solutions/it-departments" },
-      { label: "Facilities", href: "/solutions/facilities" },
-      { label: "Manufacturing", href: "/solutions/manufacturing" },
-      { label: "Healthcare", href: "/solutions/healthcare" },
-      { label: "Education", href: "/solutions/education" },
-      { label: "Finance & Audit", href: "/solutions/finance-audit" },
-      { label: "Quickstart Guide", href: "/guides/quickstart-same-day" },
+      { label: pageName("/industries-we-serve/it-departments"), href: "/industries-we-serve/it-departments" },
+      { label: pageName("/industries-we-serve/facilities-management"), href: "/industries-we-serve/facilities-management" },
+      { label: pageName("/industries-we-serve/manufacturing-operations"), href: "/industries-we-serve/manufacturing-operations" },
+      { label: pageName("/industries-we-serve/healthcare-organizations"), href: "/industries-we-serve/healthcare-organizations" },
+      { label: pageName("/industries-we-serve/education-and-campuses"), href: "/industries-we-serve/education-and-campuses" },
+      { label: pageName("/industries-we-serve/finance-and-audit-teams"), href: "/industries-we-serve/finance-and-audit-teams" },
+      { label: pageName("/guides/quickstart-set-up-in-an-afternoon"), href: "/guides/quickstart-set-up-in-an-afternoon" },
     ],
   },
   {
     title: "Company & Legal",
     links: [
-      { label: "Pricing & Plans", href: "/pricing" },
-      { label: "Get the Android App", href: "/get-the-app" },
-      { label: "Security & Privacy", href: "/security" },
-      { label: "FAQ & Glossary", href: "/faq" },
-      { label: "Contact Support", href: "/contact" },
-      { label: "Privacy Policy", href: "/privacy" },
-      { label: "Terms of Service", href: "/terms" },
-      { label: "Cookie Policy", href: "/cookies" },
+      { label: pageName("/pricing"), href: "/pricing" },
+      { label: pageName("/get-the-android-field-app"), href: "/get-the-android-field-app" },
+      { label: pageName("/security"), href: "/security" },
+      { label: pageName("/faq"), href: "/faq" },
+      { label: pageName("/contact"), href: "/contact" },
+      { label: pageName("/privacy-policy"), href: "/privacy-policy" },
+      { label: pageName("/terms-of-service"), href: "/terms-of-service" },
+      { label: pageName("/cookie-and-storage-policy"), href: "/cookie-and-storage-policy" },
     ],
   },
 ] as const;

@@ -14,10 +14,10 @@ export function CtaSection() {
         <Reveal variant="group" className="space-y-6 text-center lg:text-left">
           <span className="eyebrow-pill">
             <span className="eyebrow-dot" />
-            Free plan available · No credit card required
+            Free Plan Available · No Credit Card Required
           </span>
           <h2 className="font-display cta-h2 text-balance text-[var(--text-primary)]">
-            Every asset your organization owns, <span className="text-gradient">in one place.</span>
+            Every Asset Your Organization Owns, <span className="text-gradient">In One Place.</span>
           </h2>
           <p className="section-lead mx-auto max-w-xl text-[var(--text-secondary)] lg:mx-0">
             Start free on the Beginner plan, import your existing spreadsheet, and print QR labels the
@@ -33,11 +33,11 @@ export function CtaSection() {
           </ul>
           <div className="flex flex-wrap items-center justify-center gap-3 lg:justify-start">
             <Link href="/signup" className="btn-primary btn-shine group">
-              Get started free
+              Get Started Free
               <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0" />
             </Link>
             <Link href="/contact" className="btn-secondary">
-              Contact support
+              Contact Support
             </Link>
           </div>
         </Reveal>

@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { Mail, ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Confirm Your Email",
+  title: "Check Email",
   description: "Open the 24-hour confirmation link sent to your email address to finish creating your organization.",
   alternates: { canonical: "/signup/check-email" },
 };
@@ -20,7 +20,7 @@ export default function SignupCheckEmailPage() {
 
           <div className="space-y-2">
             <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)]">
-              Confirm your email
+              Confirm Your Email
             </h1>
             <p className="text-sm text-[var(--text-secondary)]">
               We&apos;ve sent a confirmation link to your email address.
@@ -32,7 +32,7 @@ export default function SignupCheckEmailPage() {
               One more step
             </div>
             <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
-              Your organization isn&apos;t created yet — opening that link is what sets it up. The
+              Your organization isn&apos;t created yet, opening that link is what sets it up. The
               link is good for 24 hours. If it doesn&apos;t arrive, check your spam folder, then
               sign up again with a different address.
             </p>
@@ -42,7 +42,7 @@ export default function SignupCheckEmailPage() {
             href="/login"
             className="btn-primary w-full"
           >
-            Go to Sign In
+            Go To Sign In
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>

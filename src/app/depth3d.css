@@ -1,0 +1,192 @@
+/* ============================================================
+   3D depth, part 2: every card, button and line of text
+   Uses the individual translate / scale properties for lift and press, so it never fights the
+   transforms components already set. Loaded after globals.css.
+   ============================================================ */
+
+/* Any bordered rounded panel inside the page body gets the same layered depth as .card-enterprise. */
+main [class*="rounded-2xl"][class*="border"],
+main [class*="rounded-3xl"][class*="border"],
+main [class*="rounded-xl"][class*="border"][class*="bg-"] {
+  transform-style: preserve-3d;
+  box-shadow:
+    inset 0 1px 0 var(--depth-light),
+    0 1px 1px var(--depth-edge),
+    0 8px 14px -8px var(--depth-edge),
+    0 22px 38px -26px var(--depth-edge);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.22s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  main [class*="rounded-2xl"][class*="border"][data-tilt],
+  main [class*="rounded-3xl"][class*="border"][data-tilt],
+  main [class*="rounded-xl"][class*="border"][class*="bg-"][data-tilt] {
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-5px) scale(1.01);
+    transition: transform 0.08s linear, box-shadow 0.3s ease, border-color 0.22s ease;
+    border-color: rgba(17, 173, 165, 0.5);
+    box-shadow:
+      inset 0 1px 0 var(--depth-light),
+      0 2px 2px var(--depth-edge),
+      0 22px 30px -14px var(--depth-edge),
+      0 44px 60px -30px rgba(17, 173, 165, 0.28);
+  }
+}
+
+/* Every pill / rounded button and link-button: raised, lifts on hover, presses on click. */
+main a[class*="rounded-"][class*="bg-"],
+main button[class*="rounded-"][class*="bg-"],
+.pill-3d {
+  box-shadow: 0 2px 0 var(--depth-edge), 0 8px 14px -8px var(--depth-edge);
+  transition: translate 0.22s cubic-bezier(0.22, 1, 0.36, 1), scale 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+@media (hover: hover) {
+  main a[class*="rounded-"][class*="bg-"]:hover,
+  main button[class*="rounded-"][class*="bg-"]:hover,
+  .pill-3d:hover {
+    translate: 0 -2px;
+    box-shadow: 0 4px 0 var(--depth-edge), 0 14px 20px -8px var(--depth-edge);
+  }
+}
+main a[class*="rounded-"][class*="bg-"]:active,
+main button[class*="rounded-"][class*="bg-"]:active,
+.pill-3d:active {
+  translate: 0 2px;
+  scale: 0.985;
+  box-shadow: 0 0 0 var(--depth-edge), 0 2px 6px -3px var(--depth-edge);
+}
+
+/* Header buttons share the same press. */
+header a[class*="rounded-full"],
+header button[class*="rounded-full"] {
+  transition: translate 0.2s cubic-bezier(0.22, 1, 0.36, 1), scale 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+@media (hover: hover) {
+  header a[class*="rounded-full"]:hover,
+  header button[class*="rounded-full"]:hover { translate: 0 -1px; }
+}
+header a[class*="rounded-full"]:active,
+header button[class*="rounded-full"]:active { translate: 0 1px; scale: 0.98; }
+
+/* Headings: a stacked edge plus soft drop, so text reads as raised type. */
+main h1, main h2 {
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.85),
+    0 2px 0 rgba(10, 29, 60, 0.05),
+    0 10px 22px rgba(10, 29, 60, 0.12);
+}
+main h3 {
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7), 0 6px 14px rgba(10, 29, 60, 0.08);
+}
+html.dark main h1, html.dark main h2 {
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.55), 0 12px 26px rgba(0, 0, 0, 0.5);
+}
+html.dark main h3 { text-shadow: 0 1px 0 rgba(0, 0, 0, 0.5), 0 6px 14px rgba(0, 0, 0, 0.4); }
+/* Gradient text has a transparent fill, so a text shadow would show through; use a drop shadow instead. */
+main .text-gradient {
+  text-shadow: none;
+  filter: drop-shadow(0 2px 0 rgba(10, 29, 60, 0.12)) drop-shadow(0 10px 16px rgba(17, 173, 165, 0.25));
+}
+html.dark main .text-gradient {
+  filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.5)) drop-shadow(0 10px 18px rgba(45, 212, 200, 0.28));
+}
+
+/* The hero headline turns a little toward the pointer. */
+@media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
+  .hero-h1 {
+    transform: perspective(1400px) rotateX(calc(var(--ty, 0) * -2.2deg)) rotateY(calc(var(--tx, 0) * 3.2deg));
+    transform-origin: 50% 60%;
+    transition: transform 0.25s ease-out;
+    will-change: transform;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-h1 { transform: none; transition: none; }
+  main a[class*="rounded-"][class*="bg-"],
+  main button[class*="rounded-"][class*="bg-"] { transition: none; }
+  main a[class*="rounded-"][class*="bg-"]:hover,
+  main button[class*="rounded-"][class*="bg-"]:hover,
+  main a[class*="rounded-"][class*="bg-"]:active,
+  main button[class*="rounded-"][class*="bg-"]:active { translate: none; scale: none; }
+}
+
+/* ---- Headings everywhere (h1-h6): page body, header menus, footer, dialogs ---- */
+h1, h2 {
+  text-shadow: 0 1px 0 rgba(255,255,255,0.85), 0 2px 0 rgba(10,29,60,0.06), 0 3px 0 rgba(10,29,60,0.04), 0 12px 24px rgba(10,29,60,0.14);
+}
+h3, h4, h5, h6 {
+  text-shadow: 0 1px 0 rgba(255,255,255,0.7), 0 5px 12px rgba(10,29,60,0.09);
+}
+html.dark h1, html.dark h2 {
+  text-shadow: 0 1px 0 rgba(255,255,255,0.05), 0 2px 0 rgba(0,0,0,0.55), 0 3px 0 rgba(0,0,0,0.35), 0 14px 28px rgba(0,0,0,0.55);
+}
+html.dark h3, html.dark h4, html.dark h5, html.dark h6 {
+  text-shadow: 0 1px 0 rgba(0,0,0,0.5), 0 6px 14px rgba(0,0,0,0.45);
+}
+/* The footer is always dark, so it always uses the dark edge. */
+.site-footer h1, .site-footer h2, .site-footer h3, .site-footer h4, .site-footer h5, .site-footer h6 {
+  text-shadow: 0 1px 0 rgba(255,255,255,0.05), 0 2px 0 rgba(0,0,0,0.55), 0 8px 18px rgba(0,0,0,0.5);
+}
+/* Gradient or clipped text cannot take a text shadow (the fill is transparent). */
+.text-gradient, [class*="bg-clip-text"], [class*="text-transparent"] { text-shadow: none; }
+h1 .text-gradient, h2 .text-gradient, h3 .text-gradient { filter: drop-shadow(0 2px 0 rgba(10,29,60,0.12)) drop-shadow(0 10px 16px rgba(17,173,165,0.25)); }
+html.dark h1 .text-gradient, html.dark h2 .text-gradient, html.dark h3 .text-gradient { filter: drop-shadow(0 2px 0 rgba(0,0,0,0.5)) drop-shadow(0 10px 18px rgba(45,212,200,0.28)); }
+/* Section headings lift in with a slight 3D turn as they scroll into view. */
+@media (hover: hover) and (pointer: fine) {
+  h2 { transform-origin: 0 60%; }
+}
+
+/* Panels marked data-flat opt out of the 3D card treatment (their own animations stay intact). */
+main [data-flat], main [data-flat] * { transform-style: flat; }
+main [data-flat][class*="rounded-"] { box-shadow: var(--shadow-elevated); }
+
+/* ---- Security layers (redesigned) ---- */
+.sec-rail { position: absolute; left: 2.15rem; top: 1.5rem; bottom: 1.5rem; width: 2px; background: linear-gradient(to bottom, transparent, var(--border-strong), transparent); }
+.sec-plate { position: relative; background: var(--bg-card); border-color: var(--border-subtle); box-shadow: 0 1px 0 var(--depth-light) inset, 0 10px 22px -14px var(--depth-edge); transition: translate 0.3s cubic-bezier(0.22,1,0.36,1), box-shadow 0.3s ease, border-color 0.25s ease, background-color 0.25s ease; }
+.sec-plate:hover { translate: 6px 0; border-color: rgba(17,173,165,0.5); }
+.sec-plate-on { translate: 14px 0; border-color: var(--accent); background: linear-gradient(100deg, var(--accent-soft), var(--bg-card) 70%); box-shadow: 0 18px 34px -16px rgba(17,173,165,0.45), 0 1px 0 var(--depth-light) inset; }
+.sec-plate-on:hover { translate: 14px 0; }
+.sec-plate:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 3px; }
+.sec-num { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 999px; font: 700 0.78rem var(--font-mono, ui-monospace, monospace); color: var(--text-secondary); background: var(--bg-muted); border: 1px solid var(--border-subtle); transition: background 0.25s, color 0.25s, border-color 0.25s; }
+.sec-plate-on .sec-num { color: #fff; background: linear-gradient(135deg, #075957, #0b7a76); border-color: transparent; }
+.sec-detail { background: linear-gradient(150deg, #0a1d3c 0%, #0c3550 55%, #0b5a5e 120%); border: 1px solid rgba(45,212,200,0.25); box-shadow: 0 30px 60px -28px rgba(10,29,60,0.65), inset 0 1px 0 rgba(255,255,255,0.08); min-height: 17rem; }
+.sec-glow { position: absolute; width: 22rem; height: 22rem; right: -8rem; top: -9rem; border-radius: 50%; background: radial-gradient(circle, rgba(45,212,200,0.35), transparent 65%); filter: blur(10px); animation: sec-breathe 7s ease-in-out infinite; }
+.sec-icon { display: grid; place-items: center; flex: none; width: 3.5rem; height: 3.5rem; border-radius: 1rem; color: #7ee8e0; background: rgba(45,212,200,0.12); border: 1px solid rgba(45,212,200,0.35); box-shadow: 0 10px 24px -10px rgba(45,212,200,0.6), inset 0 1px 0 rgba(255,255,255,0.12); }
+.sec-seg:focus-visible { outline: 2px solid #7ee8e0; outline-offset: 3px; }
+.sec-fill { animation: sec-progress var(--cycle, 5200ms) linear forwards; transform-origin: left; }
+@keyframes sec-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes sec-breathe { 0%, 100% { transform: scale(1); opacity: 0.85; } 50% { transform: scale(1.12); opacity: 1; } }
+@media (max-width: 1023px) { .sec-plate-on { translate: 8px 0; } .sec-rail { display: none; } }
+@media (prefers-reduced-motion: reduce) { .sec-glow, .sec-fill { animation: none; } .sec-plate { transition: none; } }
+
+/* ---- Lifecycle section (redesigned): dark stage for the pinned preview ---- */
+.lc-stage { background: linear-gradient(155deg, #0a1d3c 0%, #0c3550 60%, #0b5a5e 130%); border-color: rgba(45,212,200,0.25); box-shadow: 0 34px 64px -30px rgba(10,29,60,0.7), inset 0 1px 0 rgba(255,255,255,0.08); position: relative; overflow: hidden; }
+.lc-stage::before { content: ""; position: absolute; width: 18rem; height: 18rem; right: -7rem; top: -8rem; border-radius: 50%; background: radial-gradient(circle, rgba(45,212,200,0.3), transparent 65%); pointer-events: none; }
+.lc-stage > * { position: relative; }
+.lc-row { transition: translate 0.25s cubic-bezier(0.22,1,0.36,1), background-color 0.2s ease; }
+.lc-row:hover { translate: 4px 0; background-color: rgba(255,255,255,0.12); }
+.lc-step { position: relative; }
+.lc-step::before { content: ""; position: absolute; left: -0.45rem; top: 0.3rem; width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--bg-main); border: 2px solid var(--border-strong); transition: border-color 0.3s, background 0.3s, box-shadow 0.3s; }
+.lc-step.border-\[var\(--accent\)\]::before { border-color: var(--accent); background: var(--accent); box-shadow: 0 0 0 5px rgba(17,173,165,0.18); }
+@media (prefers-reduced-motion: reduce) { .lc-row { transition: none; } .lc-row:hover { translate: none; } }
+
+/* ---- 3D stage (lifecycle previews) ---- */
+.stage3d { perspective: 1400px; perspective-origin: 50% 40%; }
+.stage3d-inner { position: relative; transform-style: preserve-3d; transform: rotateX(var(--srx, 0deg)) rotateY(var(--sry, 0deg)); transition: transform 0.6s cubic-bezier(0.22,1,0.36,1); will-change: transform; }
+.stage3d[data-live] .stage3d-inner { transition: transform 0.12s linear; }
+.stage3d-face { position: relative; z-index: 2; transform: translateZ(0); }
+.stage3d-plate { position: absolute; inset: 0; border-radius: 1.5rem; pointer-events: none; border: 1px solid rgba(17,173,165,0.35); background: linear-gradient(155deg, rgba(10,29,60,0.55), rgba(11,90,94,0.45)); box-shadow: 0 30px 50px -28px rgba(10,29,60,0.6); }
+.stage3d-plate-1 { transform: translateZ(-26px) translateY(14px) scale(0.965); opacity: 0.75; }
+.stage3d-plate-2 { transform: translateZ(-54px) translateY(28px) scale(0.925); opacity: 0.45; }
+.stage3d-sheen { position: absolute; inset: 0; z-index: 3; border-radius: 1.5rem; pointer-events: none; opacity: 0; transform: translateZ(1px); background: radial-gradient(380px circle at var(--sgx, 50%) var(--sgy, 30%), rgba(255,255,255,0.16), transparent 60%); transition: opacity 0.3s ease; }
+.stage3d[data-live] .stage3d-sheen { opacity: 1; }
+@media (max-width: 1023px) { .stage3d-plate { display: none; } }
+@media (prefers-reduced-motion: reduce) { .stage3d-inner, .stage3d-sheen { transition: none; } .stage3d-inner { transform: none; } .stage3d-plate { display: none; } }
+
+/* Active story / lifecycle step cards rise toward the reader. */
+.story-step { transition: translate 0.5s cubic-bezier(0.22,1,0.36,1), box-shadow 0.5s ease, border-color 0.4s ease; }
+.story-step-on { translate: 10px 0; box-shadow: 0 30px 60px -34px rgba(10,29,60,0.45), 0 0 0 1px rgba(17,173,165,0.4); }
+.story-step:not(.story-step-on):hover { translate: 5px 0; }
+.story-tab3d { position: relative; transition: translate 0.25s cubic-bezier(0.22,1,0.36,1), background-color 0.25s ease; }
+.story-tab3d:hover { translate: 0 -3px; }
+.story-tab3d:active { translate: 0 1px; }
+@media (prefers-reduced-motion: reduce) { .story-step, .story-tab3d { transition: none; } .story-step-on, .story-tab3d:hover { translate: none; } }

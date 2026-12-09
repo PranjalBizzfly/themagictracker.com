@@ -198,14 +198,14 @@ export function AnimatedDepreciationChart() {
       <svg viewBox="0 0 300 90" className="w-full h-20 overflow-visible" aria-hidden="true">
         <path
           d="M0,10 L50,20 L100,32 L150,45 L200,58 L250,70 L300,80 L300,90 L0,90 Z"
-          fill="rgba(16, 168, 116, 0.14)"
+          fill="rgba(17, 173, 165, 0.14)"
           className="transition-opacity duration-700"
           style={{ opacity: pending ? 0 : 1 }}
         />
         <path
           d="M0,10 L50,20 L100,32 L150,45 L200,58 L250,70 L300,80"
           fill="none"
-          stroke="#10a874"
+          stroke="#11ada5"
           strokeWidth="2.5"
           strokeLinecap="round"
           strokeDasharray="340"

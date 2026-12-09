@@ -164,11 +164,11 @@ export function HeroScene({ children }: { children: React.ReactNode }) {
                 <span className="relative grid size-12 shrink-0 place-items-center overflow-hidden rounded-xl bg-[#ffffff] ring-1 ring-[var(--border-subtle)]">
                   <QRCodeSVG value={`${SITE_CONFIG.domain}/?demo=${sample.tag}`} size={36} level="L" bgColor="#ffffff" fgColor="#0b1b33" />
                   {!found && playing && (
-                    <span className="scan-line absolute inset-x-1 h-0.5 rounded-full bg-[var(--accent)] shadow-[0_0_10px_2px_rgba(61,213,152,0.7)]" />
+                    <span className="scan-line absolute inset-x-1 h-0.5 rounded-full bg-[var(--accent)] shadow-[0_0_10px_2px_rgba(45,212,200,0.7)]" />
                   )}
                   {/* Viewfinder corners close in and turn green once the label is read. */}
                   <span
-                    className={`absolute transition-[inset,color] duration-500 motion-reduce:transition-none ${found ? "inset-0.5 text-[#10a874]" : "inset-0 text-[#0b1b33]/40"}`}
+                    className={`absolute transition-[inset,color] duration-500 motion-reduce:transition-none ${found ? "inset-0.5 text-[#11ada5]" : "inset-0 text-[#0b1b33]/40"}`}
                   >
                     <span className="absolute left-0 top-0 size-2.5 rounded-tl-md border-l-2 border-t-2 border-current" />
                     <span className="absolute right-0 top-0 size-2.5 rounded-tr-md border-r-2 border-t-2 border-current" />
@@ -178,7 +178,7 @@ export function HeroScene({ children }: { children: React.ReactNode }) {
                 </span>
                 <span className="min-w-0">
                   <span className={`${title} inline-flex items-center gap-1`}>
-                    <ScanLine className="size-3.5 text-[var(--accent)]" />
+                    <ScanLine className="size-3.5 text-[var(--accent-deep)]" />
                     Scan a label
                   </span>
                   <span className={meta}>{found ? "Label read" : "Reading label…"}</span>

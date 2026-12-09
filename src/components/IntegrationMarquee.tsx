@@ -21,16 +21,16 @@ type Item = { icon: React.ComponentType<{ className?: string; "aria-hidden"?: "t
 
 /* Each item has its own page and is not already one of the cards above. */
 const ITEMS: Item[] = [
-  { icon: Mail, name: "Gmail", href: "/integrations/gmail-smtp" },
-  { icon: Users, name: "HR & recruitment sync", href: "/integrations/hr-systems" },
-  { icon: KeyRound, name: "API keys", href: "/integrations/api-keys" },
-  { icon: Braces, name: "Assets endpoint", href: "/integrations/api-assets-endpoint" },
-  { icon: Route, name: "Email routing", href: "/integrations/email-routing" },
-  { icon: Coins, name: "Currency & locale", href: "/integrations/locale-currency" },
-  { icon: Sparkles, name: "Optional AI (OpenAI)", href: "/integrations/openai-optional-features" },
-  { icon: History, name: "HR sync logs", href: "/integrations/hr-sync-logs" },
+  { icon: Mail, name: "Gmail", href: "/integrations/gmail-email-integration" },
+  { icon: Users, name: "HR & recruitment sync", href: "/integrations/hr-and-recruitment-integration" },
+  { icon: KeyRound, name: "API keys", href: "/integrations/api-keys-and-scoped-access" },
+  { icon: Braces, name: "Assets endpoint", href: "/integrations/assets-endpoint" },
+  { icon: Route, name: "Email routing", href: "/integrations/organization-email-routing" },
+  { icon: Coins, name: "Currency & locale", href: "/integrations/multi-currency-and-locale-settings" },
+  { icon: Sparkles, name: "Optional AI (OpenAI)", href: "/integrations/optional-ai-features-openai" },
+  { icon: History, name: "HR sync logs", href: "/integrations/hr-sync-logs-and-troubleshooting" },
   { icon: FileCheck, name: "Protected file access", href: "/integrations/protected-file-access" },
-  { icon: ArrowDownToLine, name: "Data export", href: "/integrations/data-portability" },
+  { icon: ArrowDownToLine, name: "Data export", href: "/integrations/data-portability-and-backups" },
 ];
 
 /* The second copy only fills the loop: hidden from screen readers and the tab order. */
@@ -81,7 +81,7 @@ export function IntegrationMarquee({ items = ITEMS, label = "More integrations a
         className="marquee-toggle mx-auto mt-2 flex min-h-10 items-center gap-1.5 rounded-full px-3 text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text-primary)]"
       >
         {paused ? <Play aria-hidden="true" className="size-3.5" /> : <Pause aria-hidden="true" className="size-3.5" />}
-        {paused ? "Resume scrolling" : "Pause scrolling"}
+        {paused ? "Resume Scrolling" : "Pause Scrolling"}
       </button>
     </div>
   );

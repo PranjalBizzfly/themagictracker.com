@@ -23,7 +23,7 @@ const OPERATIONS: Story[] = [
     id: "maintain",
     label: "Maintenance",
     art: "maintenance",
-    title: "Service work on a date, not after a breakdown",
+    title: "Service Work On A Date, Not After A Breakdown",
     blocks: [
       ["The problem", "Service intervals sit in one person's calendar or a supplier's diary. When that person is away, nobody notices until something stops."],
       ["What helps", "A recurring schedule on the asset itself, a named technician and a reminder before the date. The visit's cost and notes then stay with the item."],
@@ -36,39 +36,39 @@ const OPERATIONS: Story[] = [
     id: "audit",
     label: "Audits",
     art: "audit",
-    title: "Prove that what is on the list is still in the building",
+    title: "Prove That What Is On The List Is Still In The Building",
     blocks: [
       ["The problem", "A register drifts as items move. An annual count on paper takes weeks and produces a pile of unexplained differences."],
       ["What helps", "Run the count as an audit cycle: scan each label where you find it, watch progress and investigate only the exceptions. Audits are on paid plans."],
     ],
     points: ["Verify by QR scan", "Verified versus remaining", "Discrepancies to follow up"],
-    href: "/platform/field-audits",
+    href: "/platform/field-audits-and-audit-cycles",
     link: "Explore field audits",
   },
   {
     id: "report",
     label: "Reporting",
     art: "analytics",
-    title: "Answers for finance without rebuilding a spreadsheet",
+    title: "Answers For Finance Without Rebuilding A Spreadsheet",
     blocks: [
       ["The problem", "Each month someone gathers values, service dates and allocations from several files and reconciles them by hand."],
       ["What helps", "Report from the records people already keep up to date, export to CSV or Excel, or schedule PDF and Excel reports by email on paid plans."],
     ],
     points: ["Depreciated book values", "Scheduled email delivery", "CSV and Excel exports"],
-    href: "/analytics/scheduled-pdf-excel-reports",
+    href: "/analytics/scheduled-pdf-and-excel-reports",
     link: "Explore reporting",
   },
   {
     id: "life",
     label: "Lifecycle",
     art: "lifecycle",
-    title: "From the day it arrives to the day it leaves",
+    title: "From The Day It Arrives To The Day It Leaves",
     blocks: [
       ["The problem", "Purchases are recorded carefully, endings are not. Retired and lost items linger on lists and distort what you think you own."],
       ["What helps", "Give every asset a status, record hand-overs along the way and write items off with a reason, so history is kept rather than deleted."],
     ],
     points: ["Clear status for each item", "Custody history", "Write-off and reinstatement"],
-    href: "/features/status-lifecycle",
+    href: "/features/asset-status-lifecycle",
     link: "Explore the status lifecycle",
   },
 ];
@@ -76,80 +76,80 @@ const OPERATIONS: Story[] = [
 const INDUSTRIES: Story[] = [
   {
     id: "it",
-    label: "IT departments",
+    label: "IT Departments",
     art: "it",
-    title: "Laptops, monitors and peripherals across every employee and office",
+    title: "Laptops, Monitors And Peripherals Across Every Employee And Office",
     blocks: [
       ["The problem", "Kit is issued in a hurry and rarely recorded on the way back. Spares are bought while others sit in a drawer."],
       ["Example", "Before ordering for a new starter, IT filters the register for available laptops, allocates one and records its condition."],
     ],
     points: ["Hardware lifecycle", "Warranty tracking", "On- and offboarding"],
-    href: "/solutions/it-departments",
+    href: "/industries-we-serve/it-departments",
     link: "Asset tracking for IT",
   },
   {
     id: "facilities",
     label: "Facilities",
     art: "office",
-    title: "Furniture, HVAC, electrical and shared workspace equipment",
+    title: "Furniture, HVAC, Electrical And Shared Workspace Equipment",
     blocks: [
       ["The problem", "Shared equipment has no obvious owner, so faults go unreported and contractors cannot be told which unit to look at."],
       ["Example", "Someone scans the label on a faulty air conditioning unit and reports it. Facilities already knows the floor and room."],
     ],
     points: ["Vendor coordination", "Multiple locations", "Preventive schedules"],
-    href: "/solutions/facilities",
+    href: "/industries-we-serve/facilities-management",
     link: "Asset tracking for facilities",
   },
   {
     id: "manufacturing",
     label: "Manufacturing",
     art: "plant",
-    title: "Machinery, tools and production equipment with a full service record",
+    title: "Machinery, Tools And Production Equipment With A Full Service Record",
     blocks: [
       ["The problem", "A machine's history lives in a logbook beside it, and nobody notices a spare part is running out until it is needed."],
       ["Example", "A technician reviews past repairs before a compressor service, then records the filters used against stock."],
     ],
     points: ["Service history", "Spare-parts stock", "Audit-ready logs"],
-    href: "/solutions/manufacturing",
+    href: "/industries-we-serve/manufacturing-operations",
     link: "Asset tracking for manufacturing",
   },
   {
     id: "healthcare",
     label: "Healthcare",
     art: "clinic",
-    title: "Medical devices, calibration schedules and inventory with a complete trail",
+    title: "Medical Devices, Calibration Schedules And Inventory With A Complete Trail",
     blocks: [
       ["The problem", "Devices move between rooms, so staff lose time finding the one that is due for calibration."],
       ["Example", "A recurring calibration task is set per pump. The serial number and location show which one to collect."],
     ],
     points: ["Calibration schedules", "Serial tracing", "Change history"],
-    href: "/solutions/healthcare",
+    href: "/industries-we-serve/healthcare-organizations",
     link: "Asset tracking for healthcare",
   },
   {
     id: "education",
     label: "Education",
     art: "classroom",
-    title: "Classroom, lab and library equipment across campuses",
+    title: "Classroom, Lab And Library Equipment Across Campuses",
     blocks: [
       ["The problem", "Equipment disperses at the start of term and the year-end count begins from guesswork."],
       ["Example", "Before the break, each department checks loaned tablets back in and scans lab equipment room by room."],
     ],
     points: ["Multi-campus", "Staff allocations", "Bulk QR labels"],
-    href: "/solutions/education",
+    href: "/industries-we-serve/education-and-campuses",
     link: "Asset tracking for education",
   },
   {
     id: "finance",
-    label: "Finance & audit",
+    label: "Finance & Audit",
     art: "analytics",
-    title: "Valuations, depreciation and a record of every transaction",
+    title: "Valuations, Depreciation And A Record Of Every Transaction",
     blocks: [
       ["The problem", "The fixed asset list says one thing and the floor says another, and the gap appears at audit time."],
       ["Example", "An auditor picks ten tags. Each record shows cost, location, holder and when it was last verified."],
     ],
     points: ["Depreciation", "Cost reporting", "CSV & Excel exports"],
-    href: "/solutions/finance-audit",
+    href: "/industries-we-serve/finance-and-audit-teams",
     link: "Asset tracking for finance",
   },
 ];
@@ -202,10 +202,10 @@ export function OperationsShowcase() {
         <Reveal variant="group" className="mb-8 max-w-[760px] space-y-3">
           <span className="eyebrow-pill">
             <span className="eyebrow-dot" />
-            Day-to-day control
+            Day-To-Day Control
           </span>
           <h2 className="font-display section-h2 text-balance text-[var(--text-primary)]">
-            Keep equipment <span className="text-gradient">working</span> and accounted for
+            Keep Equipment <span className="text-gradient">Working</span> And Accounted For
           </h2>
           <p className="section-lead text-[var(--text-secondary)]">
             Four jobs that go wrong quietly when asset information is scattered.
@@ -218,9 +218,6 @@ export function OperationsShowcase() {
               <article className="grid grid-cols-1 items-center gap-6 rounded-[1.75rem] border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 shadow-[var(--shadow-elevated)] sm:p-8 md:grid-cols-2 lg:min-h-[30rem] lg:gap-14 lg:p-10">
                 <div className={`space-y-4 ${i % 2 ? "md:order-2" : ""}`}>
                   <p className="flex items-center gap-3">
-                    <span aria-hidden="true" className="font-display text-5xl font-extrabold leading-none text-[var(--accent)]/35 sm:text-6xl">
-                      0{i + 1}
-                    </span>
                     <span className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-deep)]">{story.label}</span>
                   </p>
                   <h3 className="font-display text-2xl font-extrabold leading-tight tracking-tight text-[var(--text-primary)] sm:text-[2.1rem]">
@@ -270,13 +267,13 @@ export function IndustryShowcase() {
             Solutions
           </span>
           <h2 className="font-display section-h2 text-balance text-[var(--text-primary)]">
-            Built for every team that manages <span className="text-gradient">physical equipment</span>
+            Built For Every Team That Manages <span className="text-gradient">Physical Equipment</span>
           </h2>
           <p className="section-lead text-[var(--text-secondary)]">
             Pick your team to see a typical problem and an illustrative example.
           </p>
         </Reveal>
-        <ShowcaseTabs rail label="Solutions by team" tabs={INDUSTRIES.map((s) => ({ id: `solutions-${s.id}`, label: s.label, panel: <Panel story={s} /> }))} />
+        <ShowcaseTabs rail label="Solutions By Team" tabs={INDUSTRIES.map((s) => ({ id: `solutions-${s.id}`, label: s.label, panel: <Panel story={s} /> }))} />
       </div>
     </section>
   );

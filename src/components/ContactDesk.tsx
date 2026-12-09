@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { ArrowRight, Bug, Check, CreditCard, Lightbulb, MessageSquare, ShieldAlert, UserRound } from "lucide-react";
+import { ArrowRight, Bug, Check, CreditCard, Lightbulb, MessageSquare, UserRound } from "lucide-react";
 import { CATEGORIES, ContactForm, type Category } from "./ContactForm";
 import { Reveal, usePrefersReducedMotion } from "./MotionPrimitives";
 import { SectionHeading } from "./SectionHeading";
@@ -49,7 +49,7 @@ export function ContactDesk() {
     <>
       <section id="topics" className="scroll-mt-24 section-y">
         <div className="container-x">
-          <SectionHeading eyebrow="Choose a topic" title="How can we help?">
+          <SectionHeading eyebrow="Choose A Topic" title="How Can We Help?">
             Pick the closest match and we&apos;ll set it on the form for you.
           </SectionHeading>
           <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5 sm:max-lg:[&>li:last-child]:col-span-2">
@@ -119,13 +119,6 @@ export function ContactDesk() {
                     </li>
                   ))}
                 </ul>
-              </div>
-              <div className="flex gap-3 rounded-3xl border border-amber-500/30 bg-amber-500/10 p-5">
-                <ShieldAlert className="size-5 shrink-0 text-amber-600 dark:text-amber-400" aria-hidden="true" />
-                <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
-                  <strong className="font-semibold text-[var(--text-primary)]">Never include passwords</strong> or one-time
-                  codes in your message.
-                </p>
               </div>
             </div>
           </aside>

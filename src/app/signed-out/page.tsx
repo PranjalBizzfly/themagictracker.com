@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SignedOutView } from "@/components/auth/AuthViews";
 
 export const metadata: Metadata = {
-  title: "Signed out",
+  title: "Signed Out",
   robots: { index: false, follow: false },
 };
 

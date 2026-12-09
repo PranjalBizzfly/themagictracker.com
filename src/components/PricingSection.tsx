@@ -102,7 +102,7 @@ export function PricingSection() {
           <div
             className={`tile-hover h-full rounded-2xl p-6 sm:p-7 flex flex-col justify-between border ${
               plan.featured
-                ? "tile-featured bg-[var(--bg-card)] border-[var(--accent)] ring-1 ring-[var(--accent)]/20 shadow-[0_18px_40px_-16px_rgba(16,168,116,0.18)] dark:shadow-[0_18px_40px_-16px_rgba(61,213,152,0.16)]"
+                ? "tile-featured bg-[var(--bg-card)] border-[var(--accent)] ring-1 ring-[var(--accent)]/20 shadow-[0_18px_40px_-16px_rgba(17,173,165,0.18)] dark:shadow-[0_18px_40px_-16px_rgba(45,212,200,0.16)]"
                 : "bg-[var(--bg-card)] border-[var(--border-subtle)]"
             }`}
           >
@@ -180,7 +180,7 @@ export function PricingSection() {
                 href={`${plan.ctaHref}&cycle=${cycle}`}
                 className={`group w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-[background-color,translate,box-shadow] duration-200 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${
                   plan.featured
-                    ? "btn-shine bg-[var(--acc-fill)] hover:bg-[var(--acc-fill-hover)] text-[var(--acc-fill-fg)] hover:shadow-[0_10px_24px_-10px_rgba(61,213,152,0.55)]"
+                    ? "btn-shine bg-[var(--acc-fill)] hover:bg-[var(--acc-fill-hover)] text-[var(--acc-fill-fg)] hover:shadow-[0_10px_24px_-10px_rgba(45,212,200,0.55)]"
                     : "hover:shadow-md bg-[var(--bg-muted)] hover:bg-[var(--border-subtle)] text-[var(--text-primary)]"
                 }`}
               >

@@ -1,17 +1,19 @@
-import React from "react";
+"use client";
+
+import React, { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, FileText, Fingerprint, MapPin, Wallet, Wrench } from "lucide-react";
+import { ArrowRight, ChevronDown, FileText, Fingerprint, MapPin, Wallet, Wrench } from "lucide-react";
 import { Reveal } from "./MotionPrimitives";
 import { QRCodeSVG } from "qrcode.react";
 import { Photo } from "./Photo";
 import { SITE_CONFIG } from "@/data/site";
 
 const RECORD = [
-  { icon: Fingerprint, title: "Identity", detail: "Asset tag, name, serial number, category, brand and your own custom fields." },
-  { icon: MapPin, title: "Custody and place", detail: "Who holds it, which department, and the site, floor or room it sits in." },
-  { icon: Wrench, title: "Service history", detail: "Scheduled maintenance, repairs, vendors and what each one cost." },
-  { icon: Wallet, title: "Value", detail: "Purchase date, cost and, on paid plans, depreciated book value." },
-  { icon: FileText, title: "Evidence", detail: "Condition photos and a history of changes. Document storage is on paid plans." },
+  { icon: Fingerprint, title: "Identity", detail: "Asset tag, name, serial number, category, brand and your own custom fields.", sample: "Tag LT-0142 · Serial 7XK2N41 · Laptop" },
+  { icon: MapPin, title: "Custody And Place", detail: "Who holds it, which department, and the site, floor or room it sits in.", sample: "Held by Priya S. · Finance · Floor 3" },
+  { icon: Wrench, title: "Service History", detail: "Scheduled maintenance, repairs, vendors and what each one cost.", sample: "Serviced in March · Next due in September" },
+  { icon: Wallet, title: "Value", detail: "Purchase date, cost and, on paid plans, depreciated book value.", sample: "Bought January 2024 · Book value falling yearly" },
+  { icon: FileText, title: "Evidence", detail: "Condition photos and a history of changes. Document storage is on paid plans.", sample: "3 condition photos · 12 changes logged" },
 ];
 
 /* Desktop positions of the five facts around the record, in a 1200 x 520 box. */
@@ -24,16 +26,17 @@ const SPOKES = [
 ];
 
 export function AssetRecordSection() {
+  const [active, setActive] = useState(0);
   return (
     <section className="tex-grid section-y">
       <div className="container-x">
         <Reveal variant="group" className="mx-auto mb-10 max-w-[820px] space-y-4 text-center">
           <span className="eyebrow-pill">
             <span className="eyebrow-dot" />
-            Asset tracking, explained
+            Asset Tracking, Explained
           </span>
           <h2 className="font-display section-h2 text-balance text-[var(--text-primary)]">
-            One record that <span className="text-gradient">follows each asset</span>
+            One Record That <span className="text-gradient">Follows Each Asset</span>
           </h2>
           <p className="section-lead text-[var(--text-secondary)]">
             Asset tracking means knowing what you own, where it is, who has it and what has happened to
@@ -45,7 +48,7 @@ export function AssetRecordSection() {
         <div className="relative mx-auto max-w-[1200px]">
           <svg aria-hidden="true" viewBox="0 0 1200 520" preserveAspectRatio="none" className="absolute inset-0 hidden h-full w-full lg:block">
             {SPOKES.map((s) => (
-              <path key={s.path} d={s.path} className="record-line dash-flow" />
+              <path key={s.path} d={s.path} className={`record-line dash-flow${SPOKES.indexOf(s) === active ? " is-on" : ""}`} />
             ))}
           </svg>
           <div className="relative grid grid-cols-1 gap-3 sm:grid-cols-2 lg:h-[520px] lg:grid-cols-[30%_40%_30%] lg:grid-rows-3 lg:items-center lg:gap-0">
@@ -57,12 +60,23 @@ export function AssetRecordSection() {
                 <p className="mt-3 font-mono text-xs font-bold text-[var(--accent-deep)]">LT-0142</p>
                 <p className="font-display text-lg font-extrabold text-[var(--text-primary)]">Laptop · Finance</p>
                 <p className="mt-1 text-xs text-[var(--text-muted)]">Example record</p>
+                <p key={active} aria-live="polite" className="record-sample mt-3 rounded-xl bg-[var(--accent-soft)] px-3 py-2 text-xs font-semibold text-[var(--accent-deep)]">
+                  {RECORD[active].title}: {RECORD[active].sample}
+                </p>
               </div>
             </Reveal>
             {RECORD.map((r, i) => (
               <div key={r.title} className={`${SPOKES[i].place} sm:max-lg:last:col-span-2`}>
                 <Reveal delayMs={i * 80}>
-                  <div className="card-enterprise flex items-start gap-3.5 p-4">
+                  <div
+                    role="button"
+                    tabIndex={0}
+                    aria-pressed={active === i}
+                    onMouseEnter={() => setActive(i)}
+                    onFocus={() => setActive(i)}
+                    onClick={() => setActive(i)}
+                    className={`card-enterprise record-card flex cursor-pointer items-start gap-3.5 p-4 outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${active === i ? "is-on" : ""}`}
+                  >
                     <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent-deep)]">
                       <r.icon aria-hidden="true" className="size-5" />
                     </span>
@@ -90,13 +104,14 @@ export function AssetRecordSection() {
 }
 
 const QUESTIONS = [
-  { q: "“Who has the spare projector?”", a: "Open the asset and check its current allocation, then follow earlier hand-overs and returns.", link: "See allocations", href: "/platform/allocations" },
-  { q: "“Is anything due for service this week?”", a: "Recurring schedules show what is coming up and what has slipped, with a technician against each task.", link: "See maintenance", href: "/platform/preventive-maintenance" },
-  { q: "“Is this one worth repairing again?”", a: "Compare the repair and service costs logged on the asset with what you paid for it.", link: "See repairs", href: "/platform/repairs" },
-  { q: "“Can we show the auditor it exists?”", a: "Run an audit cycle, verify items by scanning their labels and follow up on what is missing.", link: "See field audits", href: "/platform/field-audits" },
+  { q: "“Who Has The Spare Projector?”", a: "Open the asset and check its current allocation, then follow earlier hand-overs and returns.", link: "See allocations", href: "/platform/asset-allocations" },
+  { q: "“Is Anything Due For Service This Week?”", a: "Recurring schedules show what is coming up and what has slipped, with a technician against each task.", link: "See maintenance", href: "/platform/preventive-maintenance" },
+  { q: "“Is This One Worth Repairing Again?”", a: "Compare the repair and service costs logged on the asset with what you paid for it.", link: "See repairs", href: "/platform/repairs-management" },
+  { q: "“Can We Show The Auditor It Exists?”", a: "Run an audit cycle, verify items by scanning their labels and follow up on what is missing.", link: "See field audits", href: "/platform/field-audits-and-audit-cycles" },
 ];
 
 export function EverydayQuestionsSection() {
+  const [open, setOpen] = useState(0);
   return (
     <section className="section-y">
       <div className="container-x grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
@@ -104,10 +119,10 @@ export function EverydayQuestionsSection() {
           <Reveal variant="group" className="space-y-3">
             <span className="eyebrow-pill">
               <span className="eyebrow-dot" />
-              In practice
+              In Practice
             </span>
             <h2 className="font-display section-h2 text-balance text-[var(--text-primary)]">
-              Everyday questions, <span className="text-gradient">answered from the record</span>
+              Everyday Questions, <span className="text-gradient">Answered From The Record</span>
             </h2>
           </Reveal>
           <Reveal variant="media">
@@ -115,24 +130,37 @@ export function EverydayQuestionsSection() {
           </Reveal>
         </div>
         <ol className="border-t border-[var(--border-subtle)]">
-          {QUESTIONS.map((item, i) => (
-            <li key={item.q} className="border-b border-[var(--border-subtle)]">
-              <Reveal delayMs={i * 60}>
-                <Link href={item.href} className="question-row group grid gap-x-6 gap-y-2 py-7 sm:grid-cols-[5rem_minmax(0,1fr)] lg:py-10">
-                  <span aria-hidden="true" className="font-display text-4xl font-extrabold leading-none text-[var(--accent)]/40 transition-colors group-hover:text-[var(--accent)]">
-                    0{i + 1}
-                  </span>
-                  <span className="space-y-2">
-                    <h3 className="font-display text-2xl font-extrabold leading-tight tracking-tight text-[var(--text-primary)] sm:text-3xl">{item.q}</h3>
-                    <span className="block max-w-xl text-base leading-relaxed text-[var(--text-secondary)]">{item.a}</span>
-                    <span className="inline-flex items-center gap-1 text-sm font-semibold text-[var(--accent-deep)]">
-                      {item.link} <ArrowRight className="size-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />
-                    </span>
-                  </span>
-                </Link>
-              </Reveal>
-            </li>
-          ))}
+          {QUESTIONS.map((item, i) => {
+            const isOpen = open === i;
+            return (
+              <li key={item.q} className="border-b border-[var(--border-subtle)]">
+                <Reveal delayMs={i * 60}>
+                  <h3>
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      aria-controls={`everyday-q-${i}`}
+                      onClick={() => setOpen(isOpen ? -1 : i)}
+                      className="flex w-full items-center justify-between gap-4 py-6 text-left outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] lg:py-8"
+                    >
+                      <span className={`font-display text-2xl font-extrabold leading-tight tracking-tight transition-colors sm:text-3xl ${isOpen ? "text-[var(--accent-deep)]" : "text-[var(--text-primary)]"}`}>
+                        {item.q}
+                      </span>
+                      <ChevronDown aria-hidden="true" className={`size-6 shrink-0 text-[var(--accent-deep)] transition-transform motion-reduce:transition-none ${isOpen ? "rotate-180" : ""}`} />
+                    </button>
+                  </h3>
+                  <div id={`everyday-q-${i}`} role="region" className={`grid transition-[grid-template-rows] duration-300 motion-reduce:transition-none ${isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
+                    <div className="overflow-hidden">
+                      <p className="max-w-xl pb-3 text-base leading-relaxed text-[var(--text-secondary)]">{item.a}</p>
+                      <Link href={item.href} tabIndex={isOpen ? 0 : -1} className="group mb-6 inline-flex items-center gap-1 text-sm font-semibold text-[var(--accent-deep)]">
+                        {item.link} <ArrowRight className="size-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />
+                      </Link>
+                    </div>
+                  </div>
+                </Reveal>
+              </li>
+            );
+          })}
         </ol>
       </div>
     </section>

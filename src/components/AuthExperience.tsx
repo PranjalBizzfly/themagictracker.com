@@ -7,7 +7,8 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { QRCodeSVG } from "qrcode.react";
 import { fetchLivePlans, type LivePlan } from "@/lib/api";
 import { formatMoney } from "@/lib/currency";
-import { COUNTRIES as PHONE_COUNTRIES, PHONE_DIGITS_ONLY, phoneMaxLength, sanitizePhoneInput, validatePhone } from "@/lib/phone";
+import { PhoneField } from "@/components/forms/PhoneField";
+import { DEFAULT_COUNTRY, PHONE_DIGITS_ONLY, validatePhone } from "@/lib/phone";
 import {
   validateConfirm,
   validateEmail,
@@ -33,21 +34,21 @@ import {
 type AuthMode = "login" | "another-way" | "forgot-password" | "signup-create";
 
 const CURRENCIES = [
-  { code: "USD", label: "USD - US Dollar ($)", rate: 1, symbol: "$" },
-  { code: "EUR", label: "EUR - Euro (€)", rate: 0.92, symbol: "€" },
-  { code: "GBP", label: "GBP - British Pound (£)", rate: 0.79, symbol: "£" },
-  { code: "INR", label: "INR - Indian Rupee (₹)", rate: 83.5, symbol: "₹" },
-  { code: "AED", label: "AED - UAE Dirham", rate: 3.67, symbol: "AED " },
-  { code: "CAD", label: "CAD - Canadian Dollar", rate: 1.36, symbol: "CA$" },
-  { code: "AUD", label: "AUD - Australian Dollar", rate: 1.53, symbol: "A$" },
-  { code: "SGD", label: "SGD - Singapore Dollar", rate: 1.34, symbol: "S$" },
-  { code: "SAR", label: "SAR - Saudi Riyal", rate: 3.75, symbol: "SAR " },
-  { code: "QAR", label: "QAR - Qatari Riyal", rate: 3.64, symbol: "QAR " },
-  { code: "BHD", label: "BHD - Bahraini Dinar", rate: 0.376, symbol: "BHD " },
-  { code: "OMR", label: "OMR - Omani Rial", rate: 0.385, symbol: "OMR " },
-  { code: "KWD", label: "KWD - Kuwaiti Dinar", rate: 0.307, symbol: "KWD " },
-  { code: "JPY", label: "JPY - Japanese Yen (¥)", rate: 149.5, symbol: "¥" },
-  { code: "VND", label: "VND - Vietnamese Dong", rate: 24500, symbol: "₫" },
+  { code: "USD", label: "USD: US Dollar ($)", rate: 1, symbol: "$" },
+  { code: "EUR", label: "EUR: Euro (€)", rate: 0.92, symbol: "€" },
+  { code: "GBP", label: "GBP: British Pound (£)", rate: 0.79, symbol: "£" },
+  { code: "INR", label: "INR: Indian Rupee (₹)", rate: 83.5, symbol: "₹" },
+  { code: "AED", label: "AED: UAE Dirham", rate: 3.67, symbol: "AED " },
+  { code: "CAD", label: "CAD: Canadian Dollar", rate: 1.36, symbol: "CA$" },
+  { code: "AUD", label: "AUD: Australian Dollar", rate: 1.53, symbol: "A$" },
+  { code: "SGD", label: "SGD: Singapore Dollar", rate: 1.34, symbol: "S$" },
+  { code: "SAR", label: "SAR: Saudi Riyal", rate: 3.75, symbol: "SAR " },
+  { code: "QAR", label: "QAR: Qatari Riyal", rate: 3.64, symbol: "QAR " },
+  { code: "BHD", label: "BHD: Bahraini Dinar", rate: 0.376, symbol: "BHD " },
+  { code: "OMR", label: "OMR: Omani Rial", rate: 0.385, symbol: "OMR " },
+  { code: "KWD", label: "KWD: Kuwaiti Dinar", rate: 0.307, symbol: "KWD " },
+  { code: "JPY", label: "JPY: Japanese Yen (¥)", rate: 149.5, symbol: "¥" },
+  { code: "VND", label: "VND: Vietnamese Dong", rate: 24500, symbol: "₫" },
 ] as const;
 
 type CurrencyCode = (typeof CURRENCIES)[number]["code"];
@@ -108,7 +109,7 @@ function AuthExperienceInner({ mode }: { mode: AuthMode }) {
   const [orgShortName, setOrgShortName] = useState("");
   const [industry, setIndustry] = useState("");
   const [countryCode, setCountryCode] = useState("");
-  const [dialCode, setDialCode] = useState("+44");
+  const [phoneCountry, setPhoneCountry] = useState(DEFAULT_COUNTRY);
   const [currency, setCurrency] = useState<CurrencyCode>("USD");
   const [adminName, setAdminName] = useState("");
   const [adminPhone, setAdminPhone] = useState("");
@@ -126,10 +127,10 @@ function AuthExperienceInner({ mode }: { mode: AuthMode }) {
     mode === "login"
       ? "https://themagictracker.com/login"
       : mode === "another-way"
-      ? "https://themagictracker.com/login/another-way"
+      ? "https://themagictracker.com/login/sign-in-another-way"
       : mode === "forgot-password"
       ? "https://themagictracker.com/forgot-password"
-      : `https://themagictracker.com/signup/create?plan=${encodeURIComponent(
+      : `https://themagictracker.com/signup/create-your-organization?plan=${encodeURIComponent(
           selectedPlanParam
         )}&cycle=${selectedCycleParam}`;
 
@@ -159,7 +160,7 @@ function AuthExperienceInner({ mode }: { mode: AuthMode }) {
     /* eslint-disable react-hooks/set-state-in-effect -- one-time prefill from saved preference */
     setCountryCode(found.code);
     setCurrency(found.currency);
-    setDialCode(found.dial);
+    setPhoneCountry(found.code);
     /* eslint-enable react-hooks/set-state-in-effect */
   }, [mode, region.hasSavedChoice, region.country, countryCode]);
 
@@ -185,7 +186,6 @@ function AuthExperienceInner({ mode }: { mode: AuthMode }) {
       : `≈ ${formatMoney(billingUsd * rate, currency)} / ${cycleUnit} estimate · billed ${billingText} in USD`;
 
   /* Live validation (shared validators). "" marks a visited, valid field. */
-  const phoneCountry = PHONE_COUNTRIES.find((c) => c.dial === dialCode)?.code ?? "OTHER";
   const checkField = (name: string, value: string, over: { phoneCountry?: string; password?: string } = {}) => {
     switch (name) {
       case "orgName":
@@ -197,7 +197,7 @@ function AuthExperienceInner({ mode }: { mode: AuthMode }) {
       case "email":
         return validateEmail(value, "Please enter a valid work email address.");
       case "adminPhone":
-        return validatePhone(over.phoneCountry ?? phoneCountry, value, true);
+        return validatePhone(over.phoneCountry ?? phoneCountry, value);
       case "password":
         return validatePassword(value);
       case "confirmPassword":
@@ -207,7 +207,7 @@ function AuthExperienceInner({ mode }: { mode: AuthMode }) {
   const live = (name: string, value: string, extra?: Record<string, string | undefined>) =>
     setFieldErrors((prev) => ({ ...prev, [name]: checkField(name, value) ?? "", ...extra }) as Record<string, string>);
   const invalidCls = (name: string) =>
-    fieldErrors[name] ? "!border-red-500 focus:!border-red-500" : fieldErrors[name] === "" ? "!border-[#10a874]/60" : "";
+    fieldErrors[name] ? "!border-red-500 focus:!border-red-500" : fieldErrors[name] === "" ? "!border-[#11ada5]/60" : "";
   const errorMsg = (name: string) =>
     fieldErrors[name] ? (
       <p id={`${name}-error`} className="animate-swap mt-1 flex items-start gap-1.5 text-xs font-medium text-red-600 dark:text-red-400">
@@ -340,17 +340,17 @@ function AuthExperienceInner({ mode }: { mode: AuthMode }) {
         )}
 
         <h1 className="font-display text-3xl sm:text-[38px] font-extrabold text-[var(--text-primary)] leading-tight">
-          {mode === "login" && "Welcome back"}
-          {mode === "another-way" && "Sign in with a one-time email code"}
-          {mode === "forgot-password" && "Reset your workspace password"}
-          {mode === "signup-create" && "Create your organization"}
+          {mode === "login" && "Welcome Back"}
+          {mode === "another-way" && "Sign In With A One-Time Email Code"}
+          {mode === "forgot-password" && "Reset Your Workspace Password"}
+          {mode === "signup-create" && "Create Your Organization"}
         </h1>
         <p className="text-base text-[var(--text-secondary)] mt-2 mb-7 leading-relaxed">
           {mode === "login" && "Sign in to your account to continue."}
           {mode === "another-way" && "Receive a verification code by email to sign in without your password."}
           {mode === "forgot-password" && "Enter your account email to receive password recovery instructions."}
           {mode === "signup-create" &&
-            "You'll be the admin for this workspace. We'll email you a link to confirm your address — opening it creates the organization."}
+            "You'll be the admin for this workspace. We'll email you a link to confirm your address, opening it creates the organization."}
         </p>
 
         {error && (
@@ -380,7 +380,7 @@ function AuthExperienceInner({ mode }: { mode: AuthMode }) {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[var(--acc-fill)] text-[var(--acc-fill-fg)] font-semibold hover:bg-[var(--acc-fill-hover)]"
             >
-              Open workspace <ExternalLink className="w-3.5 h-3.5" />
+              Open Workspace <ExternalLink className="w-3.5 h-3.5" />
             </a>
           </div>
         )}
@@ -395,7 +395,7 @@ function AuthExperienceInner({ mode }: { mode: AuthMode }) {
               {/* Row 1: Full-width Organization name */}
               <div>
                 <label htmlFor="auth-org" className="block text-sm font-semibold text-[var(--text-primary)] mb-1.5">
-                  Organization name
+                  Organization Name
                 </label>
                 <input
                   id="auth-org"
@@ -407,7 +407,7 @@ function AuthExperienceInner({ mode }: { mode: AuthMode }) {
  aria-invalid={fieldErrors.orgName ? true : undefined}
  aria-describedby={fieldErrors.orgName ? "orgName-error" : undefined}
                   placeholder="Acme Corporation"
-                  className={`w-full px-4 py-3 rounded-xl border border-[var(--border-subtle)] text-[15px] text-[var(--text-primary)] focus:outline-none focus:border-[#10a874] focus:ring-4 focus:ring-[var(--accent)]/20 ${invalidCls("orgName")}`}
+                  className={`w-full px-4 py-3 rounded-xl border border-[var(--border-subtle)] text-[15px] text-[var(--text-primary)] focus:outline-none focus:border-[#11ada5] focus:ring-4 focus:ring-[var(--accent)]/20 ${invalidCls("orgName")}`}
                 />
                 {errorMsg("orgName")}
               </div>
@@ -416,7 +416,7 @@ function AuthExperienceInner({ mode }: { mode: AuthMode }) {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label htmlFor="auth-short" className="block text-sm font-semibold text-[var(--text-primary)] mb-1.5">
-                    Short name
+                    Short Name
                   </label>
                   <input
                     id="auth-short"
@@ -428,16 +428,16 @@ function AuthExperienceInner({ mode }: { mode: AuthMode }) {
  aria-invalid={fieldErrors.orgShortName ? true : undefined}
  aria-describedby={fieldErrors.orgShortName ? "orgShortName-error" : undefined}
                     placeholder="ACME"
-                    className={`w-full px-4 py-3 rounded-xl border border-[var(--border-subtle)] text-[15px] font-mono text-[var(--text-primary)] focus:outline-none focus:border-[#10a874] focus:ring-4 focus:ring-[var(--accent)]/20 ${invalidCls("orgShortName")}`}
+                    className={`w-full px-4 py-3 rounded-xl border border-[var(--border-subtle)] text-[15px] font-mono text-[var(--text-primary)] focus:outline-none focus:border-[#11ada5] focus:ring-4 focus:ring-[var(--accent)]/20 ${invalidCls("orgShortName")}`}
                   />
                   <p className="text-xs text-[var(--text-muted)] mt-1.5">
-                    Used in your URLs (2–10 chars, letters/numbers/dashes).
+                    Used in your URLs (2-10 chars, letters/numbers/dashes).
                   </p>
                   {errorMsg("orgShortName")}
                 </div>
                 <div>
                   <label htmlFor="auth-industry" className="block text-sm font-semibold text-[var(--text-primary)] mb-1.5">
-                    Industry <span className="text-[var(--text-muted)] font-normal">(optional)</span>
+                    Industry <span className="text-[var(--text-muted)] font-normal">(Optional)</span>
                   </label>
                   <input
                     id="auth-industry"
@@ -445,7 +445,7 @@ function AuthExperienceInner({ mode }: { mode: AuthMode }) {
                     value={industry}
                     onChange={(e) => setIndustry(e.target.value)}
                     placeholder="Technology, Retail, Healthcare..."
-                    className="w-full px-4 py-3 rounded-xl border border-[var(--border-subtle)] text-[15px] text-[var(--text-primary)] focus:outline-none focus:border-[#10a874] focus:ring-4 focus:ring-[var(--accent)]/20"
+                    className="w-full px-4 py-3 rounded-xl border border-[var(--border-subtle)] text-[15px] text-[var(--text-primary)] focus:outline-none focus:border-[#11ada5] focus:ring-4 focus:ring-[var(--accent)]/20"
                   />
                 </div>
               </div>
@@ -454,7 +454,7 @@ function AuthExperienceInner({ mode }: { mode: AuthMode }) {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label htmlFor="auth-country" className="block text-sm font-semibold text-[var(--text-primary)] mb-1.5">
-                    Country <span className="text-[var(--text-muted)] font-normal">(optional)</span>
+                    Country <span className="text-[var(--text-muted)] font-normal">(Optional)</span>
                   </label>
                   <select
                     id="auth-country"
@@ -465,17 +465,14 @@ function AuthExperienceInner({ mode }: { mode: AuthMode }) {
                       const found = COUNTRIES.find((c) => c.code === code);
                       if (found) {
                         setCurrency(found.currency);
-                        setDialCode(found.dial);
-                        const nextCountry = PHONE_COUNTRIES.find((c) => c.dial === found.dial)?.code ?? "OTHER";
-                        const phone = adminPhone.slice(0, phoneMaxLength(nextCountry));
-                        setAdminPhone(phone);
+                        setPhoneCountry(found.code);
                         if (fieldErrors.adminPhone !== undefined) {
-                          const msg = checkField("adminPhone", phone, { phoneCountry: nextCountry }) ?? "";
+                          const msg = checkField("adminPhone", adminPhone, { phoneCountry: found.code }) ?? "";
                           setFieldErrors((p) => ({ ...p, adminPhone: msg }));
                         }
                       }
                     }}
-                    className="w-full px-4 py-3 rounded-xl border border-[var(--border-subtle)] text-[15px] text-[var(--text-primary)] bg-white focus:outline-none focus:border-[#10a874] focus:ring-4 focus:ring-[var(--accent)]/20"
+                    className="w-full px-4 py-3 rounded-xl border border-[var(--border-subtle)] text-[15px] text-[var(--text-primary)] bg-white focus:outline-none focus:border-[#11ada5] focus:ring-4 focus:ring-[var(--accent)]/20"
                   >
                     <option value="">Select a country</option>
                     {COUNTRIES.map((c) => (
@@ -496,7 +493,7 @@ function AuthExperienceInner({ mode }: { mode: AuthMode }) {
                     id="auth-currency"
                     value={currency}
                     onChange={(e) => setCurrency(e.target.value as CurrencyCode)}
-                    className="w-full px-4 py-3 rounded-xl border border-[var(--border-subtle)] text-[15px] text-[var(--text-primary)] bg-white focus:outline-none focus:border-[#10a874] focus:ring-4 focus:ring-[var(--accent)]/20"
+                    className="w-full px-4 py-3 rounded-xl border border-[var(--border-subtle)] text-[15px] text-[var(--text-primary)] bg-white focus:outline-none focus:border-[#11ada5] focus:ring-4 focus:ring-[var(--accent)]/20"
                   >
                     {CURRENCIES.map((c) => (
                       <option key={c.code} value={c.code}>
@@ -515,7 +512,7 @@ function AuthExperienceInner({ mode }: { mode: AuthMode }) {
               {/* Row 4: Full-width Your full name */}
               <div>
                 <label htmlFor="auth-admin-name" className="block text-sm font-semibold text-[var(--text-primary)] mb-1.5">
-                  Your full name
+                  Your Full Name
                 </label>
                 <input
                   id="auth-admin-name"
@@ -527,7 +524,7 @@ function AuthExperienceInner({ mode }: { mode: AuthMode }) {
  aria-invalid={fieldErrors.adminName ? true : undefined}
  aria-describedby={fieldErrors.adminName ? "adminName-error" : undefined}
                   placeholder="Jane Doe"
-                  className={`w-full px-4 py-3 rounded-xl border border-[var(--border-subtle)] text-[15px] text-[var(--text-primary)] focus:outline-none focus:border-[#10a874] focus:ring-4 focus:ring-[var(--accent)]/20 ${invalidCls("adminName")}`}
+                  className={`w-full px-4 py-3 rounded-xl border border-[var(--border-subtle)] text-[15px] text-[var(--text-primary)] focus:outline-none focus:border-[#11ada5] focus:ring-4 focus:ring-[var(--accent)]/20 ${invalidCls("adminName")}`}
                 />
                 {errorMsg("adminName")}
               </div>
@@ -536,7 +533,7 @@ function AuthExperienceInner({ mode }: { mode: AuthMode }) {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label htmlFor="auth-email" className="block text-sm font-semibold text-[var(--text-primary)] mb-1.5">
-                    Work email
+                    Work Email
                   </label>
                   <input
                     id="auth-email"
@@ -549,60 +546,30 @@ function AuthExperienceInner({ mode }: { mode: AuthMode }) {
  aria-invalid={fieldErrors.email ? true : undefined}
  aria-describedby={fieldErrors.email ? "email-error" : undefined}
                     placeholder="jane@acme.com"
-                    className={`w-full px-4 py-3 rounded-xl border border-[var(--border-subtle)] text-[15px] text-[var(--text-primary)] focus:outline-none focus:border-[#10a874] focus:ring-4 focus:ring-[var(--accent)]/20 ${invalidCls("email")}`}
+                    className={`w-full px-4 py-3 rounded-xl border border-[var(--border-subtle)] text-[15px] text-[var(--text-primary)] focus:outline-none focus:border-[#11ada5] focus:ring-4 focus:ring-[var(--accent)]/20 ${invalidCls("email")}`}
                   />
                   {errorMsg("email")}
                 </div>
 
-                <div>
-                  <label htmlFor="auth-phone" className="block text-sm font-semibold text-[var(--text-primary)] mb-1.5">
-                    Phone <span className="text-[var(--text-muted)] font-normal">(optional)</span>
-                  </label>
-                  <div className={`focus-within:ring-4 focus-within:ring-[var(--accent)]/20 flex rounded-xl border border-[var(--border-subtle)] overflow-hidden focus-within:border-[#10a874] ${invalidCls("adminPhone")}`}>
-                    <select
-                      aria-label="Country dial code"
-                      value={dialCode}
-                      onChange={(e) => {
-                        const dial = e.target.value;
-                        const nextCountry = PHONE_COUNTRIES.find((c) => c.dial === dial)?.code ?? "OTHER";
-                        const phone = adminPhone.slice(0, phoneMaxLength(nextCountry));
-                        setDialCode(dial);
-                        setAdminPhone(phone);
-                        if (fieldErrors.adminPhone !== undefined) {
-                          const msg = checkField("adminPhone", phone, { phoneCountry: nextCountry }) ?? "";
-                          setFieldErrors((p) => ({ ...p, adminPhone: msg }));
-                        }
-                      }}
-                      className="px-3 py-3 bg-[var(--bg-section)] border-r border-[var(--border-subtle)] text-[15px] font-medium text-[var(--text-primary)] shrink-0 focus:outline-none"
-                    >
-                      {COUNTRIES.map((c) => (
-                        <option key={`${c.code}-${c.dial}`} value={c.dial}>
-                          {c.flag} {c.dial}
-                        </option>
-                      ))}
-                    </select>
-                    <input
-                      id="auth-phone"
-                      type="tel"
-                      inputMode="numeric"
-                      pattern="[0-9]*"
-                      maxLength={phoneMaxLength(phoneCountry)}
-                      autoComplete="tel-national"
-                      value={adminPhone}
-                      onChange={(e) => {
-                        const { value, rejected } = sanitizePhoneInput(e.target.value, phoneCountry);
-                        setAdminPhone(value);
-                        live("adminPhone", value, rejected ? { adminPhone: PHONE_DIGITS_ONLY } : undefined);
-                      }}
-                      onBlur={() => live("adminPhone", adminPhone)}
-                      aria-invalid={fieldErrors.adminPhone ? true : undefined}
-                      aria-describedby={fieldErrors.adminPhone ? "adminPhone-error" : undefined}
-                      placeholder="7400123456"
-                      className="w-full px-3.5 py-3 text-[15px] text-[var(--text-primary)] focus:outline-none"
-                    />
-                  </div>
-                  {errorMsg("adminPhone")}
-                </div>
+                <PhoneField
+                  id="auth-phone"
+                  label="Phone Number"
+                  country={phoneCountry}
+                  value={adminPhone}
+                  onCountryChange={(code) => {
+                    setPhoneCountry(code);
+                    if (fieldErrors.adminPhone !== undefined) {
+                      const msg = checkField("adminPhone", adminPhone, { phoneCountry: code }) ?? "";
+                      setFieldErrors((p) => ({ ...p, adminPhone: msg }));
+                    }
+                  }}
+                  onValueChange={(value, rejected) => {
+                    setAdminPhone(value);
+                    live("adminPhone", value, rejected ? { adminPhone: PHONE_DIGITS_ONLY } : undefined);
+                  }}
+                  onBlur={() => live("adminPhone", adminPhone)}
+                  error={fieldErrors.adminPhone}
+                />
               </div>
 
               {/* Row 6: Password | Confirm password */}
@@ -632,7 +599,7 @@ function AuthExperienceInner({ mode }: { mode: AuthMode }) {
  aria-invalid={fieldErrors.password ? true : undefined}
  aria-describedby={fieldErrors.password ? "password-error" : undefined}
                       placeholder="At least 8 characters"
-                      className={`w-full px-4 py-3 pr-10 rounded-xl border border-[var(--border-subtle)] text-[15px] text-[var(--text-primary)] focus:outline-none focus:border-[#10a874] focus:ring-4 focus:ring-[var(--accent)]/20 ${invalidCls("password")}`}
+                      className={`w-full px-4 py-3 pr-10 rounded-xl border border-[var(--border-subtle)] text-[15px] text-[var(--text-primary)] focus:outline-none focus:border-[#11ada5] focus:ring-4 focus:ring-[var(--accent)]/20 ${invalidCls("password")}`}
                     />
                     <button
                       type="button"
@@ -648,7 +615,7 @@ function AuthExperienceInner({ mode }: { mode: AuthMode }) {
 
                 <div>
                   <label htmlFor="auth-confirm" className="block text-sm font-semibold text-[var(--text-primary)] mb-1.5">
-                    Confirm password
+                    Confirm Password
                   </label>
                   <input
                     id="auth-confirm"
@@ -660,7 +627,7 @@ function AuthExperienceInner({ mode }: { mode: AuthMode }) {
  aria-invalid={fieldErrors.confirmPassword ? true : undefined}
  aria-describedby={fieldErrors.confirmPassword ? "confirmPassword-error" : undefined}
                     placeholder="Re-enter password"
-                    className={`w-full px-4 py-3 rounded-xl border border-[var(--border-subtle)] text-[15px] text-[var(--text-primary)] focus:outline-none focus:border-[#10a874] focus:ring-4 focus:ring-[var(--accent)]/20 ${invalidCls("confirmPassword")}`}
+                    className={`w-full px-4 py-3 rounded-xl border border-[var(--border-subtle)] text-[15px] text-[var(--text-primary)] focus:outline-none focus:border-[#11ada5] focus:ring-4 focus:ring-[var(--accent)]/20 ${invalidCls("confirmPassword")}`}
                   />
                   {errorMsg("confirmPassword")}
                 </div>
@@ -681,9 +648,9 @@ function AuthExperienceInner({ mode }: { mode: AuthMode }) {
                       setConfirmPassword(suggestedPwd);
                       setFieldErrors((p) => ({ ...p, password: "", confirmPassword: "" }));
                     }}
-                    className="px-2.5 py-1 rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] hover:border-[#10a874] text-xs font-semibold text-[var(--accent-deep)]"
+                    className="px-2.5 py-1 rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] hover:border-[#11ada5] text-xs font-semibold text-[var(--accent-deep)]"
                   >
-                    Use this password
+                    Use This Password
                   </button>
                 </div>
               )}
@@ -693,7 +660,7 @@ function AuthExperienceInner({ mode }: { mode: AuthMode }) {
           {mode !== "signup-create" && (
             <div>
               <label htmlFor="auth-email" className="block text-[15px] font-semibold text-[var(--text-primary)] mb-2">
-                {mode === "login" ? "Email or username" : "Work email"}
+                {mode === "login" ? "Email Or Username" : "Work Email"}
               </label>
               <div className="relative">
                 <Mail className="w-4 h-4 text-[var(--text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -711,7 +678,7 @@ function AuthExperienceInner({ mode }: { mode: AuthMode }) {
                   aria-invalid={fieldErrors.email ? true : undefined}
                   aria-describedby={fieldErrors.email ? "email-error" : undefined}
                   placeholder="you@company.com"
-                  className={`w-full pl-10 pr-4 py-3.5 rounded-xl border border-[var(--border-subtle)] bg-white text-base text-[var(--text-primary)] focus:outline-none focus:border-[#10a874] focus:ring-4 focus:ring-[var(--accent)]/20 ${invalidCls("email")}`}
+                  className={`w-full pl-10 pr-4 py-3.5 rounded-xl border border-[var(--border-subtle)] bg-white text-base text-[var(--text-primary)] focus:outline-none focus:border-[#11ada5] focus:ring-4 focus:ring-[var(--accent)]/20 ${invalidCls("email")}`}
                 />
               </div>
               {errorMsg("email")}
@@ -724,8 +691,8 @@ function AuthExperienceInner({ mode }: { mode: AuthMode }) {
                 <label htmlFor="auth-password" className="block text-[15px] font-semibold text-[var(--text-primary)]">
                   Password
                 </label>
-                <Link href="/login/another-way" className="text-sm font-medium text-[var(--text-secondary)] underline hover:text-[var(--text-primary)]">
-                  Try another way
+                <Link href="/login/sign-in-another-way" className="text-sm font-medium text-[var(--text-secondary)] underline hover:text-[var(--text-primary)]">
+                  Try Another Way
                 </Link>
               </div>
               <div className="relative">
@@ -738,7 +705,7 @@ function AuthExperienceInner({ mode }: { mode: AuthMode }) {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter your password"
-                  className="w-full pl-10 pr-10 py-3.5 rounded-xl border border-[var(--border-subtle)] bg-white text-base text-[var(--text-primary)] focus:outline-none focus:border-[#10a874] focus:ring-4 focus:ring-[var(--accent)]/20"
+                  className="w-full pl-10 pr-10 py-3.5 rounded-xl border border-[var(--border-subtle)] bg-white text-base text-[var(--text-primary)] focus:outline-none focus:border-[#11ada5] focus:ring-4 focus:ring-[var(--accent)]/20"
                 />
                 <button
                   type="button"
@@ -799,16 +766,16 @@ function AuthExperienceInner({ mode }: { mode: AuthMode }) {
 
             <button
               type="button"
-              onClick={() => router.push("/login/another-way")}
+              onClick={() => router.push("/login/sign-in-another-way")}
               className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] hover:bg-[var(--bg-muted)] text-[var(--text-primary)] text-[15px] font-semibold transition-colors"
             >
               <Mail className="w-4 h-4 text-[var(--text-secondary)]" />
-              Email me a sign-in code
+              Email Me A Sign-In Code
             </button>
 
             <p className="text-center text-[15px] text-[var(--text-secondary)] pt-1">
               Don&apos;t have an account?{" "}
-              <Link href="/signup" className="font-bold text-[var(--text-primary)] hover:text-[var(--accent)] link-underline">
+              <Link href="/signup" className="font-bold text-[var(--text-primary)] hover:text-[var(--accent-deep)] link-underline">
                 Get started
               </Link>
             </p>
@@ -819,18 +786,18 @@ function AuthExperienceInner({ mode }: { mode: AuthMode }) {
               {mode === "signup-create" ? (
                 <p className="text-[11px] text-[var(--text-muted)] w-full mb-1">
                   By creating an organization you agree to our{" "}
-                  <Link href="/terms" className="text-[var(--accent-deep)] link-underline font-medium">
+                  <Link href="/terms-of-service" className="text-[var(--accent-deep)] link-underline font-medium">
                     Terms of Service
                   </Link>{" "}
                   and{" "}
-                  <Link href="/privacy" className="text-[var(--accent-deep)] link-underline font-medium">
+                  <Link href="/privacy-policy" className="text-[var(--accent-deep)] link-underline font-medium">
                     Privacy Policy
                   </Link>
                   .
                 </p>
               ) : null}
               <Link href="/login" className="tap font-semibold text-[var(--accent-deep)] link-underline inline-flex items-center gap-1">
-                <KeyRound className="w-3.5 h-3.5" /> Already have an account? Sign in
+                <KeyRound className="w-3.5 h-3.5" /> Already Have An Account? Sign In
               </Link>
             </div>
           </div>
@@ -951,7 +918,7 @@ function AuthExperienceInner({ mode }: { mode: AuthMode }) {
                 marginSize={2}
                 bgColor="#ffffff"
                 fgColor="#111110"
-                title="Asset tag QR code for LAP-0412"
+                title="Asset Tag QR Code For LAP-0412"
               />
             </div>
 

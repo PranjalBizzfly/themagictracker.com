@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import React, { useRef, useState } from "react";
 import { CheckCircle2, ClipboardList } from "lucide-react";
 import { usePrefersReducedMotion } from "@/components/MotionPrimitives";
+import { Stage3D } from "@/components/Stage3D";
 
 type StepIndex = 0 | 1 | 2;
 
@@ -17,9 +18,9 @@ interface StoryStep {
 const STORY_STEPS: StoryStep[] = [
   {
     index: 0,
-    eyebrow: "Asset lifecycle",
-    title: "Complete visibility into every asset",
-    text: "From laptops and monitors to furniture and machinery - one register with the detail you need and a status you can trust.",
+    eyebrow: "Asset Lifecycle",
+    title: "Complete Visibility Into Every Asset",
+    text: "From laptops and monitors to furniture and machinery, one register with the detail you need and a status you can trust.",
     points: [
       ["Status tracking.", "Available, allocated, under maintenance, retired, disposed"],
       ["Bulk operations.", "Import and export assets from CSV or Excel"],
@@ -30,7 +31,7 @@ const STORY_STEPS: StoryStep[] = [
   {
     index: 1,
     eyebrow: "Operations",
-    title: "Maintenance on schedule, repairs under control",
+    title: "Maintenance On Schedule, Repairs Under Control",
     text: "Plan preventive maintenance, run repairs through approval, and see what every asset has cost you to keep running.",
     points: [
       ["Scheduled maintenance.", "Recurring service with technician assignment"],
@@ -42,7 +43,7 @@ const STORY_STEPS: StoryStep[] = [
   {
     index: 2,
     eyebrow: "Workflow",
-    title: "Request, approve, allocate",
+    title: "Request, Approve, Allocate",
     text: "People request what they need, managers approve in one click, and the allocation is recorded the moment the asset changes hands.",
     points: [
       ["Asset requests.", "Submitted with urgency and a reason"],
@@ -184,57 +185,22 @@ function StoryMockPanel({ activeStep }: { activeStep: StepIndex }) {
   );
 }
 
-/* "static" is the server and no-JavaScript layout: every step stacked with its preview. */
-type Mode = "static" | "tabs" | "pinned";
-
-const DESKTOP = "(min-width: 1024px) and (min-height: 520px)";
-function subscribeDesktop(cb: () => void) {
-  const mq = window.matchMedia(DESKTOP);
-  mq.addEventListener("change", cb);
-  return () => mq.removeEventListener("change", cb);
-}
-const getMode = (): Mode => (window.matchMedia(DESKTOP).matches ? "pinned" : "tabs");
-const getServerMode = (): Mode => "static";
-
 const focusRing = "outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]";
-const panelCard =
-  "rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-4 sm:p-6 shadow-[var(--shadow-elevated)]";
 
 function ExampleTag() {
-  return (
-    <p className="mt-3 text-right text-[11px] font-semibold text-[var(--text-muted)]">Example data</p>
-  );
+  return <p className="mt-3 text-right text-[11px] font-semibold text-[var(--text-muted)]">Example data</p>;
 }
 
+/**
+ * Three views in one card that flips in 3D between them. A segmented switch sits on top; the
+ * product preview inside tilts with the pointer.
+ */
 export function LifecycleStorySection() {
-  const mode = useSyncExternalStore(subscribeDesktop, getMode, getServerMode);
-  const reduced = usePrefersReducedMotion();
   const [active, setActive] = useState<StepIndex>(0);
-  const stepRefs = useRef<(HTMLElement | null)[]>([]);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const last = STORY_STEPS.length - 1;
 
-  /* Pinned layout: the step crossing the middle of the screen is the active one. */
-  useEffect(() => {
-    if (mode !== "pinned") return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) setActive(Number((entry.target as HTMLElement).dataset.step) as StepIndex);
-        }
-      },
-      { rootMargin: "-50% 0px -50% 0px" }
-    );
-    stepRefs.current.forEach((el) => el && observer.observe(el));
-    return () => observer.disconnect();
-  }, [mode]);
-
-  const goTo = (i: StepIndex) => {
-    setActive(i);
-    stepRefs.current[i]?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
-  };
-
-  const onTabKey = (e: React.KeyboardEvent, i: number) => {
-    const last = STORY_STEPS.length - 1;
+  const onKey = (e: React.KeyboardEvent, i: number) => {
     const next =
       e.key === "ArrowRight" ? (i === last ? 0 : i + 1)
       : e.key === "ArrowLeft" ? (i === 0 ? last : i - 1)
@@ -248,137 +214,78 @@ export function LifecycleStorySection() {
   };
 
   return (
-    <section className="surface-tint section-y">
+    <section className="surface-tint story-flip-section section-y">
       <div className="container-x">
-        {mode === "tabs" && (
-          <div role="tablist" aria-label="Lifecycle steps" className="mx-auto mb-5 grid max-w-2xl grid-cols-3 gap-2">
-            {STORY_STEPS.map((step) => (
-              <button
+        <div role="tablist" aria-label="Lifecycle views" className="story-switch mx-auto mb-8 grid max-w-xl grid-cols-3">
+          <span
+            aria-hidden="true"
+            className="story-switch-thumb"
+            style={{ transform: `translateX(${active * 100}%)` }}
+          />
+          {STORY_STEPS.map((step) => (
+            <button
+              key={step.eyebrow}
+              ref={(el) => { tabRefs.current[step.index] = el; }}
+              type="button"
+              role="tab"
+              id={`story-tab-${step.index}`}
+              aria-controls={`story-step-${step.index}`}
+              aria-selected={active === step.index}
+              tabIndex={active === step.index ? 0 : -1}
+              onClick={() => setActive(step.index)}
+              onKeyDown={(e) => onKey(e, step.index)}
+              className={`${focusRing} story-switch-btn ${active === step.index ? "story-switch-btn-on" : ""}`}
+            >
+              {step.eyebrow}
+            </button>
+          ))}
+        </div>
+
+        <div className="story-flip">
+          {STORY_STEPS.map((step) => {
+            const o = step.index - active;
+            return (
+              <article
                 key={step.eyebrow}
-                ref={(el) => { tabRefs.current[step.index] = el; }}
-                type="button"
-                role="tab"
-                id={`story-tab-${step.index}`}
-                aria-controls={`story-step-${step.index}`}
-                aria-selected={active === step.index}
-                tabIndex={active === step.index ? 0 : -1}
-                onClick={() => setActive(step.index)}
-                onKeyDown={(e) => onTabKey(e, step.index)}
-                className={`${focusRing} min-h-11 rounded-full border px-2 py-2 text-[13px] font-semibold transition-colors motion-reduce:transition-none ${
-                  active === step.index
-                    ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--text-primary)]"
-                    : "border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-secondary)]"
-                }`}
+                id={`story-step-${step.index}`}
+                role="tabpanel"
+                aria-labelledby={`story-tab-${step.index}`}
+                aria-hidden={o !== 0}
+                inert={o !== 0}
+                className="story-flip-card"
+                data-pos={o === 0 ? "front" : o < 0 ? "left" : "right"}
               >
-                {step.eyebrow}
-              </button>
-            ))}
-          </div>
-        )}
-
-        {/* Preview on the left, mirroring the showcase above it. */}
-        <div className={mode === "pinned" ? "grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-10 xl:gap-16" : ""}>
-          {mode === "pinned" && (
-            <div className="sticky top-[max(5rem,calc(50vh-14rem))] self-start">
-              <nav aria-label="Lifecycle steps" className="mb-3">
-                <ol className="grid grid-cols-3 gap-2">
-                  {STORY_STEPS.map((step) => (
-                    <li key={step.eyebrow}>
-                      <button
-                        type="button"
-                        onClick={() => goTo(step.index)}
-                        aria-current={active === step.index ? "step" : undefined}
-                        className={`${focusRing} w-full rounded-md py-1 text-left`}
-                      >
-                        <span
-                          className={`block h-1 rounded-full transition-colors duration-300 motion-reduce:transition-none ${step.index <= active ? "bg-[var(--accent)]" : "bg-[var(--border-strong)]"}`}
-                        />
-                        <span
-                          className={`mt-1.5 block text-[13px] font-semibold ${active === step.index ? "text-[var(--text-primary)]" : "text-[var(--text-muted)]"}`}
-                        >
-                          {step.eyebrow}
-                        </span>
-                      </button>
-                    </li>
-                  ))}
-                </ol>
-              </nav>
-
-              {/* Previews share one cell, so the card keeps its height while they crossfade. */}
-              <div className={panelCard} aria-hidden="true">
-                <div className="grid">
-                  {STORY_STEPS.map((step) => (
-                    <div
-                      key={step.eyebrow}
-                      data-preview={step.index}
-                      className={`col-start-1 row-start-1 transition-[opacity,translate,visibility] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
-                        active === step.index
-                          ? "visible translate-y-0 opacity-100"
-                          : "invisible translate-y-3 opacity-0 motion-reduce:translate-y-0"
-                      }`}
-                    >
-                      <StoryMockPanel activeStep={step.index} />
+                <div className="story-flip-face">
+                  <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12">
+                    <div>
+                      <p className="text-xs font-bold uppercase tracking-[0.1em] text-[#7ee8e0]">{step.eyebrow}</p>
+                      <h3 className="font-display mt-2 text-balance text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-3xl xl:text-4xl">
+                        {step.title}
+                      </h3>
+                      <p className="mt-3 text-base leading-relaxed text-white/80 xl:text-lg">{step.text}</p>
+                      <ul className="mt-6 grid gap-x-5 gap-y-4 sm:grid-cols-2">
+                        {step.points.map(([label, detail]) => (
+                          <li key={label} className="story-point flex items-start gap-2.5 text-sm leading-relaxed text-white/75">
+                            <CheckCircle2 aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-[#7ee8e0]" />
+                            <span>
+                              <strong className="block font-semibold text-white">{label}</strong>
+                              {detail}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
-                  ))}
-                </div>
-                <ExampleTag />
-              </div>
-            </div>
-          )}
-
-          <div className={mode === "pinned" ? "space-y-16 pb-12" : mode === "static" ? "space-y-8" : ""}>
-            {STORY_STEPS.map((step) => {
-              const isActive = active === step.index;
-              return (
-                <article
-                  key={step.eyebrow}
-                  id={`story-step-${step.index}`}
-                  ref={(el) => { stepRefs.current[step.index] = el; }}
-                  data-step={step.index}
-                  role={mode === "tabs" ? "tabpanel" : undefined}
-                  aria-labelledby={mode === "tabs" ? `story-tab-${step.index}` : `story-title-${step.index}`}
-                  hidden={mode === "tabs" && !isActive}
-                  onClick={mode === "pinned" ? () => setActive(step.index) : undefined}
-                  className={
-                    mode === "pinned"
-                      ? `rounded-3xl border p-6 transition-[background-color,border-color,box-shadow] duration-500 motion-reduce:transition-none xl:p-8 ${
-                          isActive
-                            ? "border-[var(--border-subtle)] bg-[var(--bg-card)] shadow-[var(--shadow-card-hover)]"
-                            : "border-transparent"
-                        }`
-                      : `mx-auto max-w-2xl rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 shadow-[var(--shadow-card)] sm:p-8 ${mode === "tabs" ? "animate-swap" : ""}`
-                  }
-                >
-                  <p className="text-xs font-bold uppercase tracking-[0.08em] text-[var(--accent-deep)]">
-                    {step.eyebrow}
-                  </p>
-                  <h3
-                    id={`story-title-${step.index}`}
-                    className="font-display mt-2 text-balance text-2xl font-bold leading-tight tracking-tight text-[var(--text-primary)] sm:text-3xl xl:text-4xl"
-                  >
-                    {step.title}
-                  </h3>
-                  <p className="mt-3 text-base leading-relaxed text-[var(--text-secondary)] xl:text-lg">{step.text}</p>
-                  <ul className="mt-5 grid gap-x-5 gap-y-3 sm:grid-cols-2">
-                    {step.points.map(([label, detail]) => (
-                      <li key={label} className="flex items-start gap-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
-                        <CheckCircle2 aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-[var(--accent-deep)]" />
-                        <span>
-                          <strong className="block font-semibold text-[var(--text-primary)]">{label}</strong>
-                          {detail}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                  {/* Pinned layout shows this in the preview; screen readers keep it here. */}
-                  <div className={mode === "pinned" ? "sr-only" : "mt-6 border-t border-[var(--border-subtle)] pt-5"}>
-                    <StoryMockPanel activeStep={step.index} />
-                    <ExampleTag />
+                    <Stage3D max={7}>
+                      <div className="story-mock rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-4 sm:p-6" data-flat="">
+                        <StoryMockPanel activeStep={step.index} />
+                        <ExampleTag />
+                      </div>
+                    </Stage3D>
                   </div>
-                </article>
-              );
-            })}
-          </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

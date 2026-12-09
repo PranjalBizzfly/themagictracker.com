@@ -64,13 +64,13 @@ export function AndroidReleaseCard() {
         </a>
       ) : (
         <a
-          href="https://themagictracker.com/get-the-app"
+          href="https://themagictracker.com/get-the-android-field-app"
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[var(--acc-fill)] hover:bg-[var(--acc-fill-hover)] text-[var(--acc-fill-fg)] text-sm font-semibold transition-colors"
         >
           <Download className="w-4 h-4" />
-          Open official Android download
+          Open Official Android Download
         </a>
       )}
     </div>

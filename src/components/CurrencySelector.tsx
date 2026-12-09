@@ -109,9 +109,9 @@ export function CurrencySelector({ align = "right", size = "compact", className 
             {current.flag}
           </span>
         ) : (
-          <Globe2 className="size-4 text-[var(--accent)]" aria-hidden="true" />
+          <Globe2 className="size-4 text-[var(--accent-deep)]" aria-hidden="true" />
         )}
-        {size === "full" && <span className="text-[var(--text-secondary)]">Prices in</span>}
+        {size === "full" && <span className="text-[var(--text-secondary)]">Prices In</span>}
         <span className="font-semibold tabular-nums">{currency}</span>
         <ChevronDown
           aria-hidden="true"
@@ -131,7 +131,7 @@ export function CurrencySelector({ align = "right", size = "compact", className 
         >
           <div className="border-b border-[var(--border-subtle)] p-2.5">
             <label className="relative block">
-              <span className="sr-only">Search countries or currencies</span>
+              <span className="sr-only">Search Countries Or Currencies</span>
               <Search
                 aria-hidden="true"
                 className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[var(--text-muted)]"
@@ -183,7 +183,7 @@ export function CurrencySelector({ align = "right", size = "compact", className 
                     </span>
                     <span className="min-w-0 flex-1 truncate font-medium">{c.name}</span>
                     <span className="font-mono text-xs text-[var(--text-muted)]">{c.currency}</span>
-                    {selected && <Check aria-hidden="true" className="size-4 text-[var(--accent)]" />}
+                    {selected && <Check aria-hidden="true" className="size-4 text-[var(--accent-deep)]" />}
                   </button>
                 </li>
               );

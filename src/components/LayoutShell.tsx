@@ -1,8 +1,8 @@
 "use client";
 
 import React from "react";
+import { ThemedLogo } from "@/components/ThemedLogo";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { Header } from "./Header";
@@ -10,24 +10,28 @@ import { Footer } from "./Footer";
 import { ThemeToggle } from "./ThemeToggle";
 import { CurrencyProvider } from "./CurrencyProvider";
 import { ScrollExtras } from "./ScrollExtras";
+import { Depth3D } from "./Depth3D";
+import { CursorSpotlight } from "./CursorSpotlight";
+import { RouteScrollReset } from "./RouteScrollReset";
 import { SITE_CONFIG } from "@/data/site";
 
 const AUTH_ROUTES = new Set([
   "/signup",
-  "/signup/create",
+  "/signup/create-your-organization",
   "/signup/check-email",
   "/signup/success",
   "/login",
-  "/login/another-way",
+  "/login/sign-in-another-way",
   "/forgot-password",
 ]);
 
 /* Full-screen split auth pages bring their own chrome (back link, copyright); the master Footer is for public pages only. */
-const FULLSCREEN_ROUTES = new Set(["/login", "/register", "/signed-out", "/signup/create"]);
+const FULLSCREEN_ROUTES = new Set(["/login", "/register", "/signed-out", "/signup/create-your-organization"]);
 
 export function LayoutShell({ children }: { children: React.ReactNode }) {
   return (
     <CurrencyProvider>
+      <RouteScrollReset />
       <ShellContent>{children}</ShellContent>
     </CurrencyProvider>
   );
@@ -42,8 +46,8 @@ function ShellContent({ children }: { children: React.ReactNode }) {
   }
 
   if (isAuthPage) {
-    const backHref = pathname === "/signup/create" ? "/signup" : "/";
-    const backLabel = pathname === "/signup/create" ? "Back to plans" : "Back to home";
+    const backHref = pathname === "/signup/create-your-organization" ? "/signup" : "/";
+    const backLabel = pathname === "/signup/create-your-organization" ? "Signup" : "Home";
 
     return (
       <>
@@ -57,11 +61,8 @@ function ShellContent({ children }: { children: React.ReactNode }) {
               className="flex min-h-11 items-center gap-1.5 min-[375px]:gap-2 shrink-0 min-w-0 rounded-lg group whitespace-nowrap outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-main)]"
               aria-label="The Magic Tracker Home"
             >
-              <Image
-                src="/logo.svg"
+              <ThemedLogo
                 alt="The Magic Tracker logo"
-                width={38}
-                height={28}
                 className="h-6 min-[375px]:h-7 w-auto transition-transform duration-200 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                 priority
               />
@@ -90,9 +91,9 @@ function ShellContent({ children }: { children: React.ReactNode }) {
           <div className="container-x flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[var(--text-muted)]">
             <p>© {new Date().getFullYear()} {SITE_CONFIG.name}. All rights reserved.</p>
             <div className="flex flex-wrap items-center gap-4">
-              <Link href="/privacy" className="tap hover:text-[var(--text-primary)]">Privacy Policy</Link>
-              <Link href="/terms" className="tap hover:text-[var(--text-primary)]">Terms of Service</Link>
-              <Link href="/cookies" className="tap hover:text-[var(--text-primary)]">Cookie Policy</Link>
+              <Link href="/privacy-policy" className="tap hover:text-[var(--text-primary)]">Privacy Policy</Link>
+              <Link href="/terms-of-service" className="tap hover:text-[var(--text-primary)]">Terms Of Service</Link>
+              <Link href="/cookie-and-storage-policy" className="tap hover:text-[var(--text-primary)]">Cookie Policy</Link>
               <Link href="/contact" className="tap hover:text-[var(--text-primary)]">Contact</Link>
             </div>
           </div>
@@ -105,8 +106,11 @@ function ShellContent({ children }: { children: React.ReactNode }) {
     <>
       <Header />
       <main className="flex-1">{children}</main>
-      <Footer />
+      {/* The landing page carries its own footer. */}
+      {pathname !== "/landing-page" && <Footer />}
       <ScrollExtras />
+      <Depth3D />
+      <CursorSpotlight />
     </>
   );
 }
