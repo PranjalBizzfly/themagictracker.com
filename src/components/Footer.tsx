@@ -859,7 +859,7 @@ export function Footer() {
         </nav>
       </div>
 
-      <div className="w-full border-t border-[var(--border-subtle)] px-5 pt-10 sm:px-8 lg:px-12 2xl:px-20">
+      <div className="w-full md:hidden border-t border-[var(--border-subtle)] px-5 pt-10 sm:px-8 lg:px-12 2xl:px-20">
         <FooterEnd />
       </div>
 
