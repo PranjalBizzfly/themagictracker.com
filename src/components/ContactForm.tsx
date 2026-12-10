@@ -130,7 +130,10 @@ export function ContactForm({ category: controlled, onCategoryChange }: ContactF
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({
+          ...payload,
+          tracking: (window as unknown as { salesforgeTracking?: () => unknown }).salesforgeTracking?.(),
+        }),
       });
       const data = (await res.json().catch(() => null)) as { ok?: boolean; errors?: Record<string, string> } | null;
       if (res.status === 400 && data?.errors) {

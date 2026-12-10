@@ -63,6 +63,12 @@ export default function RootLayout({
             __html: `(function(){try{var t=localStorage.getItem("mt.theme");if(t==="dark"||(!t&&window.matchMedia("(prefers-color-scheme:dark)").matches)){document.documentElement.classList.add("dark")}}catch(e){}})();`,
           }}
         />
+        {/* Salesforge: remember first-landing utm_* values and expose window.salesforgeTracking() for the contact form. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){var K="sf.utm",N=["source","medium","campaign","term","content"];try{if(!sessionStorage.getItem(K)){var q=new URLSearchParams(location.search),u={};N.forEach(function(n){var v=q.get("utm_"+n);if(v)u[n]=v});sessionStorage.setItem(K,JSON.stringify(u))}}catch(e){}window.salesforgeTracking=function(){var u={};try{u=JSON.parse(sessionStorage.getItem(K)||"{}")}catch(e){}return{page:{url:location.href,title:document.title},utm:u}}})();`,
+          }}
+        />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
