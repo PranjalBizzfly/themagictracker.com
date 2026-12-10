@@ -1,3 +1,6 @@
+import { after } from "next/server";
+import { readTracking } from "@/lib/salesforge/tracking";
+import { sendLeadToSalesforge } from "@/lib/salesforge/sender";
 import { clientIp, rateLimit, sameOrigin } from "@/lib/ama/security";
 import { createQuestion } from "@/lib/ama/store";
 import { validateSubmit } from "@/lib/ama/types";
@@ -25,6 +28,8 @@ export async function POST(req: Request) {
     const { errors, data } = validateSubmit(body);
     if (!data) return json({ ok: false, errors }, 400);
     await createQuestion(data);
+    // No phone on this form: the lead lands in Salesforge's "needs review".
+    after(() => sendLeadToSalesforge("ama-question", { ...data }, readTracking(body)));
     return json({ ok: true, message: SUCCESS }, 201);
   } catch (err) {
     return fail(err);

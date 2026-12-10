@@ -18,6 +18,7 @@ import {
   validateShortName,
 } from "@/lib/validation";
 import { useCurrency } from "./CurrencyProvider";
+import { clientTracking } from "@/lib/salesforge/tracking";
 import {
   ArrowRight,
   KeyRound,
@@ -308,6 +309,26 @@ function AuthExperienceInner({ mode }: { mode: AuthMode }) {
     if (submitLock.current) return; // no duplicate hand-offs from a double click
     submitLock.current = true;
     window.setTimeout(() => (submitLock.current = false), 2000);
+
+    // Send the lead to Salesforge (server-side) without making the visitor wait; never send the password.
+    void fetch("/api/auth/create-organization", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      keepalive: true,
+      body: JSON.stringify({
+        adminName: adminName.trim(),
+        email: email.trim(),
+        phoneCountry,
+        phone: adminPhone.trim(),
+        orgName: orgName.trim(),
+        orgShortName: orgShortName.trim(),
+        industry,
+        country: countryCode,
+        plan: selectedPlanParam,
+        cycle: selectedCycleParam,
+        tracking: clientTracking(),
+      }),
+    }).catch(() => {});
 
     window.open(liveUrl, "_blank", "noopener,noreferrer");
   };

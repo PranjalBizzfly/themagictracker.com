@@ -18,6 +18,7 @@ import {
   validateShortName,
 } from "@/lib/validation";
 import { WORKSPACE_URL } from "./config";
+import { clientTracking } from "@/lib/salesforge/tracking";
 import { AuthCard, AuthInput, CardBadge, FormAlert, GoogleButton, PrimaryButton, accentLink } from "./primitives";
 
 export interface RegisterDetails {
@@ -56,6 +57,9 @@ export async function handOffRegistration(d: RegisterDetails): Promise<RegisterR
         phone: d.phoneNumber,
         organization: d.organization,
         shortName: d.shortName,
+        plan: d.plan,
+        cycle: d.cycle,
+        tracking: clientTracking(),
       }),
     });
     if (res.status === 400) {

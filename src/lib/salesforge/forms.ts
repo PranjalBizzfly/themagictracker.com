@@ -3,10 +3,9 @@
  * (and calling sendLeadToSalesforge from its server handler).
  *
  * Not sent:
- *  - ama-question (Ask Me Anything): no phone field, so Salesforge could not use it.
- *  - signup (/register, /login): account creation handled by the product backend, not a lead form.
- *    To include signup, add an entry with fields {name: "fullName", phone, email} and call the sender
- *    from /api/auth/register after the backend call succeeds.
+ *  - login, "sign in another way", forgot password: credentials / email only, not leads.
+ *
+ * ama-question has no phone field: it is sent on request and lands in Salesforge's "needs review".
  */
 export interface SalesforgeFormDef {
   name: string;
@@ -24,5 +23,22 @@ export const SALESFORGE_FORMS: Record<string, SalesforgeFormDef> = {
     name: "Contact / support request",
     fields: { name: "name", phone: "phone", email: "email", notes: "message" },
     extras: ["subject", "category"],
+  },
+  signup: {
+    name: "Sign up (register)",
+    fields: { name: "fullName", phone: "phone", email: "email" },
+    extras: ["organization", "shortName", "cycle"],
+    product: { field: "plan", options: ["Pro"] },
+  },
+  "create-organization": {
+    name: "Create your organization",
+    fields: { name: "adminName", phone: "phone", email: "email" },
+    extras: ["orgName", "orgShortName", "industry", "country", "cycle"],
+    product: { field: "plan", options: ["Pro"] },
+  },
+  "ama-question": {
+    name: "Ask Me Anything question",
+    fields: { name: "name", email: "email", notes: "question" },
+    extras: ["category"],
   },
 };

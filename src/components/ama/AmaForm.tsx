@@ -2,6 +2,7 @@
 
 import React, { useRef, useState } from "react";
 import { AlertCircle, CheckCircle2, EyeOff, Loader2, Send } from "lucide-react";
+import { clientTracking } from "@/lib/salesforge/tracking";
 import { AMA_CATEGORIES, LIMITS, validateSubmitField, type SubmitField, type SubmitPayload } from "@/lib/ama/types";
 
 const inputBase =
@@ -71,7 +72,7 @@ export function AmaForm() {
       const res = await fetch("/api/ama/questions", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, anonymous, website }),
+        body: JSON.stringify({ ...values, anonymous, website, tracking: clientTracking() }),
       });
       const data = (await res.json().catch(() => null)) as { ok?: boolean; message?: string; error?: string; errors?: typeof errors } | null;
       if (res.ok && data?.ok) {

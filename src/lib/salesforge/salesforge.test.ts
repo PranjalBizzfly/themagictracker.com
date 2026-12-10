@@ -24,17 +24,21 @@ const forms = { ...SALESFORGE_FORMS, routed: { ...SALESFORGE_FORMS.contact, name
 const hdr = (c: { init: RequestInit }) => c.init.headers as Record<string, string>;
 
 test("every form builds the standard body and calls its listener once", async () => {
-  for (const id of Object.keys(SALESFORGE_FORMS)) {
+  for (const [id, def] of Object.entries(SALESFORGE_FORMS)) {
     const { f, calls } = mockFetch([201]);
-    const r = await sendLeadToSalesforge(id, submitted, { page: { url: "https://x/y", title: "T" }, utm: { source: "g" } }, { ...fast, fetch: f, env: { SALESFORGE_INBOUND_URL: "https://sf/x" }, logger: quiet().logger });
+    const values: Record<string, string> = { evil: "x" };
+    const sample: Record<string, string> = { name: "Asha Rao", phone: "+919800000000", email: "a@b.co", notes: "hello" };
+    for (const [k, theirs] of Object.entries(def.fields)) if (theirs) values[theirs] = sample[k];
+    for (const x of def.extras ?? []) values[x] = "Hi";
+    const r = await sendLeadToSalesforge(id, values, { page: { url: "https://x/y", title: "T" }, utm: { source: "g" } }, { ...fast, fetch: f, env: { SALESFORGE_INBOUND_URL: "https://sf/x" }, logger: quiet().logger });
     assert.equal(r.delivered, true);
     assert.equal(calls.length, 1);
     const body = JSON.parse(calls[0].init.body as string);
     assert.equal(body.name, "Asha Rao");
-    assert.equal(body.phone, "+919800000000");
-    assert.equal(body.notes, "hello");
+    if (def.fields.phone) assert.equal(body.phone, "+919800000000");
+    if (def.fields.notes) assert.equal(body.notes, "hello");
     assert.equal(body.form.id, id);
-    assert.equal(body.subject, "Hi");
+    for (const x of def.extras ?? []) assert.equal(body[x], "Hi");
     assert.equal(body.evil, undefined);
     assert.deepEqual(body.utm, { source: "g" });
     assert.match(body.external_id, /^[0-9a-f-]{36}$/);
@@ -78,10 +82,10 @@ test("route without URL falls back once with a warning; no URL at all logs NOT d
   assert.ok(q2.lines.some((l) => l.includes("Salesforge lead NOT delivered") && l.includes('"formId":"contact"') && l.includes("Asha Rao")));
 });
 
-test("skipped form id sends nothing", async () => {
+test("unknown form id sends nothing", async () => {
   const { f, calls } = mockFetch([201]);
   const q = quiet();
-  await sendLeadToSalesforge("ama-question", submitted, {}, { ...fast, fetch: f, logger: q.logger, env: { SALESFORGE_INBOUND_URL: "https://sf/x" } });
+  await sendLeadToSalesforge("newsletter", submitted, {}, { ...fast, fetch: f, logger: q.logger, env: { SALESFORGE_INBOUND_URL: "https://sf/x" } });
   assert.equal(calls.length, 0);
 });
 

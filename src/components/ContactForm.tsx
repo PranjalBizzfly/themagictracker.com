@@ -15,6 +15,7 @@ import {
   type ContactPayload,
 } from "@/lib/contact";
 import { DEFAULT_COUNTRY, PHONE_DIGITS_ONLY } from "@/lib/phone";
+import { clientTracking } from "@/lib/salesforge/tracking";
 
 export const CATEGORIES = CONTACT_CATEGORIES;
 export type Category = (typeof CATEGORIES)[number];
@@ -132,7 +133,7 @@ export function ContactForm({ category: controlled, onCategoryChange }: ContactF
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...payload,
-          tracking: (window as unknown as { salesforgeTracking?: () => unknown }).salesforgeTracking?.(),
+          tracking: clientTracking(),
         }),
       });
       const data = (await res.json().catch(() => null)) as { ok?: boolean; errors?: Record<string, string> } | null;
