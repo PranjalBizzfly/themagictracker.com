@@ -33,8 +33,8 @@ const FAQS: { q: string; a: string; link?: { href: string; label: string } }[] =
     a: "No. The form is open to everyone, including people who do not use The Magic Tracker yet.",
   },
   {
-    q: "Why Does The Form Open My Email App?",
-    a: "The form prepares your message and your own email app sends it. You keep a copy in your sent items, and nothing leaves until you press send.",
+    q: "What Happens After I Send The Form?",
+    a: "Your request goes straight to our support team when you press send. You see a confirmation on the page, and we reply to the email you gave.",
   },
   {
     q: "I Can't Sign In. What Should I Do?",
@@ -157,7 +157,7 @@ export function ContactView({ breadcrumbs }: { breadcrumbs: React.ComponentProps
                   style={{ "--float-dur": "7s", "--float-delay": "-3.5s" } as React.CSSProperties}
                 >
                   <MailOpen className="size-4 text-[var(--brand-blue)]" />
-                  Ready in your email app
+                  Sent to our team
                 </div>
               </div>
             </div>

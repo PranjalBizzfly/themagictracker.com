@@ -3,13 +3,12 @@
 import React, { useRef, useState } from "react";
 import { Mail, AlertCircle, CheckCircle2 } from "lucide-react";
 import { getCountry } from "@/lib/countries";
-import { SITE_CONFIG } from "@/data/site";
 import { PhoneField } from "@/components/forms/PhoneField";
 import {
   CONTACT_CATEGORIES,
   CONTACT_FIELDS,
   MESSAGE_MAX,
-  buildContactMessage,
+
   validateContactField,
   type ContactField,
   type ContactPayload,
@@ -157,11 +156,11 @@ export function ContactForm({ category: controlled, onCategoryChange }: ContactF
       setSubmitting(false);
     }
 
-    const href = `mailto:${SITE_CONFIG.supportEmail}?subject=${encodeURIComponent(
-      `[${category}] ${payload.subject}`
-    )}&body=${encodeURIComponent(buildContactMessage(payload))}`;
-    setPreparedMailto(href);
-    window.location.assign(href);
+    // Submitted: the server has sent the request on to the team. Show a confirmation and clear the form.
+    setPreparedMailto("sent");
+    setValues({ name: "", email: "", phone: "", subject: "", message: "" });
+    setTouched({});
+    setErrors({});
   };
 
   const fieldProps = (field: FieldName) => {
@@ -185,7 +184,7 @@ export function ContactForm({ category: controlled, onCategoryChange }: ContactF
         Send A Support Request
       </h2>
       <p className="text-sm text-[var(--text-secondary)] mb-6">
-        Fill in your details and we will prepare a message for our support team.
+        Fill in your details and our support team will get back to you.
       </p>
 
       {error && (
@@ -201,7 +200,7 @@ export function ContactForm({ category: controlled, onCategoryChange }: ContactF
       {preparedMailto && (
         <p role="status" className="animate-pop mb-5 inline-flex items-center gap-2 rounded-xl bg-[var(--accent-soft)] p-4 text-sm font-semibold text-[var(--accent-deep)]">
           <CheckCircle2 className="w-4 h-4 shrink-0" />
-          Your message is checked. Your email app is opening so you can send it.
+          Thank you! Your request has been submitted. Our team will get back to you soon.
         </p>
       )}
 
@@ -337,7 +336,7 @@ export function ContactForm({ category: controlled, onCategoryChange }: ContactF
           className="btn-primary btn-shine group w-full outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-card)]"
         >
           <Mail className="w-4 h-4" />
-          {submitting ? "Checking Details..." : "Send Support Request"}
+          {submitting ? "Sending..." : "Send Support Request"}
         </button>
       </form>
     </div>
