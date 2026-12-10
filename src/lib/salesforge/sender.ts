@@ -155,6 +155,8 @@ export async function sendLeadToSalesforge(formId: string, submitted: Record<str
         result.body = (await res.text().catch(() => "")).slice(0, 2000);
         if ((res.status >= 200 && res.status < 300) || res.status === 409) {
           result.delivered = true;
+          // Status only, never the body (it holds personal data). 409 = a lead with this phone already exists.
+          log.info(`Salesforge lead delivered ${JSON.stringify({ formId, listener: result.listener, status: res.status, webhookId })}`);
           if (res.status === 202 && /"status"\s*:\s*"test"/.test(result.body)) log.info(`Salesforge lead ${webhookId} received in test mode`);
           if (res.status === 202 && /needs_review/.test(result.body)) log.warn(`Salesforge lead ${webhookId} needs review (name or phone missing)`);
           return result;
