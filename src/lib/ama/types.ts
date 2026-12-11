@@ -112,7 +112,10 @@ export function validateSubmitField(field: SubmitField, p: Partial<SubmitPayload
   switch (field) {
     case "name": {
       const v = cleanText(p.name ?? "");
-      return v.length > LIMITS.nameMax ? `Name must be ${LIMITS.nameMax} characters or fewer.` : undefined;
+      if (v.length > LIMITS.nameMax) return `Name must be ${LIMITS.nameMax} characters or fewer.`;
+      if (v && !/\p{L}/u.test(v)) return "Enter a real name, or tick anonymous.";
+      if (v && (/[<>@]|https?:|www\./i.test(v) || /\d{4,}/.test(v))) return "Names can't contain links, email addresses or long numbers.";
+      return undefined;
     }
     case "email": {
       const v = (p.email ?? "").trim();
@@ -128,6 +131,10 @@ export function validateSubmitField(field: SubmitField, p: Partial<SubmitPayload
       if (v.length < LIMITS.questionMin) return `Your question needs at least ${LIMITS.questionMin} characters.`;
       if (v.length > LIMITS.questionMax) return `Your question must be ${LIMITS.questionMax} characters or fewer.`;
       if (!/[\p{L}\p{N}]/u.test(v)) return "Your question must contain words.";
+      if (v.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length < 2) return "Write your question as a sentence (at least two words).";
+      const chars = v.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+      if (chars.length >= 8 && new Set(chars).size <= 2) return "Your question looks like repeated characters. Please rephrase it.";
+      if (/(https?:\/\/|www\.)/i.test(v) && v.replace(/(https?:\/\/|www\.)\S+/gi, "").trim().length < LIMITS.questionMin) return "Add your question in words, not just a link.";
       return undefined;
     }
   }

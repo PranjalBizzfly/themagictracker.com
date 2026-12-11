@@ -36,7 +36,7 @@ export const GROUP_B: ExtPage[] = [
     faqs: [
       { q: "Who Can Become A Partner?", a: "Firms that advise on or deliver asset management, IT or facilities services can apply. The team reviews each application individually." },
       { q: "Is There A Fee To Apply?", a: "No fee is stated for applying. Any commercial terms are confirmed in writing on approval." },
-      { q: "How Do I Reach The Partner Team?", a: "Use the contact page or email support@1xl.com. You can also call 800 1234 1234 or +971 56 360 1234." },
+      { q: "How Do I Reach The Partner Team?", a: "Use the contact page or email contact@themagictracker.com. You can also call 800 1234 1234 or +971 56 360 1234." },
     ],
     related: ["/partners/become-a-partner", "/partners/find-a-partner", "/integrations/rest-api-overview", "/contact", "/resources"],
   },
@@ -64,7 +64,7 @@ export const GROUP_B: ExtPage[] = [
     ],
     steps: [
       { title: "Prepare Your Summary", detail: "Write a few short paragraphs covering the four areas above." },
-      { title: "Submit Through Contact", detail: "Send it via /contact/partnership-enquiries or /contact, or email support@1xl.com." },
+      { title: "Submit Through Contact", detail: "Send it via /contact/partnership-enquiries or /contact, or email contact@themagictracker.com." },
       { title: "Review And Reply", detail: "The team reviews your details and confirms any terms in writing on approval." },
     ],
     benefits: [
@@ -103,7 +103,7 @@ export const GROUP_B: ExtPage[] = [
     ],
     steps: [
       { title: "Write Down Your Needs", detail: "List sites, rough asset counts, and what you want help with." },
-      { title: "Contact The Team", detail: "Use /contact, email support@1xl.com, or call 800 1234 1234." },
+      { title: "Contact The Team", detail: "Use /contact, email contact@themagictracker.com, or call 800 1234 1234." },
       { title: "Review Options", detail: "Decide whether to work with a partner or proceed yourself." },
     ],
     benefits: [
@@ -152,7 +152,7 @@ export const GROUP_B: ExtPage[] = [
     ],
     faqs: [
       { q: "Is This The Same As The Vendor Feature In The Software?", a: "No. The vendor module records your own suppliers inside your account. This section is about suppliers to The Magic Tracker." },
-      { q: "Where Do I Send An Enquiry?", a: "Use the contact page or email support@1xl.com." },
+      { q: "Where Do I Send An Enquiry?", a: "Use the contact page or email contact@themagictracker.com." },
       { q: "Are Vendors Guaranteed Orders?", a: "No. Applying does not create a commitment from either side." },
     ],
     related: ["/vendors/become-a-vendor", "/vendors/vendor-requirements", "/vendors/vendor-policies", "/platform/vendor-management", "/platform/procurement-requests"],
@@ -171,7 +171,7 @@ export const GROUP_B: ExtPage[] = [
     ],
     solution: [
       "Send A Short, Structured Introduction",
-      "Cover what you supply, where you operate and how to reach you. Submit it through /contact or email support@1xl.com, and the team will reply if there is a need.",
+      "Cover what you supply, where you operate and how to reach you. Submit it through /contact or email contact@themagictracker.com, and the team will reply if there is a need.",
     ],
     capabilities: [
       { title: "Company Profile", detail: "Registered name, address, website and a primary contact." },
@@ -192,7 +192,7 @@ export const GROUP_B: ExtPage[] = [
     faqs: [
       { q: "Will I Get A Reply To Every Application?", a: "No promise is made on this page. If the team has a need that fits, they will get in touch." },
       { q: "Do I Need To Be Registered In The UAE?", a: "Registration requirements are not set here. State where you are registered and the team will advise." },
-      { q: "Is There A Form?", a: "Not on this page. Use the contact page or email support@1xl.com." },
+      { q: "Is There A Form?", a: "Not on this page. Use the contact page or email contact@themagictracker.com." },
     ],
     related: ["/vendors", "/vendors/vendor-requirements", "/vendors/vendor-policies", "/contact", "/about"],
   },
@@ -231,7 +231,7 @@ export const GROUP_B: ExtPage[] = [
     faqs: [
       { q: "Does The Program Require A Particular Certification?", a: "No certification is stated here. If one is needed for a specific engagement, the team will say so in writing." },
       { q: "Where Can I See The Data Principles?", a: "Read the data isolation and security pages for how The Magic Tracker treats customer data." },
-      { q: "Who Do I Ask About A Specific Requirement?", a: "Email support@1xl.com or use the contact page." },
+      { q: "Who Do I Ask About A Specific Requirement?", a: "Email contact@themagictracker.com or use the contact page." },
     ],
     related: ["/vendors", "/vendors/become-a-vendor", "/vendors/vendor-policies", "/security", "/legal-centre/organization-data-isolation-policy"],
   },
@@ -270,7 +270,7 @@ export const GROUP_B: ExtPage[] = [
     faqs: [
       { q: "Are These Policies Legally Binding?", a: "This page is a summary. The written agreement for your engagement is what binds both sides." },
       { q: "Where Is The Privacy Policy?", a: "It is published on the privacy page of this site." },
-      { q: "Who Can Clarify A Policy Point?", a: "Contact support@1xl.com or use the contact page." },
+      { q: "Who Can Clarify A Policy Point?", a: "Contact contact@themagictracker.com or use the contact page." },
     ],
     related: ["/vendors", "/vendors/vendor-requirements", "/privacy-policy", "/terms-of-service", "/contact"],
   },
@@ -309,7 +309,7 @@ export const GROUP_B: ExtPage[] = [
     faqs: [
       { q: "How Much Do Affiliates Earn?", a: "No rate is published. Reward terms, if any, are confirmed in writing on approval." },
       { q: "Can I Promote The Free Plan?", a: "Yes, the Beginner plan is free and you can describe it accurately using the pricing page." },
-      { q: "Who Do I Contact?", a: "Use the contact page or email support@1xl.com." },
+      { q: "Who Do I Contact?", a: "Use the contact page or email contact@themagictracker.com." },
     ],
     related: ["/affiliates/join-the-affiliate-program", "/affiliates/affiliate-terms", "/pricing", "/features", "/contact"],
   },
@@ -337,7 +337,7 @@ export const GROUP_B: ExtPage[] = [
     ],
     steps: [
       { title: "Gather Your Details", detail: "Collect the four items above." },
-      { title: "Send Them To The Team", detail: "Use the contact page or email support@1xl.com." },
+      { title: "Send Them To The Team", detail: "Use the contact page or email contact@themagictracker.com." },
       { title: "Receive A Decision", detail: "On approval, written terms explain how referrals work." },
     ],
     benefits: [
@@ -387,7 +387,7 @@ export const GROUP_B: ExtPage[] = [
     faqs: [
       { q: "Where Are The Commission Rates?", a: "They are not published. Any reward arrangement is confirmed in writing on approval." },
       { q: "Do These Terms Replace The Website Terms?", a: "No. The general terms of use still apply to your use of the site." },
-      { q: "Who Answers Questions About Terms?", a: "Email support@1xl.com or use the contact page." },
+      { q: "Who Answers Questions About Terms?", a: "Email contact@themagictracker.com or use the contact page." },
     ],
     related: ["/affiliates", "/affiliates/join-the-affiliate-program", "/terms-of-service", "/privacy-policy", "/contact"],
   },
@@ -416,7 +416,7 @@ export const GROUP_B: ExtPage[] = [
     steps: [
       { title: "Pick A Topic", detail: "Choose the page that matches what you need." },
       { title: "Read The Statement", detail: "Each page states what is published and what is not." },
-      { title: "Get In Touch", detail: "Write to support@1xl.com for anything not covered." },
+      { title: "Get In Touch", detail: "Write to contact@themagictracker.com for anything not covered." },
     ],
     benefits: [
       "One entry point for company information.",
@@ -425,7 +425,7 @@ export const GROUP_B: ExtPage[] = [
     ],
     faqs: [
       { q: "Where Can I Find Job Openings?", a: "See the Careers page. Roles are listed there when they exist." },
-      { q: "Who Do I Contact For Press Enquiries?", a: "Use the Media & Press page or email support@1xl.com." },
+      { q: "Who Do I Contact For Press Enquiries?", a: "Use the Media & Press page or email contact@themagictracker.com." },
       { q: "Is Financial Information Published?", a: "The Investors page explains what is available." },
     ],
     related: ["/corporate-information/careers", "/corporate-information/news", "/corporate-information/media-and-press", "/corporate-information/investors", "/about"],
@@ -454,7 +454,7 @@ export const GROUP_B: ExtPage[] = [
     ],
     steps: [
       { title: "Check This Page", detail: "Look here for any roles published in the future." },
-      { title: "Send An Introduction", detail: "Write to support@1xl.com or use the contact page." },
+      { title: "Send An Introduction", detail: "Write to contact@themagictracker.com or use the contact page." },
       { title: "Hear Back", detail: "If there is a fit, the team will reply directly." },
     ],
     benefits: [
@@ -494,7 +494,7 @@ export const GROUP_B: ExtPage[] = [
     steps: [
       { title: "Check Back Here", detail: "New items will be added when they are ready." },
       { title: "Read The Guides", detail: "Use guides and resources for how-to material." },
-      { title: "Ask The Team", detail: "Contact support@1xl.com with any question." },
+      { title: "Ask The Team", detail: "Contact contact@themagictracker.com with any question." },
     ],
     benefits: [
       "No filler content.",
@@ -528,7 +528,7 @@ export const GROUP_B: ExtPage[] = [
       { title: "Product Description", detail: "Asset tracking, preventive maintenance and reporting software with QR labels, scanning, audits and an API." },
       { title: "Tagline", detail: "Every asset your organization owns, in one place." },
       { title: "Company Address", detail: "Floor 141, Burj Khalifa, Downtown, Dubai, UAE." },
-      { title: "Press Contact", detail: "support@1xl.com, 800 1234 1234 or +971 56 360 1234." },
+      { title: "Press Contact", detail: "contact@themagictracker.com, 800 1234 1234 or +971 56 360 1234." },
     ],
     steps: [
       { title: "Send Your Request", detail: "State your outlet, the topic and your deadline." },
@@ -571,7 +571,7 @@ export const GROUP_B: ExtPage[] = [
     ],
     steps: [
       { title: "Review The Product", detail: "Read the platform and pricing pages." },
-      { title: "Contact The Team", detail: "Write to support@1xl.com or use the contact page." },
+      { title: "Contact The Team", detail: "Write to contact@themagictracker.com or use the contact page." },
       { title: "Await A Response", detail: "The team will decide what, if anything, it can share." },
     ],
     benefits: [
@@ -582,7 +582,7 @@ export const GROUP_B: ExtPage[] = [
     faqs: [
       { q: "Are Financial Statements Available?", a: "None are published on this site." },
       { q: "Is The Company Seeking Investment?", a: "This page makes no statement about fundraising. Contact the team to ask." },
-      { q: "Who Should I Write To?", a: "Email support@1xl.com or call +971 56 360 1234." },
+      { q: "Who Should I Write To?", a: "Email contact@themagictracker.com or call +971 56 360 1234." },
     ],
     related: ["/about", "/corporate-information/corporate-governance", "/contact", "/pricing", "/platform"],
   },
@@ -621,7 +621,7 @@ export const GROUP_B: ExtPage[] = [
     faqs: [
       { q: "Do You Publish Carbon Figures?", a: "No. This page does not state environmental metrics." },
       { q: "Is The Company Certified On Sustainability?", a: "No certification is claimed on this page." },
-      { q: "Where Can I Ask About This?", a: "Contact the team at support@1xl.com." },
+      { q: "Where Can I Ask About This?", a: "Contact the team at contact@themagictracker.com." },
     ],
     related: ["/corporate-information/esg", "/corporate-information/corporate-social-responsibility", "/platform", "/features", "/analytics"],
   },
@@ -649,7 +649,7 @@ export const GROUP_B: ExtPage[] = [
     ],
     steps: [
       { title: "Tell Us What You Need", detail: "State the questions on your ESG questionnaire." },
-      { title: "Contact The Team", detail: "Use /contact or email support@1xl.com." },
+      { title: "Contact The Team", detail: "Use /contact or email contact@themagictracker.com." },
       { title: "Receive A Factual Reply", detail: "The team will answer what it can confirm." },
     ],
     benefits: [
@@ -698,7 +698,7 @@ export const GROUP_B: ExtPage[] = [
     ],
     faqs: [
       { q: "Do You Run Community Programmes?", a: "None are listed on this page." },
-      { q: "How Can I Propose A Collaboration?", a: "Write to support@1xl.com with a short description." },
+      { q: "How Can I Propose A Collaboration?", a: "Write to contact@themagictracker.com with a short description." },
       { q: "Where Is The Privacy Policy?", a: "It is on the privacy page." },
     ],
     related: ["/corporate-information/sustainability", "/corporate-information/esg", "/privacy-policy", "/terms-of-service", "/contact"],
@@ -727,7 +727,7 @@ export const GROUP_B: ExtPage[] = [
     ],
     steps: [
       { title: "Read The Policies", detail: "Start with the terms, privacy and security pages." },
-      { title: "Submit Questions", detail: "Send governance questions to support@1xl.com." },
+      { title: "Submit Questions", detail: "Send governance questions to contact@themagictracker.com." },
       { title: "Review The Response", detail: "The team will state what it can confirm." },
     ],
     benefits: [
@@ -738,7 +738,7 @@ export const GROUP_B: ExtPage[] = [
     faqs: [
       { q: "Who Sits On The Board?", a: "No such information is published on this page." },
       { q: "Do You Hold A Governance Certification?", a: "None is claimed here." },
-      { q: "Where Do I Send A Due Diligence Request?", a: "Use the contact page or email support@1xl.com." },
+      { q: "Where Do I Send A Due Diligence Request?", a: "Use the contact page or email contact@themagictracker.com." },
     ],
     related: ["/corporate-information/investors", "/corporate-information/esg", "/security", "/terms-of-service", "/legal-centre/organization-data-isolation-policy"],
   },

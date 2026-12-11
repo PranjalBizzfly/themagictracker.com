@@ -1,0 +1,17 @@
+/* Floating Ask Me launcher: a soft ring pulses three times to draw the eye, then stops. */
+.ama-launcher::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 0 rgba(11, 122, 118, 0.55);
+  animation: ama-ring 2.4s ease-out 1.5s 3;
+  pointer-events: none;
+}
+@keyframes ama-ring {
+  from { box-shadow: 0 0 0 0 rgba(11, 122, 118, 0.55); }
+  to { box-shadow: 0 0 0 16px rgba(11, 122, 118, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ama-launcher::after { animation: none; }
+}

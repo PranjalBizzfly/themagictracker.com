@@ -51,7 +51,7 @@ export const GROUP_D: ExtPage[] = [
     ],
     [["Read The Current Plans", "Open the pricing page and note which plan fits your asset count and users."], ["Check The Occasion Page", "If a campaign is running it is described on its page with written terms."], ["Confirm In Writing", "Ask sales to confirm any offer by email before you purchase."]],
     ["You can judge value from published plans without waiting for a sale.", "Offer terms are written down, not implied.", "Starting free keeps the decision low risk."],
-    [["Is There A Discount Running Now?", "Any offer is announced on its page in this section when a campaign runs. If none is shown, the published plans on the pricing page apply."], ["How Are Offers Confirmed?", "In writing, before purchase. Email support@1xl.com or use the sales contact page to ask."], ["Can I Change Plan Later?", "Yes. You can upgrade or downgrade at any time, and plan price changes take effect from the next billing period with advance notice."]],
+    [["Is There A Discount Running Now?", "Any offer is announced on its page in this section when a campaign runs. If none is shown, the published plans on the pricing page apply."], ["How Are Offers Confirmed?", "In writing, before purchase. Email contact@themagictracker.com or use the sales contact page to ask."], ["Can I Change Plan Later?", "Yes. You can upgrade or downgrade at any time, and plan price changes take effect from the next billing period with advance notice."]],
     ["/pricing", "/pricing/free-plan", "/pricing/plan-feature-comparison", "/contact/contact-sales", "/signup"],
   ),
 
@@ -71,7 +71,7 @@ export const GROUP_D: ExtPage[] = [
     ],
     [["Start On Beginner", "Create a free account, no credit card, and load a sample of assets."], ["Choose A Plan", "Compare Pro and Premium on the pricing page against your real needs."], ["Ask About Offers", "Contact sales for any Black Friday terms and get them confirmed in writing."]],
     ["You test with your own data before paying.", "Budget decisions rest on published plans.", "Offer terms are never assumed."],
-    [["Is There A Black Friday Discount?", "None is promised on this page. If a campaign runs, the terms appear here and are confirmed in writing before purchase."], ["Do I Need To Buy During The Sale?", "No. The published plans are available throughout the year and Beginner is free today."], ["How Do I Ask About Current Offers?", "Use the sales contact page or email support@1xl.com."]],
+    [["Is There A Black Friday Discount?", "None is promised on this page. If a campaign runs, the terms appear here and are confirmed in writing before purchase."], ["Do I Need To Buy During The Sale?", "No. The published plans are available throughout the year and Beginner is free today."], ["How Do I Ask About Current Offers?", "Use the sales contact page or email contact@themagictracker.com."]],
     ["/pricing", "/pricing/free-plan", "/pricing/monthly-vs-yearly-billing", "/contact/contact-sales", "/platform"],
   ),
 
@@ -91,7 +91,7 @@ export const GROUP_D: ExtPage[] = [
     ],
     [["Create An Account", "Sign up for Beginner without a card."], ["Run A Small Trial", "Track one team or location for a week."], ["Confirm Terms", "Ask sales to confirm any current offer in writing before upgrading."]],
     ["You see results before committing.", "Data can be exported, so trying carries little lock-in.", "Terms come in writing, not in a countdown."],
-    [["Does Cyber Monday Bring A Special Price?", "Not unless an offer is announced on this page. Published plans and Beginner being free are the baseline."], ["Can I Upgrade After The Day Has Passed?", "Yes. You can upgrade or downgrade at any time."], ["Who Confirms An Offer?", "Sales confirms it in writing before purchase. Contact them through the sales page or support@1xl.com."]],
+    [["Does Cyber Monday Bring A Special Price?", "Not unless an offer is announced on this page. Published plans and Beginner being free are the baseline."], ["Can I Upgrade After The Day Has Passed?", "Yes. You can upgrade or downgrade at any time."], ["Who Confirms An Offer?", "Sales confirms it in writing before purchase. Contact them through the sales page or contact@themagictracker.com."]],
     ["/signup", "/pricing", "/get-the-android-field-app", "/features", "/contact/contact-sales"],
   ),
 
@@ -131,7 +131,7 @@ export const GROUP_D: ExtPage[] = [
     ],
     [["Make The List", "Import or add the assets people will take away."], ["Allocate", "Assign each item and record location."], ["Check On Return", "Scan items back in and review gaps."]],
     ["January starts with a clear picture.", "Responsibility is recorded, not remembered.", "Costs are checked against published plans."],
-    [["Is There A Christmas Discount?", "No discount is promised here. If one runs it is shown on this page and confirmed in writing before purchase."], ["Is Beginner Enough For A Small Team?", "It may be, depending on your asset count. Check the limits page for current figures."], ["Where Do I Ask About Offers?", "The sales contact page or support@1xl.com."]],
+    [["Is There A Christmas Discount?", "No discount is promised here. If one runs it is shown on this page and confirmed in writing before purchase."], ["Is Beginner Enough For A Small Team?", "It may be, depending on your asset count. Check the limits page for current figures."], ["Where Do I Ask About Offers?", "The sales contact page or contact@themagictracker.com."]],
     ["/pricing/plan-limits-and-quotas-explained", "/platform", "/features", "/contact/contact-sales", "/pricing/free-plan"],
   ),
 
@@ -191,7 +191,7 @@ export const GROUP_D: ExtPage[] = [
     ],
     [["Plan The Count", "Choose sites and a date for each."], ["Audit", "Scan and note differences."], ["Close", "Run depreciation and export the reports."]],
     ["Audit differences are found earlier.", "Depreciation uses recorded data.", "Finance receives a clear export."],
-    [["Is This A Clearance Sale?", "The name refers to clearing audit tasks. No discount is promised; any offer is announced here and confirmed in writing."], ["Can I Run An Audit On The Free Plan?", "Check the limits page for what Beginner includes today."], ["Who Can I Ask About Year-End Pricing?", "Contact sales or email support@1xl.com."]],
+    [["Is This A Clearance Sale?", "The name refers to clearing audit tasks. No discount is promised; any offer is announced here and confirmed in writing."], ["Can I Run An Audit On The Free Plan?", "Check the limits page for what Beginner includes today."], ["Who Can I Ask About Year-End Pricing?", "Contact sales or email contact@themagictracker.com."]],
     ["/platform/field-audits-and-audit-cycles", "/platform/depreciation-and-gst-credit", "/pricing/plan-limits-and-quotas-explained", "/analytics", "/contact/contact-sales"],
   ),
 
@@ -231,7 +231,7 @@ export const GROUP_D: ExtPage[] = [
     ],
     [["List Critical Items", "Mark the equipment you cannot be without."], ["Schedule Checks", "Set a date a week before."], ["Review Afterwards", "Note what failed and why."]],
     ["Fewer surprises during service.", "Spare equipment is known in advance.", "Post-event records feed next year's plan."],
-    [["Is There A Valentine's Offer?", "None is promised. Any offer is announced here and confirmed in writing."], ["Can I Schedule Checks On A Recurring Basis?", "Yes, preventive maintenance covers recurring schedules."], ["Where Do I Ask?", "Email support@1xl.com or use the sales page."]],
+    [["Is There A Valentine's Offer?", "None is promised. Any offer is announced here and confirmed in writing."], ["Can I Schedule Checks On A Recurring Basis?", "Yes, preventive maintenance covers recurring schedules."], ["Where Do I Ask?", "Email contact@themagictracker.com or use the sales page."]],
     ["/platform/preventive-maintenance", "/solutions", "/features", "/contact/contact-sales", "/pricing"],
   ),
 
@@ -291,7 +291,7 @@ export const GROUP_D: ExtPage[] = [
     ],
     [["List Equipment", "Group by type and site."], ["Plan Dates", "Set service intervals."], ["Review In Summer", "Check progress against the plan."]],
     ["Plans outlive individuals.", "Late work is visible.", "Replacement decisions have data behind them."],
-    [["Is There A Spring Sale?", "None is promised. Any offer is announced here and confirmed in writing."], ["Can I Pay Yearly?", "Yes, monthly or yearly billing is available; see the billing cycles page."], ["How Do I Contact Sales?", "Use the sales page or email support@1xl.com."]],
+    [["Is There A Spring Sale?", "None is promised. Any offer is announced here and confirmed in writing."], ["Can I Pay Yearly?", "Yes, monthly or yearly billing is available; see the billing cycles page."], ["How Do I Contact Sales?", "Use the sales page or email contact@themagictracker.com."]],
     ["/platform/preventive-maintenance", "/pricing/monthly-vs-yearly-billing", "/analytics", "/contact/contact-sales", "/pricing/pro-plan"],
   ),
 
@@ -331,7 +331,7 @@ export const GROUP_D: ExtPage[] = [
     ],
     [["Begin Free", "Sign up without a card."], ["Review Plans As You Grow", "Compare Pro and Premium."], ["Ask About Terms", "Request any offer in writing."]],
     ["You know what a price covers and for how long.", "Growth does not force an immediate switch.", "Data can be exported at any time."],
-    [["Is There A Founders' Day Offer?", "None is promised. If announced, it is on this page and confirmed in writing."], ["Do Prices Change After A Year?", "Plan price changes take effect from the next billing period with advance notice."], ["Where Do I Ask?", "Email support@1xl.com or use the sales page."]],
+    [["Is There A Founders' Day Offer?", "None is promised. If announced, it is on this page and confirmed in writing."], ["Do Prices Change After A Year?", "Plan price changes take effect from the next billing period with advance notice."], ["Where Do I Ask?", "Email contact@themagictracker.com or use the sales page."]],
     ["/pricing/free-plan", "/pricing/pro-plan", "/signup", "/contact/contact-sales", "/pricing/monthly-vs-yearly-billing"],
   ),
 
@@ -371,7 +371,7 @@ export const GROUP_D: ExtPage[] = [
     ],
     [["Check The Pricing Page", "See what is on sale today."], ["Ask Sales", "Ask whether any one-off option exists."], ["Read The Written Terms", "Decide only once they are in your inbox."]],
     ["You are never asked to guess the terms.", "Beginner remains free today.", "Your data stays exportable."],
-    [["Does A Lifetime Deal Exist?", "Not at present. If one is offered, it will be described here."], ["What Would Be Written Out?", "What is included, support terms and eligibility, before you buy."], ["Where Can I Ask?", "Use the sales page or support@1xl.com."]],
+    [["Does A Lifetime Deal Exist?", "Not at present. If one is offered, it will be described here."], ["What Would Be Written Out?", "What is included, support terms and eligibility, before you buy."], ["Where Can I Ask?", "Use the sales page or contact@themagictracker.com."]],
     ["/pricing", "/pricing/monthly-vs-yearly-billing", "/pricing/plan-feature-comparison", "/contact/contact-sales", "/pricing/free-plan"],
   ),
 
@@ -411,7 +411,7 @@ export const GROUP_D: ExtPage[] = [
     ],
     [["Pick A Time Sink", "Choose the most common question."], ["Record The Answer", "Add the data to the register."], ["Automate The Report", "Schedule it to be sent."]],
     ["Less time interrupting colleagues.", "Answers are consistent.", "Routine reports send themselves."],
-    [["Is There A Productivity Offer?", "Only if announced on this page; terms are confirmed in writing."], ["Is There An API?", "Yes, a REST API is available."], ["How Do I Ask?", "Contact sales or email support@1xl.com."]],
+    [["Is There A Productivity Offer?", "Only if announced on this page; terms are confirmed in writing."], ["Is There An API?", "Yes, a REST API is available."], ["How Do I Ask?", "Contact sales or email contact@themagictracker.com."]],
     ["/analytics", "/features", "/platform", "/contact/contact-sales", "/resources"],
   ),
 
@@ -451,7 +451,7 @@ export const GROUP_D: ExtPage[] = [
     ],
     [["Contact Sales", "Ask whether any private terms apply."], ["Read The Email", "Check eligibility and inclusions."], ["Decide In Your Own Time", "Buy only when you are satisfied."]],
     ["Terms are never verbal only.", "You can start free in the meantime.", "Published plans always remain the fallback."],
-    [["Is There A Secret Deal?", "None is promised. Any private terms are confirmed in writing before purchase."], ["Who Is Eligible?", "That is set out in the written terms, if there are any."], ["How Do I Ask?", "Email support@1xl.com or use the sales page."]],
+    [["Is There A Secret Deal?", "None is promised. Any private terms are confirmed in writing before purchase."], ["Who Is Eligible?", "That is set out in the written terms, if there are any."], ["How Do I Ask?", "Email contact@themagictracker.com or use the sales page."]],
     ["/contact/contact-sales", "/pricing", "/pricing/free-plan", "/pricing/custom-plans-for-larger-organizations", "/contact"],
   ),
 ];

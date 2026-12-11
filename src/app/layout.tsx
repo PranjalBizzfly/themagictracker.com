@@ -6,6 +6,7 @@ import "./luxe.css";
 import "./lifecycle3d.css";
 import "./hero3d.css";
 import "./footer-end.css";
+import "./ama-chat.css";
 import { LayoutShell } from "@/components/LayoutShell";
 import { SITE_CONFIG } from "@/data/site";
 

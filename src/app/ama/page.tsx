@@ -49,8 +49,8 @@ export default async function AmaPage() {
               <MessageCircleQuestion className="h-4 w-4" aria-hidden="true" />
               Ask Me Anything
             </span>
-            <h1 className="font-display section-h2 text-balance text-[var(--text-primary)]">
-              Ask Me <span className="text-gradient">Anything.</span>
+            <h1 className="font-display ama-title text-balance text-[var(--text-primary)]">
+              Ask Me <span className="ama-title-accent">Anything.</span>
             </h1>
             <p className="section-lead text-[var(--text-secondary)]">
               Curious about our knowledge, expertise, experiences or insights? Send a question. Selected questions are answered

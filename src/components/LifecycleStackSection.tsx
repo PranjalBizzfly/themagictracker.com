@@ -273,12 +273,13 @@ export function LifecycleStackSection() {
   const drag = useRef<{ x: number } | null>(null);
   const last = STAGES.length - 1;
 
-  const go = (i: number) => setActive(Math.max(0, Math.min(last, i)));
+  const n = STAGES.length;
+  const go = (i: number) => setActive(((i % n) + n) % n);
 
   const onKey = (e: React.KeyboardEvent) => {
     const next =
-      e.key === "ArrowRight" ? Math.min(last, active + 1)
-      : e.key === "ArrowLeft" ? Math.max(0, active - 1)
+      e.key === "ArrowRight" ? (active + 1) % n
+      : e.key === "ArrowLeft" ? (active - 1 + n) % n
       : e.key === "Home" ? 0
       : e.key === "End" ? last
       : null;
@@ -334,7 +335,9 @@ export function LifecycleStackSection() {
         >
           <div className="cf-track" data-reduced={reduced ? "" : undefined}>
             {STAGES.map((stage, i) => {
-              const o = i - active;
+              let o = i - active;
+              if (o > n / 2) o -= n;
+              else if (o < -n / 2) o += n;
               const isActive = o === 0;
               return (
                 <article
@@ -357,7 +360,7 @@ export function LifecycleStackSection() {
         </div>
 
         <div className="mt-8 flex items-center justify-center gap-4">
-          <button type="button" aria-label="Previous stage" disabled={active === 0} onClick={() => go(active - 1)} className={`cf-arrow ${focusRing}`}>
+          <button type="button" aria-label="Previous stage" onClick={() => go(active - 1)} className={`cf-arrow ${focusRing}`}>
             <ArrowLeft className="size-5" />
           </button>
           <div className="flex items-center gap-2" aria-hidden="true">
@@ -365,7 +368,7 @@ export function LifecycleStackSection() {
               <span key={s.id} className={`cf-dot ${i === active ? "cf-dot-on" : ""}`} />
             ))}
           </div>
-          <button type="button" aria-label="Next stage" disabled={active === last} onClick={() => go(active + 1)} className={`cf-arrow ${focusRing}`}>
+          <button type="button" aria-label="Next stage" onClick={() => go(active + 1)} className={`cf-arrow ${focusRing}`}>
             <ArrowRight className="size-5" />
           </button>
         </div>

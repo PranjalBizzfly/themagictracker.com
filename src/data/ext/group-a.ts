@@ -26,7 +26,7 @@ export const GROUP_A: ExtPage[] = [
     faqs: [
       { q: "Can I Read A Timeline Of The Company Here?", a: "Not at the moment. We prefer to publish dated milestones only when they are verified, so this page describes the idea rather than a history of dates." },
       { q: "Is The Magic Tracker Built Only For Large Organizations?", a: "No. The Beginner plan is free, so a small team can start with a basic register and move up to Pro or Premium later." },
-      { q: "How Can I Ask The Team About The Product Background?", a: "Write to support@1xl.com or use the contact page and we will answer directly." }
+      { q: "How Can I Ask The Team About The Product Background?", a: "Write to contact@themagictracker.com or use the contact page and we will answer directly." }
     ],
     related: ["/about", "/about/mission-and-vision", "/platform", "/platform/asset-register", "/contact"]
   },
@@ -55,7 +55,7 @@ export const GROUP_A: ExtPage[] = [
     faqs: [
       { q: "Where Can I See The Mission Reflected In The Product?", a: "Look at the asset register, audit trail and export tools. They exist so records stay accurate and portable." },
       { q: "Does The Vision Change What The Product Costs?", a: "Pricing is set out on the pricing page. The mission is why a free Beginner plan exists." },
-      { q: "Can I Suggest Something That Supports The Mission?", a: "Yes. Send ideas to support@1xl.com and the team will read them." }
+      { q: "Can I Suggest Something That Supports The Mission?", a: "Yes. Send ideas to contact@themagictracker.com and the team will read them." }
     ],
     related: ["/about", "/about/our-values", "/about/our-story", "/features", "/pricing"]
   },
@@ -99,7 +99,7 @@ export const GROUP_A: ExtPage[] = [
     problem: ["Buyers Want To Know Who Is Accountable", "Choosing software for something as widespread as asset tracking means trusting the vendor. Procurement teams reasonably ask who runs the company and who they can speak to."],
     solution: ["Direct Contact Today, Profiles Later", "Until profiles are published, you can reach the team through support or the Dubai office. When leadership profiles are added they will appear here with roles and responsibilities described plainly."],
     capabilities: [
-      { title: "Direct Line", detail: "Email support@1xl.com or call 800 1234 1234 to reach the team." },
+      { title: "Direct Line", detail: "Email contact@themagictracker.com or call 800 1234 1234 to reach the team." },
       { title: "Office Address", detail: "Floor 141, Burj Khalifa, Downtown, Dubai, UAE." },
       { title: "Escalation Route", detail: "Raise a concern through the contact page and ask for it to be passed to management." },
       { title: "Published Roadmap Of Content", detail: "Leadership profiles will be added to this page as they are confirmed." }
@@ -141,7 +141,7 @@ export const GROUP_A: ExtPage[] = [
     benefits: ["Clarity on what the team does", "Several ways to reach a person", "No inflated claims about size"],
     faqs: [
       { q: "How Big Is The Team?", a: "We do not publish headcount. What matters for you is that support is reachable and responds." },
-      { q: "Are You Hiring?", a: "We have no open roles listed on this site. Questions about working with us can go to support@1xl.com." },
+      { q: "Are You Hiring?", a: "We have no open roles listed on this site. Questions about working with us can go to contact@themagictracker.com." },
       { q: "Who Will Help Me Set Up?", a: "Our support team can help with imports, labels and first configuration." }
     ],
     related: ["/about", "/about/leadership", "/contact", "/services", "/guides"]
@@ -158,7 +158,7 @@ export const GROUP_A: ExtPage[] = [
     solution: ["One Page With The Details", "The address and contact channels are listed below. You can write, call or use the contact form."],
     capabilities: [
       { title: "Office", detail: "Floor 141, Burj Khalifa, Downtown, Dubai, UAE." },
-      { title: "Email", detail: "support@1xl.com for general and support questions." },
+      { title: "Email", detail: "contact@themagictracker.com for general and support questions." },
       { title: "Phone", detail: "Toll-free 800 1234 1234, or +971 56 360 1234." },
       { title: "Online", detail: "The contact page takes messages and routes them to the team." }
     ],
@@ -229,7 +229,7 @@ export const GROUP_A: ExtPage[] = [
     faqs: [
       { q: "Is Implementation Help Included In Every Plan?", a: "Scope depends on your plan. Ask the team through the contact page and we will tell you what applies." },
       { q: "Can You Move Data From Our Spreadsheets?", a: "The product imports CSV and Excel, and we can advise on preparing your files." },
-      { q: "How Do I Reach Support?", a: "Email support@1xl.com or call 800 1234 1234." }
+      { q: "How Do I Reach Support?", a: "Email contact@themagictracker.com or call 800 1234 1234." }
     ],
     related: ["/contact", "/guides", "/platform/asset-register", "/pricing", "/get-the-android-field-app"]
   },
@@ -316,7 +316,7 @@ export const GROUP_A: ExtPage[] = [
     faqs: [
       { q: "Why Are There No Case Studies Yet?", a: "We publish them only with the customer's agreement and have none to show today." },
       { q: "Where Can I Learn Rollout Steps Now?", a: "The guides section covers setup, labelling, scanning and audits." },
-      { q: "Can My Organization Be A Case Study?", a: "Contact the team at support@1xl.com to discuss it." }
+      { q: "Can My Organization Be A Case Study?", a: "Contact the team at contact@themagictracker.com to discuss it." }
     ],
     related: ["/customers", "/guides", "/resources", "/customers/success-stories", "/platform/field-audits-and-audit-cycles"]
   },
@@ -338,13 +338,13 @@ export const GROUP_A: ExtPage[] = [
     ],
     steps: [
       { title: "Use The Product", detail: "Start on the free Beginner plan." },
-      { title: "Tell Us What You Think", detail: "Send feedback to support@1xl.com." },
+      { title: "Tell Us What You Think", detail: "Send feedback to contact@themagictracker.com." },
       { title: "Opt In If You Wish", detail: "We publish only if you agree in writing." }
     ],
     benefits: ["No made-up praise", "Honest wait for real feedback", "Control for contributors"],
     faqs: [
       { q: "Are The Quotes On The Site Real?", a: "There are no quotes on the site. Any added later will be approved by their authors." },
-      { q: "How Do I Leave Feedback?", a: "Email support@1xl.com or use the contact page." },
+      { q: "How Do I Leave Feedback?", a: "Email contact@themagictracker.com or use the contact page." },
       { q: "Can I Ask Not To Be Quoted?", a: "Yes. Nothing is published without your consent." }
     ],
     related: ["/customers", "/customers/case-studies", "/customers/success-stories", "/signup", "/contact"]
@@ -397,7 +397,7 @@ export const GROUP_A: ExtPage[] = [
     steps: [
       { title: "Start With The Guides", detail: "They cover the main workflows today." },
       { title: "Browse Resources", detail: "Find templates and reference material." },
-      { title: "Suggest A Topic", detail: "Email support@1xl.com with what you would like covered." }
+      { title: "Suggest A Topic", detail: "Email contact@themagictracker.com with what you would like covered." }
     ],
     benefits: ["Practical over promotional", "Everything tied to a feature", "Topics shaped by readers"],
     faqs: [
@@ -490,7 +490,7 @@ export const GROUP_A: ExtPage[] = [
     faqs: [
       { q: "Is There A Whitepaper I Can Download?", a: "Not at the moment." },
       { q: "Where Is Security Described?", a: "On the security page." },
-      { q: "Can I Ask A Specific Technical Question?", a: "Yes, write to support@1xl.com." }
+      { q: "Can I Ask A Specific Technical Question?", a: "Yes, write to contact@themagictracker.com." }
     ],
     related: ["/security", "/features", "/the-magic-tracker-vs-spreadsheets-vs-cmms", "/resources", "/integrations/rest-api-overview"]
   },

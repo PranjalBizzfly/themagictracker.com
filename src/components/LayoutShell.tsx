@@ -15,6 +15,7 @@ import { CursorSpotlight } from "./CursorSpotlight";
 import { RouteScrollReset } from "./RouteScrollReset";
 import { SITE_CONFIG } from "@/data/site";
 import { SiteIntro } from "./SiteIntro";
+import { AmaChatWidget } from "./ama/AmaChatWidget";
 
 const AUTH_ROUTES = new Set([
   "/signup",
@@ -112,6 +113,7 @@ function ShellContent({ children }: { children: React.ReactNode }) {
       {/* The landing page carries its own footer. */}
       {pathname !== "/landing-page" && <Footer />}
       <ScrollExtras />
+      <AmaChatWidget />
       <Depth3D />
       <CursorSpotlight />
     </>

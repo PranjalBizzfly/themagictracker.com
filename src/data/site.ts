@@ -23,7 +23,7 @@ export const SITE_CONFIG = {
   apiDomain: "https://api.themagictracker.com",
   tagline: "Every asset your organization owns, in one place.",
   positioning: "Better than a spreadsheet, lighter than a CMMS.",
-  supportEmail: "support@1xl.com",
+  supportEmail: "contact@themagictracker.com",
   phones: [
     { label: "Toll-Free", display: "800 1234 1234", href: "tel:80012341234" },
     { label: "Mobile", display: "+971 56 360 1234", href: "tel:+971563601234" },
@@ -363,7 +363,7 @@ export const PRICING_PLANS = [
     summary: "For large operations that need every feature, with no limits.",
     monthlyLabel: "Premium Monthly",
     yearlyLabel: "Premium Yearly",
-    note: "Custom enterprise terms available via support@1xl.com.",
+    note: "Custom enterprise terms available via contact@themagictracker.com.",
     ctaLabel: "Choose Premium",
     ctaHref: "/signup?plan=premium",
     featured: false,
@@ -415,7 +415,7 @@ export const HOMEPAGE_FAQS = [
   },
   {
     q: "Do You Offer Plans For Larger Organizations?",
-    a: "Yes, contact us at support@1xl.com and we will put together a plan that fits.",
+    a: "Yes, contact us at contact@themagictracker.com and we will put together a plan that fits.",
   },
   {
     q: "What Happens If I Cancel?",

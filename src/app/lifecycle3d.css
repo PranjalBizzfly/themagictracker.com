@@ -28,7 +28,7 @@
 .cf-icon { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 0.8rem; color: #7ee8e0; background: rgba(45, 212, 200, 0.12); border: 1px solid rgba(45, 212, 200, 0.35); }
 .cf-arrow { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 999px; color: var(--text-primary); background: var(--bg-card); border: 1px solid var(--border-subtle); box-shadow: 0 10px 20px -12px var(--depth-edge); transition: translate 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease; }
 .cf-arrow:hover:not(:disabled) { translate: 0 -2px; box-shadow: 0 16px 26px -12px rgba(17, 173, 165, 0.5); }
-.cf-arrow:disabled { opacity: 0.35; cursor: not-allowed; }
+
 .cf-dot { width: 0.5rem; height: 0.5rem; border-radius: 999px; background: var(--border-strong); transition: width 0.3s ease, background 0.3s ease; }
 .cf-dot-on { width: 1.75rem; background: var(--accent); }
 @media (max-width: 767px) {

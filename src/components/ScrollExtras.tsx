@@ -108,7 +108,8 @@ export function ScrollExtras() {
       />
 
       <div
-        className={`fixed bottom-4 right-4 z-30 sm:bottom-6 sm:right-6 transition-[opacity,translate] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+        // Sits above the floating "Ask Me" chat launcher (bottom-right) so the two never overlap.
+        className={`fixed bottom-[8.25rem] right-4 z-30 md:bottom-[5.5rem] md:right-6 transition-[opacity,translate] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
           scrollable ? "opacity-100 translate-y-0" : "pointer-events-none translate-y-3 opacity-0"
         }`}
         // Hidden controls must not be reachable by keyboard.

@@ -159,7 +159,7 @@ const SLUG_OVERRIDES: Record<string, Partial<RichPageContent>> = {
       { title: "Account & Security Data", detail: "Name, email, phone, role, department, and one-way one-way hashing password hashes (never readable)." },
       { title: "Organization Asset Records", detail: "Asset tags, serials, locations, costs, photos, documents, allocations, repairs, and audits." },
       { title: "QR Label Scan Logs", detail: "Time, device, browser type, and optional browser-approved approximate location." },
-      { title: "Contact & Support Records", detail: "Details you send via /contact or support@1xl.com and our replies." },
+      { title: "Contact & Support Records", detail: "Details you send via /contact or contact@themagictracker.com and our replies." },
     ],
   },
   "/terms-of-service": {

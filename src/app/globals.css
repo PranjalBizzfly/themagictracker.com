@@ -1916,3 +1916,41 @@ html.dark .h3d-qr i.on { background: #2dd4c8; }
 @keyframes record-sample-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .record-sample { animation: record-sample-in 0.25s ease both; }
 @media (prefers-reduced-motion: reduce) { .record-sample { animation: none; } }
+
+/* AMA page headline: larger, with an accent underline under the gradient word. */
+.ama-title {
+  font-size: clamp(2.6rem, 8vw, 4.75rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+}
+.ama-title-accent {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 0.14em;
+  background: linear-gradient(100deg, #1d4ed8 0%, #0e9aa7 55%, #11ada5 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.ama-title-accent::after {
+  content: "";
+  position: absolute;
+  left: 2%;
+  right: 2%;
+  bottom: 0.02em;
+  height: 0.09em;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #1d4ed8, #11ada5);
+  transform-origin: left;
+  animation: ama-underline 0.9s 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes ama-underline {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ama-title-accent::after { animation: none; }
+}
+html.dark .ama-title-accent { background: linear-gradient(100deg, #60a5fa 0%, #2dd4c8 100%); -webkit-background-clip: text; background-clip: text; }
+html.dark .ama-title-accent::after { background: linear-gradient(90deg, #60a5fa, #2dd4c8); }

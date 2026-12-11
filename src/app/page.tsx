@@ -8,7 +8,6 @@ import {
   TrendingDown,
   ShieldCheck,
   Lock,
-  MessageCircleQuestion,
 } from "lucide-react";
 import { OverviewMockup } from "@/components/OverviewMockup";
 import { LifecycleStackSection } from "@/components/LifecycleStackSection";
@@ -17,7 +16,6 @@ import { BuiltForMovementSection } from "@/components/BuiltForMovementSection";
 import { PricingSection } from "@/components/PricingSection";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { CtaSection } from "@/components/CtaSection";
-import { AmaHomeSection } from "@/components/ama/AmaHomeSection";
 import { DemoVideo } from "@/components/DemoVideo";
 import { JsonLd } from "@/components/JsonLd";
 import { IndustryShowcase, OperationsShowcase } from "@/components/HomeShowcases";
@@ -179,15 +177,6 @@ export default function HomePage() {
               <a href="#pricing" className="btn-secondary">
                 See Pricing
               </a>
-              <Magnetic>
-                <Link href="/ama" className="btn-ask group">
-                  <span className="btn-ask-icon" aria-hidden="true">
-                    <MessageCircleQuestion className="size-4" />
-                  </span>
-                  Ask Me Anything
-                  <ArrowRight aria-hidden="true" className="btn-ask-arrow size-4" />
-                </Link>
-              </Magnetic>
             </div>
 
             <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2 stagger-rise" style={{ "--i": 6 } as React.CSSProperties}>
@@ -489,8 +478,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
-      <AmaHomeSection />
 
       {/* 12. FINAL CTA */}
       <CtaSection />
